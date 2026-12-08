@@ -340,6 +340,14 @@ export const auditLog = query({
     pageSize: v.optional(v.number()),
     /** Offset cursor from a previous page's `continueCursor`. */
     cursor: v.optional(v.union(v.string(), v.null())),
+    /**
+     * Deprecated, and still honoured: a caller passing `limit` is a frontend
+     * built before this query was paginated, and it expects a bare array.
+     * Dropping it broke the live admin pages, because Convex rejects unknown
+     * arguments before the handler is ever entered. Remove once the deployed
+     * frontend sends pageSize/cursor.
+     */
+    limit: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     await requireRole(ctx, ["verifier", "moderator", "super-admin"]);
@@ -385,6 +393,10 @@ export const auditLog = query({
       }
       out.push({ ...r, actorEmail: email });
     }
+
+    // A legacy caller gets exactly what it got before: the rows, no wrapper.
+    if (args.limit !== undefined) return out.slice(0, Math.max(1, args.limit));
+
     return {
       ...sliced,
       // `out` is `sliced.page` with actor emails attached, same order, same
@@ -415,8 +427,16 @@ export const listUsers = query({
     pageSize: v.optional(v.number()),
     /** Offset cursor from a previous page's `continueCursor`. */
     cursor: v.optional(v.union(v.string(), v.null())),
+    /**
+     * Deprecated, and still honoured: a caller passing `limit` is a frontend
+     * built before this query was paginated, and it expects a bare array.
+     * Dropping it broke the live admin pages, because Convex rejects unknown
+     * arguments before the handler is ever entered. Remove once the deployed
+     * frontend sends pageSize/cursor.
+     */
+    limit: v.optional(v.number()),
   },
-  handler: async (ctx, { search, role, status, pageSize: rawPageSize, cursor }) => {
+  handler: async (ctx, { search, role, status, pageSize: rawPageSize, cursor, limit }) => {
     await requireRole(ctx, ["super-admin"]);
     // Filter the whole table, then cap. (Capping first meant search only saw
     // the first 100 users, so results disagreed with what's in the database.)
@@ -434,6 +454,20 @@ export const listUsers = query({
     // The page used to ask for 500 and paginate those in the browser, so a
     // 501st account could not be reached and the summary line reported the
     // cap as the total.
+    const shape = (u: (typeof filtered)[number]) => ({
+      _id: u._id,
+      email: u.email ?? null,
+      name: u.name ?? null,
+      roles: u.roles ?? [],
+      suspendedAt: u.suspendedAt ?? null,
+      deletedAt: u.deletedAt ?? null,
+      createdAt: u.createdAt ?? null,
+    });
+    // A legacy caller gets the bare array it was written against.
+    if (limit !== undefined) {
+      return filtered.slice(0, Math.min(Math.max(limit, 1), 1000)).map(shape);
+    }
+
     const sliced = pageOf(filtered, { cursor, pageSize: rawPageSize });
     return {
       ...sliced,

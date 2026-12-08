@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { AdminPage, Callout } from "@/components/auf/admin-ui";
 import { Pagination } from "@/components/auf/Pagination";
-import { useServerPagination } from "@/lib/use-pagination";
+import { asPage, useServerPagination } from "@/lib/use-pagination";
 
 type AuditRow = {
   _id: string;
@@ -88,8 +88,10 @@ export default function AdminAuditPage() {
     );
   }
 
-  const list = rows.page as AuditRow[];
-  const paged = pager.withRows(list, rows.total);
+  // Tolerates a backend that has not been redeployed with pagination yet.
+  const res = asPage(rows);
+  const list = (res?.page ?? []) as AuditRow[];
+  const paged = pager.withRows(list, res?.total);
 
   return (
     <AdminPage
@@ -207,7 +209,7 @@ export default function AdminAuditPage() {
 
       <Pagination state={paged} noun="entry" plural="entries" />
 
-      {rows.atCap && (
+      {res?.atCap && (
         <Callout tone="warn">
           Showing the most recent {paged.total.toLocaleString()} entries. The
           log holds more than one page of history can reach — narrow by action

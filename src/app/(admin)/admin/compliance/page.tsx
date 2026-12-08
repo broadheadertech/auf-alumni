@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { Pagination } from "@/components/auf/Pagination";
-import { useServerPagination } from "@/lib/use-pagination";
+import { asPage, useServerPagination } from "@/lib/use-pagination";
 import { AdminPage } from "@/components/auf/admin-ui";
 
 type DSR = {
@@ -101,8 +101,10 @@ export default function CompliancePage() {
     );
   }
 
-  const dsrList = dsrs.page as DSR[];
-  const pagedDsrs = dsrPager.withRows(dsrList, dsrs.total);
+  // Tolerates a backend that has not been redeployed with pagination yet.
+  const dsrRes = asPage(dsrs);
+  const dsrList = (dsrRes?.page ?? []) as DSR[];
+  const pagedDsrs = dsrPager.withRows(dsrList, dsrRes?.total);
   const incidentList = incidents as Incident[];
 
   const handleStart = async () => {

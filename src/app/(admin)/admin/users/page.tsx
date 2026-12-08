@@ -33,7 +33,7 @@ import { EmptyState } from "@/components/auf/EmptyState";
 import { FilterPanel, type FilterField } from "@/components/auf/FilterPanel";
 import { BulkActionBar, SelectCheckbox } from "@/components/auf/BulkActionBar";
 import { Pagination } from "@/components/auf/Pagination";
-import { useServerPagination } from "@/lib/use-pagination";
+import { asPage, useServerPagination } from "@/lib/use-pagination";
 import { cn } from "@/lib/utils";
 import {
   AdminPage,
@@ -131,10 +131,12 @@ export default function AdminUsersPage() {
   // `list` is this page of accounts, not the whole filtered set -- the server
   // sliced it. Selection is therefore per-page, which is also the honest
   // behaviour: "select all" cannot mean rows the client has never seen.
-  const list = (users?.page ?? []) as UserRow[];
+  // Tolerates a backend that has not been redeployed with pagination yet.
+  const usersRes = asPage(users);
+  const list = (usersRes?.page ?? []) as UserRow[];
   const selection = useBulkSelection(list.map((u) => u._id));
 
-  const paged = pager.withRows(list, users?.total);
+  const paged = pager.withRows(list, usersRes?.total);
 
 
   const fields: FilterField[] = [

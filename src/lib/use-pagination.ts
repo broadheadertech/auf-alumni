@@ -254,3 +254,30 @@ export function useServerPagination<T>(options?: {
     },
   };
 }
+
+/**
+ * Read a paged query result that may arrive in either shape.
+ *
+ * A deployed frontend and its backend are not rebuilt at the same instant.
+ * When three queries here gained pagination, the live site -- built from an
+ * older commit -- kept calling them the old way and three admin pages fell to
+ * their error boundary. The backend now answers both shapes; this is the other
+ * half, so a page built against the paginated API still works if it is served
+ * by a backend that has not been updated yet.
+ *
+ * Returns undefined while the query is still loading, matching useQuery.
+ */
+export function asPage<T>(
+  result: T[] | { page: T[]; total: number; atCap?: boolean } | undefined | null,
+): { page: T[]; total: number; atCap: boolean } | undefined {
+  if (result === undefined || result === null) return undefined;
+  // The old shape: a bare array, which carries no total beyond its own length.
+  if (Array.isArray(result)) {
+    return { page: result, total: result.length, atCap: false };
+  }
+  return {
+    page: result.page,
+    total: result.total,
+    atCap: result.atCap ?? false,
+  };
+}

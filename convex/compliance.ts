@@ -35,8 +35,16 @@ export const listDataSubjectRequests = query({
     pageSize: v.optional(v.number()),
     /** Offset cursor from a previous page's `continueCursor`. */
     cursor: v.optional(v.union(v.string(), v.null())),
+    /**
+     * Deprecated, and still honoured: a caller passing `limit` is a frontend
+     * built before this query was paginated, and it expects a bare array.
+     * Dropping it broke the live admin pages, because Convex rejects unknown
+     * arguments before the handler is ever entered. Remove once the deployed
+     * frontend sends pageSize/cursor.
+     */
+    limit: v.optional(v.number()),
   },
-  handler: async (ctx, { type, pageSize: rawPageSize, cursor }) => {
+  handler: async (ctx, { type, pageSize: rawPageSize, cursor, limit }) => {
     await requireRole(ctx, ["super-admin"]);
     const candidates = type
       ? await ctx.db
@@ -69,6 +77,9 @@ export const listDataSubjectRequests = query({
         overdueFulfil,
       });
     }
+    // A legacy caller gets exactly what it got before: the rows, no wrapper.
+    if (limit !== undefined) return out.slice(0, Math.max(1, limit));
+
     return {
       ...sliced,
       // `out` is `sliced.page` decorated with SLA flags, same order and
