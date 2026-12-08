@@ -13,6 +13,7 @@ import { internalAction } from "../_generated/server";
 import { internal } from "../_generated/api";
 import { ConnectionRequestEmail } from "../../src/emails/ConnectionRequest";
 import { ConnectionAcceptedEmail } from "../../src/emails/ConnectionAccepted";
+import { appUrl as appUrlBase } from "../helpers/appUrl";
 
 export const sendConnectionEmail = internalAction({
   args: {
@@ -26,8 +27,7 @@ export const sendConnectionEmail = internalAction({
     ),
   },
   handler: async (ctx, { to, recipientName, requesterName, note, kind }): Promise<unknown> => {
-    const appUrl =
-      process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    const appUrl = appUrlBase();
     let subject: string;
     let html: string;
     if (kind === "request-received") {

@@ -39,6 +39,7 @@ import type * as employerOrgs from "../employerOrgs.js";
 import type * as enquiries from "../enquiries.js";
 import type * as events from "../events.js";
 import type * as feed from "../feed.js";
+import type * as helpers_appUrl from "../helpers/appUrl.js";
 import type * as helpers_audit from "../helpers/audit.js";
 import type * as helpers_experience from "../helpers/experience.js";
 import type * as helpers_indexedReads from "../helpers/indexedReads.js";
@@ -109,6 +110,7 @@ declare const fullApi: ApiFromModules<{
   enquiries: typeof enquiries;
   events: typeof events;
   feed: typeof feed;
+  "helpers/appUrl": typeof helpers_appUrl;
   "helpers/audit": typeof helpers_audit;
   "helpers/experience": typeof helpers_experience;
   "helpers/indexedReads": typeof helpers_indexedReads;

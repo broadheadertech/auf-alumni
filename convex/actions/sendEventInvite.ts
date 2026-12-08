@@ -11,6 +11,7 @@ import { render } from "@react-email/render";
 import { action } from "../_generated/server";
 import { internal } from "../_generated/api";
 import { EventInviteEmail } from "../../src/emails/EventInvite";
+import { appUrl as appUrlBase } from "../helpers/appUrl";
 
 export const sendEventInvite = action({
   args: {
@@ -23,8 +24,21 @@ export const sendEventInvite = action({
     eventDescription: v.string(),
   },
   handler: async (ctx, args): Promise<unknown> => {
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
-    const base = `${appUrl}/rsvp?e=${encodeURIComponent(args.eventId)}`;
+    const appUrl = appUrlBase();
+
+    // Record the invitation first and link by its token. The link used to
+    // carry the raw event id, which identified the event but not the person,
+    // so the page it opened had nothing to record an answer against -- it
+    // showed "RSVP recorded" and wrote nothing. The token is the identity.
+    const { token }: { token: string; reused: boolean } = await ctx.runMutation(
+      internal.events.createInvite,
+      {
+        eventId: args.eventId,
+        email: args.to,
+        invitedName: args.recipientName,
+      },
+    );
+    const base = `${appUrl}/rsvp?t=${encodeURIComponent(token)}`;
     const html = await render(
       EventInviteEmail({
         recipientName: args.recipientName,

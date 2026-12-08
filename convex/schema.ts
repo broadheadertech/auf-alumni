@@ -601,6 +601,31 @@ export default defineSchema({
       filterFields: ["category"],
     }),
 
+  // ---------- emailed event invitations ----------
+  // An invitation is sent to a typed-in address, which may belong to nobody on
+  // the platform, so the response cannot be keyed on a user. One row per
+  // invitation carries an unguessable token; the token IS the identity in the
+  // emailed link, exactly as cardActivations works, and it is what lets an
+  // RSVP be recorded without asking the recipient to sign in.
+  //
+  // Anyone holding the link can answer it. That is inherent to one-tap email
+  // RSVP and is why the token is random rather than derived from the event or
+  // the address: knowing either tells you nothing about the other.
+  eventInvites: defineTable({
+    token: v.string(),
+    eventId: v.id("events"),
+    email: v.string(),
+    invitedName: v.optional(v.string()),
+    invitedBy: v.optional(v.id("users")),
+    createdAt: v.number(),
+    // Set when the recipient answers. They may answer again to change it.
+    response: v.optional(v.string()), // "yes" | "maybe" | "no"
+    respondedAt: v.optional(v.number()),
+  })
+    .index("by_token", ["token"])
+    .index("by_event", ["eventId"])
+    .index("by_event_email", ["eventId", "email"]),
+
   rsvps: defineTable({
     eventId: v.id("events"),
     userId: v.id("users"),

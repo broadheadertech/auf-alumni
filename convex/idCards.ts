@@ -14,6 +14,7 @@ import { query, mutation } from "./_generated/server";
 import { api } from "./_generated/api";
 import { requireRole, type Role } from "./helpers/rbac";
 import { withAuditLog } from "./helpers/audit";
+import { appUrl as appUrlBase } from "./helpers/appUrl";
 
 const STAFF: Role[] = ["verifier", "moderator", "super-admin"];
 const ACTIVATION_TTL_MS = 30 * 60 * 1000;
@@ -289,7 +290,7 @@ export const issueActivation = mutation({
       expiresAt: now + ACTIVATION_TTL_MS,
     });
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    const appUrl = appUrlBase();
     const url = `${appUrl}/activate-id?token=${token}`;
 
     await ctx.scheduler.runAfter(0, api.actions.sendCardIssued.sendCardIssued, {
