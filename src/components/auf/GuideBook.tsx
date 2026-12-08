@@ -14,6 +14,7 @@
  */
 
 import { Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -74,6 +75,30 @@ function GuideBookInner({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<string | null>(requested);
 
+  /**
+   * Printing opens every walkthrough.
+   *
+   * Only one topic is open at a time on screen, and a closed one is not in
+   * the DOM at all -- so printing produced twenty-one headings and none of
+   * the content. No stylesheet can fix that; the panels have to exist.
+   *
+   * The listeners rather than the button alone, so Ctrl+P and the browser's
+   * own menu behave the same. flushSync because React would otherwise batch
+   * the state change and the browser would snapshot the page before the
+   * panels had rendered.
+   */
+  const [printing, setPrinting] = useState(false);
+  useEffect(() => {
+    const expand = () => flushSync(() => setPrinting(true));
+    const collapse = () => flushSync(() => setPrinting(false));
+    window.addEventListener("beforeprint", expand);
+    window.addEventListener("afterprint", collapse);
+    return () => {
+      window.removeEventListener("beforeprint", expand);
+      window.removeEventListener("afterprint", collapse);
+    };
+  }, []);
+
   const doneRaw = useSyncExternalStore(
     subscribeReadProgress,
     getReadSnapshot,
@@ -117,7 +142,7 @@ function GuideBookInner({
       </h1>
       <p className="mt-3 max-w-[64ch] text-[15px] ink-2">{SURFACE_INTRO[surface]}</p>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
+      <div data-print-hide className="mt-5 flex flex-wrap items-center gap-3">
         <div className="relative min-w-0 flex-1 sm:max-w-[360px]">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 ink-3" />
           <input
@@ -171,7 +196,7 @@ function GuideBookInner({
                   <TopicCard
                     key={topic.slug}
                     topic={topic}
-                    expanded={open === topic.slug || !!needle}
+                    expanded={printing || open === topic.slug || !!needle}
                     onToggle={() => setOpen(open === topic.slug ? null : topic.slug)}
                     done={done.includes(topic.slug)}
                     onDone={() => toggleDone(topic.slug)}
@@ -211,6 +236,7 @@ function TopicCard({
         className="flex w-full items-start gap-3 p-4 text-left hover:bg-[var(--surface-2)]"
       >
         <span
+          data-print-hide
           className={cn(
             "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px]",
             done
@@ -226,6 +252,7 @@ function TopicCard({
           <span className="mt-0.5 block text-[13px] ink-2">{topic.purpose}</span>
         </span>
         <ChevronDown
+          data-print-hide
           size={16}
           className={cn("mt-1 shrink-0 ink-3 transition-transform", expanded && "rotate-180")}
         />
@@ -260,7 +287,7 @@ function TopicCard({
             </div>
           )}
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          <div data-print-hide className="mt-4 flex flex-wrap items-center gap-2">
             {isOpenable(topic) && (
               <Link href={topic.href} className="auf-btn auf-btn-primary auf-btn-sm">
                 Open {topic.tab} <ArrowRight size={12} />

@@ -267,3 +267,81 @@
     border: 1px solid var(--border-soft);
   }
 }
+/* ---------------------------------------------------------------------------
+   Print.
+
+   There was none, so Ctrl+P and the guide's own Print button rendered the
+   screen: the fixed sidebar and sticky header reserved their space and then
+   repeated down the page, the content was squeezed into what was left, and
+   the interface controls -- search box, progress counter, the Print button
+   itself -- printed as though they were part of the document.
+
+   Anything that exists to be clicked is marked [data-print-hide] and is not
+   part of the printed document.
+--------------------------------------------------------------------------- */
+@media print {
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  /* The shells position their chrome fixed/sticky, which on paper repeats on
+     every sheet. With the chrome hidden, the content takes the full page. */
+  html,
+  body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  main {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Ink, not screen colour: hairlines and tinted panels turn to grey rules so
+     they survive a monochrome printer. */
+  .auf-card,
+  [class*="rounded-"] {
+    box-shadow: none !important;
+  }
+
+  .auf-card {
+    border: 1pt solid #ccc !important;
+    border-radius: 0 !important;
+  }
+
+  /* A walkthrough split across two sheets is hard to follow, so keep each one
+     whole where it fits, and never strand a heading at the foot of a page. */
+  .auf-card,
+  li,
+  figure,
+  table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+
+  @page {
+    margin: 16mm 14mm;
+  }
+}

@@ -152,7 +152,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
+        <header data-print-hide className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
           <div className="flex h-14 items-center gap-3 px-4 sm:px-6">
             <button
               type="button"
@@ -192,6 +192,7 @@ function Sidebar({
   const refreshHome = useSameRouteRefresh("/admin/dashboard");
   return (
     <aside
+      data-print-hide
       className={cn(
         "flex w-60 shrink-0 flex-col border-r",
         "border-[var(--admin-nav-edge)] bg-[var(--admin-nav)] text-[var(--admin-nav-ink)]",
