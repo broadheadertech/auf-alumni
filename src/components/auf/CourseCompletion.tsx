@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { ArrowRight, Award, BookOpen, Briefcase, Check, Loader2, MessageCircle, Share2, Sparkles } from "lucide-react";
 import { api } from "@/lib/convex-api";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 export type NextCourse = {
   slug: string;
@@ -61,7 +62,7 @@ export function CourseCompletion({
       setShared(true);
       toast.success("Shared with the alumni feed");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not share");
+      toast.error(errorText(err, "Could not share"));
     } finally {
       setSharing(false);
     }

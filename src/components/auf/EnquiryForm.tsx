@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { errorText } from "@/lib/errors";
 
 const TOPICS = [
   { value: "general", label: "General enquiry" },
@@ -96,7 +97,7 @@ function Inner({ className }: { className?: string }) {
       setMessage("");
       toast.success("Message sent — we'll reply within one business day.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not send your message");
+      toast.error(errorText(err, "Could not send your message"));
     } finally {
       setBusy(false);
     }

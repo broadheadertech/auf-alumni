@@ -31,6 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { AdminPage } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 const EVENT_CATEGORIES = [
   { value: "reunion", label: "Reunion" },
@@ -117,7 +118,7 @@ export default function NewEventPage() {
       });
     } catch (err) {
       // Failed upload: surface a toast and leave the rest of the form intact.
-      toast.error(err instanceof Error ? err.message : "Cover upload failed");
+      toast.error(errorText(err, "Cover upload failed"));
       if (coverInputRef.current) coverInputRef.current.value = "";
     } finally {
       setUploadingCover(false);
@@ -197,7 +198,7 @@ export default function NewEventPage() {
       const newId = (res as { eventId?: string } | undefined)?.eventId;
       router.push(newId ? `/admin/events/${newId}` : "/admin/events");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Publish failed");
+      toast.error(errorText(err, "Publish failed"));
     } finally {
       setSubmitting(false);
     }

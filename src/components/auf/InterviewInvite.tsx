@@ -25,6 +25,7 @@ import {
   type Interview,
 } from "@/lib/interview";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 export function InterviewInvite({
   applicationId,
@@ -60,7 +61,7 @@ export function InterviewInvite({
       setNote("");
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Could not send your reply",
+        errorText(err, "Could not send your reply"),
       );
     } finally {
       setBusy(false);

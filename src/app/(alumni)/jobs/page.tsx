@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { jobPostingSections } from "@/lib/job-posting";
+import { errorText } from "@/lib/errors";
 
 type Job = {
   _id: string;
@@ -246,7 +247,7 @@ export default function JobsBoardPage() {
       setDialogJobId(null);
       resetApplyForm();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Apply failed");
+      toast.error(errorText(err, "Apply failed"));
     } finally {
       setBusyJobId(null);
     }

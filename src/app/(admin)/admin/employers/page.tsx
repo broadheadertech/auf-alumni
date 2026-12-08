@@ -18,7 +18,6 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
-import { ConvexError } from "convex/values";
 import type { FunctionReturnType } from "convex/server";
 import { toast } from "sonner";
 import {
@@ -63,6 +62,7 @@ import {
   StatStrip,
   THead,
 } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 type EmployerView = FunctionReturnType<typeof api.adminData.employers>[number];
 type ContractFilter = EmployerView["contractState"];
@@ -91,14 +91,6 @@ const hiredOf = (e: EmployerView) =>
     (sum, p) => sum + p.applicants.filter((a) => a.stage === "hired").length,
     0,
   );
-
-function errorMessage(err: unknown, fallback: string): string {
-  if (err instanceof ConvexError) {
-    const data = err.data as { message?: string } | string;
-    return typeof data === "string" ? data : data?.message ?? fallback;
-  }
-  return err instanceof Error ? err.message : fallback;
-}
 
 export default function AdminEmployersPage() {
   const asOf = useAsOf();
@@ -533,7 +525,7 @@ function AddEmployerDialog({
       reset();
       onClose();
     } catch (err) {
-      toast.error(errorMessage(err, "Could not add employer"));
+      toast.error(errorText(err, "Could not add employer"));
     } finally {
       setBusy(false);
     }

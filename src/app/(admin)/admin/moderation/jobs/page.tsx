@@ -34,6 +34,7 @@ import { BulkActionBar, SelectCheckbox } from "@/components/auf/BulkActionBar";
 import { runBulk, useBulkSelection } from "@/lib/use-bulk-selection";
 import { cn } from "@/lib/utils";
 import { AdminPage } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 type PendingJob = {
   _id: string;
@@ -140,7 +141,7 @@ export default function JobModerationPage() {
       await approveJob({ jobId: job._id as never });
       toast.success(`“${job.title}” approved — now live to alumni`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Approve failed");
+      toast.error(errorText(err, "Approve failed"));
     } finally {
       setBusyId(null);
     }
@@ -158,7 +159,7 @@ export default function JobModerationPage() {
       setRejectingId(null);
       setReason("");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Reject failed");
+      toast.error(errorText(err, "Reject failed"));
     } finally {
       setBusyId(null);
     }

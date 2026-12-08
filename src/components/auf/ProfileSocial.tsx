@@ -53,6 +53,7 @@ import {
 } from "@/components/ui/select";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 type Props = {
   /** Convex `Id<"users">` for the profile owner. Stringified across the
@@ -130,7 +131,7 @@ export function FollowControl({
       await follow({ followeeId: profileUserId as unknown as never });
       toast.success("Following");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not follow");
+      toast.error(errorText(err, "Could not follow"));
     } finally {
       setBusy(false);
     }
@@ -143,7 +144,7 @@ export function FollowControl({
       toast.success("Unfollowed");
       setArmedUnfollow(false);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not unfollow");
+      toast.error(errorText(err, "Could not unfollow"));
     } finally {
       setBusy(false);
     }
@@ -257,7 +258,7 @@ function SkillsEndorsements({
         toast.success(`Endorsed ${skill}`);
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not endorse");
+      toast.error(errorText(err, "Could not endorse"));
     } finally {
       setBusy(null);
     }
@@ -430,7 +431,7 @@ function Recommendations({
       setRelationship("peer");
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Could not send recommendation",
+        errorText(err, "Could not send recommendation"),
       );
     } finally {
       setSubmitting(false);
@@ -451,7 +452,7 @@ function Recommendations({
         decision === "published" ? "Recommendation published" : "Declined",
       );
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not update");
+      toast.error(errorText(err, "Could not update"));
     } finally {
       setDecidingId(null);
     }

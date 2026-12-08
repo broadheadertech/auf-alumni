@@ -39,6 +39,7 @@ import {
   type Interview,
 } from "@/lib/interview";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 export function InterviewScheduler({
   applicationId,
@@ -91,7 +92,7 @@ export function InterviewScheduler({
       setOpen(false);
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Could not schedule the interview",
+        errorText(err, "Could not schedule the interview"),
       );
     } finally {
       setBusy(false);
@@ -105,7 +106,7 @@ export function InterviewScheduler({
       toast.success("Interview cancelled");
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Could not cancel the interview",
+        errorText(err, "Could not cancel the interview"),
       );
     } finally {
       setBusy(false);

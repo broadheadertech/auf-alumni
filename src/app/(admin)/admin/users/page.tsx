@@ -48,6 +48,7 @@ import {
   Tr,
   type RowAction,
 } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 type UserRow = {
   _id: string;
@@ -188,7 +189,7 @@ export default function AdminUsersPage() {
       await fn();
       toast.success(success);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Action failed");
+      toast.error(errorText(err, "Action failed"));
     } finally {
       setBusyId(null);
     }

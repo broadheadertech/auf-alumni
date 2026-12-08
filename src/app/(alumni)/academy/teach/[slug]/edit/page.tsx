@@ -16,6 +16,7 @@ import {
 import { api } from "@/lib/convex-api";
 import type { Id } from "../../../../../../../convex/_generated/dataModel";
 import { EmptyState } from "@/components/auf/EmptyState";
+import { errorText } from "@/lib/errors";
 
 type Lesson = {
   _id: string;
@@ -157,7 +158,7 @@ export default function EditCoursePage({
       });
       toast.success("Saved");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Save failed");
+      toast.error(errorText(err, "Save failed"));
     } finally {
       setSavingMeta(false);
     }
@@ -174,7 +175,7 @@ export default function EditCoursePage({
         toast.success("Published — alumni can now enroll");
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not change status");
+      toast.error(errorText(err, "Could not change status"));
     } finally {
       setStatusBusy(false);
     }
@@ -220,7 +221,7 @@ export default function EditCoursePage({
       toast.success("Lesson added");
       resetLessonForm();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not add lesson");
+      toast.error(errorText(err, "Could not add lesson"));
     } finally {
       setAddingLesson(false);
     }
@@ -233,7 +234,7 @@ export default function EditCoursePage({
       await deleteLesson({ lessonId: lessonId as Id<"academyLessons"> });
       toast.success("Lesson deleted");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Delete failed");
+      toast.error(errorText(err, "Delete failed"));
     } finally {
       setDeletingId(null);
     }

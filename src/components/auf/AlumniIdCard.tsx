@@ -29,6 +29,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 const STATUS_TONE: Record<CardStatus, string> = {
   issued: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
@@ -101,7 +102,7 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
       toast.success("Card bound to " + alumna.name);
       setUidInput("");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to bind");
+      toast.error(errorText(err, "Failed to bind"));
     }
   };
 
@@ -130,7 +131,7 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
         );
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to send");
+      toast.error(errorText(err, "Failed to send"));
     } finally {
       setSending(false);
     }
@@ -153,7 +154,7 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
         toast.error("This card predates the current security scheme — re-issue the PIN");
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not verify");
+      toast.error(errorText(err, "Could not verify"));
       setVResult("fail");
     }
   };

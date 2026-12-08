@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { ArrowRight, Check, ShieldAlert } from "lucide-react";
 import { api } from "@/lib/convex-api";
 import { AuthShell, Field } from "@/components/auf/AuthChrome";
+import { errorText } from "@/lib/errors";
 
 const MIN_PASSWORD_LENGTH = 12;
 const REDIRECT_DELAY_MS = 1500;
@@ -188,7 +189,7 @@ function ResetForm() {
         }
       }
       const message =
-        err instanceof Error ? err.message : "Something went wrong";
+        errorText(err, "Something went wrong");
       toast.error(message);
     } finally {
       setSubmitting(false);

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 type Tab = "incoming" | "outgoing" | "connected";
 
@@ -69,7 +70,7 @@ export default function ConnectionsPage() {
       await fn();
       toast.success(success);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Action failed");
+      toast.error(errorText(err, "Action failed"));
     } finally {
       setBusyId(null);
     }

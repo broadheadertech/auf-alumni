@@ -30,6 +30,7 @@ import { parseBatchInput } from "@/lib/batch-input";
 import { cn } from "@/lib/utils";
 import { Pagination } from "@/components/auf/Pagination";
 import { usePagination } from "@/lib/use-pagination";
+import { errorText } from "@/lib/errors";
 
 const FILTER_KEYS = [
   "q",
@@ -269,7 +270,7 @@ function ApplicantsInner() {
         `${a.snapshot?.displayName ?? "Applicant"} → ${STAGE_LABEL[next]}`,
       );
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to move");
+      toast.error(errorText(err, "Failed to move"));
     }
   };
 
@@ -283,7 +284,7 @@ function ApplicantsInner() {
           : "Review mark cleared",
       );
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to update");
+      toast.error(errorText(err, "Failed to update"));
     }
   };
 

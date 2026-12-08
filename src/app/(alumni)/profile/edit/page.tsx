@@ -54,6 +54,7 @@ import {
 } from "@/components/auf/ProfilePreviewSwitcher";
 import { prepareImageForUpload } from "@/lib/image-upload";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 const CURRENT_YEAR = new Date().getFullYear();
 const BATCH_OPTIONS: number[] = [];
@@ -306,7 +307,7 @@ export default function ProfileEditPage() {
       await setPhoto({ storageId: storageId as unknown as never });
       toast.success("Photo updated");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Upload failed");
+      toast.error(errorText(err, "Upload failed"));
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -318,7 +319,7 @@ export default function ProfileEditPage() {
       await setPhoto({ storageId: undefined });
       toast.success("Photo removed");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not remove");
+      toast.error(errorText(err, "Could not remove"));
     }
   };
 
@@ -361,7 +362,7 @@ export default function ProfileEditPage() {
       });
       toast.success("Profile saved");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Save failed");
+      toast.error(errorText(err, "Save failed"));
     } finally {
       setSubmitting(false);
     }

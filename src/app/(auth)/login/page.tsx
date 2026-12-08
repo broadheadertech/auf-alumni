@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { ArrowRight, GraduationCap, Lock } from "lucide-react";
 import { LoginSchema, type LoginInput } from "@/lib/schemas/user";
 import { AuthShell, Field } from "@/components/auf/AuthChrome";
+import { errorText } from "@/lib/errors";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,7 +41,7 @@ export default function LoginPage() {
       router.push("/welcome");
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : "Invalid email or password";
+        errorText(err, "Invalid email or password");
       toast.error(message);
     } finally {
       setSubmitting(false);

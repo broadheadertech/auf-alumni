@@ -15,7 +15,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
-import { ConvexError } from "convex/values";
 import { toast } from "sonner";
 import {
   Building2,
@@ -52,6 +51,7 @@ import {
   Stat,
   StatStrip,
 } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 const DAY = 86_400_000;
 
@@ -59,14 +59,6 @@ const DAY = 86_400_000;
 function daysSince(iso: string): number {
   const today = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").getTime();
   return Math.max(0, Math.round((today - new Date(iso + "T00:00:00Z").getTime()) / DAY));
-}
-
-function errorMessage(err: unknown, fallback: string): string {
-  if (err instanceof ConvexError) {
-    const data = err.data as { message?: string } | string;
-    return typeof data === "string" ? data : data?.message ?? fallback;
-  }
-  return err instanceof Error ? err.message : fallback;
 }
 
 export default function AdminJobDetailPage() {
@@ -120,7 +112,7 @@ export default function AdminJobDetailPage() {
       await approveJob({ jobId: posting.id as never });
       toast.success(`“${posting.title}” approved — now published`);
     } catch (err) {
-      toast.error(errorMessage(err, "Approve failed"));
+      toast.error(errorText(err, "Approve failed"));
     } finally {
       setBusy(false);
     }
@@ -139,7 +131,7 @@ export default function AdminJobDetailPage() {
       setRejectOpen(false);
       setReason("");
     } catch (err) {
-      toast.error(errorMessage(err, "Reject failed"));
+      toast.error(errorText(err, "Reject failed"));
     } finally {
       setBusy(false);
     }

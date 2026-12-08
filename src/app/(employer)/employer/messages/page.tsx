@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { StageBadge } from "@/components/auf/AdminBits";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 export default function EmployerMessagesPage() {
   return (
@@ -163,7 +164,7 @@ function MessagesInner() {
       await sendMessage({ recipientId: selected.userId as never, content: text });
       setDraft("");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Message not sent");
+      toast.error(errorText(err, "Message not sent"));
     } finally {
       setSending(false);
     }

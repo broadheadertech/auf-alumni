@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 type Thread = {
   threadId: string;
@@ -95,7 +96,7 @@ function MessagesInner() {
       });
       setDraft("");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Send failed");
+      toast.error(errorText(err, "Send failed"));
     } finally {
       setSending(false);
     }

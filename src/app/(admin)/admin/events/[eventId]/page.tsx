@@ -47,6 +47,7 @@ import { cn } from "@/lib/utils";
 import {
   DetailPage,
 } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 export default function AdminEventDetailPage() {
   const params = useParams<{ eventId: string }>();
@@ -108,7 +109,7 @@ export default function AdminEventDetailPage() {
       });
       toast.success(`Invitation sent to ${email.trim()}`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Send failed");
+      toast.error(errorText(err, "Send failed"));
     } finally {
       setSending(false);
     }

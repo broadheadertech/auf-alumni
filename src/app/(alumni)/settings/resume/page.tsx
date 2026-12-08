@@ -24,6 +24,7 @@ import {
   Upload,
 } from "lucide-react";
 import { api } from "@/lib/convex-api";
+import { errorText } from "@/lib/errors";
 
 type ResumeMeta = {
   filename: string;
@@ -79,7 +80,7 @@ export default function ResumeSettingsPage() {
       toast.success("Resume saved");
       if (fileRef.current) fileRef.current.value = "";
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Upload failed");
+      toast.error(errorText(err, "Upload failed"));
     } finally {
       setUploading(false);
     }
@@ -93,7 +94,7 @@ export default function ResumeSettingsPage() {
       await removeResume({});
       toast.success("Resume removed");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed");
+      toast.error(errorText(err, "Failed"));
     } finally {
       setRemoving(false);
     }

@@ -7,6 +7,7 @@ import { useMutation } from "convex/react";
 import { toast } from "sonner";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { api } from "@/lib/convex-api";
+import { errorText } from "@/lib/errors";
 
 const CATEGORIES = [
   { id: "career", label: "Career" },
@@ -67,7 +68,7 @@ export default function NewCoursePage() {
       toast.success("Draft created — add your first lesson");
       router.push(`/academy/teach/${result.slug}/edit`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not create course");
+      toast.error(errorText(err, "Could not create course"));
     } finally {
       setBusy(false);
     }

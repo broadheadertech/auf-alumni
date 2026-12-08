@@ -47,6 +47,7 @@ import { useCollegePrograms } from "@/lib/use-program-options";
 import { parseBatchInput } from "@/lib/batch-input";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { errorText } from "@/lib/errors";
 
 const FILTER_KEYS = [
   "q",
@@ -324,7 +325,7 @@ function EventRow({ event }: { event: EventView }) {
           : "No longer shown to visitors",
       );
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not change visibility");
+      toast.error(errorText(err, "Could not change visibility"));
     } finally {
       setBusy(false);
     }

@@ -31,6 +31,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { errorText } from "@/lib/errors";
 
 type DiscoveryProfile = {
   openToWork?: boolean;
@@ -94,7 +95,7 @@ export default function SettingsPage() {
       ]);
       toast.success("Discovery banners saved");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not save");
+      toast.error(errorText(err, "Could not save"));
     } finally {
       setSavingDiscovery(false);
     }
@@ -143,7 +144,7 @@ export default function SettingsPage() {
       router.push("/");
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Could not delete account",
+        errorText(err, "Could not delete account"),
       );
     } finally {
       setDeleting(false);

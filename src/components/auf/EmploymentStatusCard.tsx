@@ -31,6 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useLookupOptions } from "@/lib/use-lookup-options";
+import { errorText } from "@/lib/errors";
 
 /** Select needs a non-empty value, so "no status" gets a sentinel. */
 const CLEARED = "__cleared";
@@ -71,7 +72,7 @@ export function EmploymentStatusCard({
       setReason("");
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Could not change the status",
+        errorText(err, "Could not change the status"),
       );
     } finally {
       setSaving(false);

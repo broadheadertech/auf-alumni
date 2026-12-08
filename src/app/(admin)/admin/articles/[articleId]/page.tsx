@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { cn } from "@/lib/utils";
 import { DetailPage } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 type Article = {
   _id: string;
@@ -128,7 +129,7 @@ export default function AdminArticleEditorPage() {
       if (res) setForm((f) => (f ? { ...f, slug: res.slug } : f));
       return true;
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Save failed");
+      toast.error(errorText(err, "Save failed"));
       return false;
     }
   };
@@ -146,7 +147,7 @@ export default function AdminArticleEditorPage() {
       await setStatus({ articleId: article._id as never, status });
       toast.success(message);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Update failed");
+      toast.error(errorText(err, "Update failed"));
     } finally {
       setBusy(false);
     }
@@ -160,7 +161,7 @@ export default function AdminArticleEditorPage() {
       toast.success("Article deleted");
       router.push("/admin/articles");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Delete failed");
+      toast.error(errorText(err, "Delete failed"));
       setBusy(false);
     }
   };
@@ -189,7 +190,7 @@ export default function AdminArticleEditorPage() {
       await setCover({ articleId: article._id as never, storageId: storageId as never });
       toast.success("Cover image updated");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Upload failed");
+      toast.error(errorText(err, "Upload failed"));
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -320,7 +321,7 @@ export default function AdminArticleEditorPage() {
                   setCover({ articleId: article._id as never, storageId: undefined }).then(
                     () => toast.success("Cover removed"),
                     (err: unknown) =>
-                      toast.error(err instanceof Error ? err.message : "Could not remove"),
+                      toast.error(errorText(err, "Could not remove")),
                   )
                 }
               >

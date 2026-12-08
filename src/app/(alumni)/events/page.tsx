@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/convex-api";
 import { EmptyState } from "@/components/auf/EmptyState";
+import { errorText } from "@/lib/errors";
 
 type EventCategory =
   | "reunion"
@@ -102,7 +103,7 @@ export default function EventsPage() {
         toast.success("RSVP'd");
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "RSVP failed");
+      toast.error(errorText(err, "RSVP failed"));
     }
   };
 

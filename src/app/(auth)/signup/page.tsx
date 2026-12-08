@@ -21,6 +21,7 @@ import { ArrowRight, Check, GraduationCap } from "lucide-react";
 import { SignupSchema, type SignupInput } from "@/lib/schemas/user";
 import { api } from "@/lib/convex-api";
 import { AuthShell, Field } from "@/components/auf/AuthChrome";
+import { errorText } from "@/lib/errors";
 
 const PRIVACY_NOTICE_VERSION = "1.0";
 
@@ -58,7 +59,7 @@ export default function SignupPage() {
       router.push("/verify");
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : "Something went wrong";
+        errorText(err, "Something went wrong");
       toast.error(message);
     } finally {
       setSubmitting(false);

@@ -10,6 +10,7 @@
  */
 
 import { useCallback, useMemo, useState } from "react";
+import { errorText } from "@/lib/errors";
 
 export function useBulkSelection(visibleIds: string[]) {
   const [picked, setPicked] = useState<Set<string>>(() => new Set());
@@ -83,7 +84,9 @@ export async function runBulk(
     else
       failed.push({
         id: ids[i],
-        message: r.reason instanceof Error ? r.reason.message : "Failed",
+        // Each failure is reported per row, so it goes through the same
+        // extraction as every other error rather than printing the raw one.
+        message: errorText(r.reason, "Failed"),
       });
   });
   return { ok, failed };

@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { ArrowRight, Mail } from "lucide-react";
 import { api } from "@/lib/convex-api";
 import { AuthShell, Field } from "@/components/auf/AuthChrome";
+import { errorText } from "@/lib/errors";
 
 export default function ForgotPasswordPage() {
   const requestReset = useAction(api.authResetHelpers.requestPasswordReset);
@@ -39,7 +40,7 @@ export default function ForgotPasswordPage() {
       setSent(true);
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : "Something went wrong";
+        errorText(err, "Something went wrong");
       toast.error(message);
     } finally {
       setSubmitting(false);

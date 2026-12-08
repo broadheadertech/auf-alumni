@@ -19,6 +19,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { EmptyState } from "@/components/auf/EmptyState";
+import { errorText } from "@/lib/errors";
 
 const PLAN_TIERS = [
   { value: "starter", label: "Starter — ₱2,000 · 1 post / mo" },
@@ -79,7 +80,7 @@ export default function EmployerBillingPage() {
         PLAN_TIERS.find((p) => p.value === planTier)?.label ?? planTier;
       toast.success(`Plan activated — ${label.split(" — ")[0]} (demo, no charge)`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Plan change failed");
+      toast.error(errorText(err, "Plan change failed"));
     } finally {
       setBusy(false);
     }

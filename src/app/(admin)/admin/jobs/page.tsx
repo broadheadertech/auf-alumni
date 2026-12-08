@@ -15,7 +15,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
-import { ConvexError } from "convex/values";
 import type { FunctionReturnType } from "convex/server";
 import { toast } from "sonner";
 import { ArrowUpDown, Check, ChevronRight, Loader2, X } from "lucide-react";
@@ -46,6 +45,7 @@ import { useUrlFilters } from "@/lib/use-url-filters";
 import { cn } from "@/lib/utils";
 import { Pagination } from "@/components/auf/Pagination";
 import { usePagination } from "@/lib/use-pagination";
+import { errorText } from "@/lib/errors";
 
 type EmployerView = FunctionReturnType<typeof api.adminData.employers>[number];
 type PostingView = EmployerView["postings"][number];
@@ -68,14 +68,6 @@ const STATUS_FILTERS: { value: PostingStatus; label: string }[] = [
   { value: "rejected", label: "Rejected" },
   { value: "draft", label: "Draft" },
 ];
-
-function errorMessage(err: unknown, fallback: string): string {
-  if (err instanceof ConvexError) {
-    const data = err.data as { message?: string } | string;
-    return typeof data === "string" ? data : data?.message ?? fallback;
-  }
-  return err instanceof Error ? err.message : fallback;
-}
 
 export default function AdminJobsPage() {
   const asOf = useAsOf();
@@ -190,7 +182,7 @@ export default function AdminJobsPage() {
       await approveJob({ jobId: r.posting.id as never });
       toast.success(`“${r.posting.title}” approved — now published`);
     } catch (err) {
-      toast.error(errorMessage(err, "Approve failed"));
+      toast.error(errorText(err, "Approve failed"));
     } finally {
       setBusyId(null);
     }
@@ -210,7 +202,7 @@ export default function AdminJobsPage() {
       setRejecting(null);
       setReason("");
     } catch (err) {
-      toast.error(errorMessage(err, "Reject failed"));
+      toast.error(errorText(err, "Reject failed"));
     } finally {
       setBusyId(null);
     }

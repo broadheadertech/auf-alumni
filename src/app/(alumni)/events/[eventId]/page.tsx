@@ -19,6 +19,7 @@ import { api } from "@/lib/convex-api";
 import { buildEventIcs, googleCalendarUrl } from "@/lib/calendar";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";
 import { EmptyState } from "@/components/auf/EmptyState";
+import { errorText } from "@/lib/errors";
 
 type Attendee = {
   displayName: string;
@@ -145,7 +146,7 @@ export default function EventDetailPage() {
         toast.success("RSVP'd");
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "RSVP failed");
+      toast.error(errorText(err, "RSVP failed"));
     }
   };
 

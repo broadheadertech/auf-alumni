@@ -22,6 +22,7 @@ import {
   type NextCourse,
 } from "@/components/auf/CourseCompletion";
 import { EmptyState } from "@/components/auf/EmptyState";
+import { errorText } from "@/lib/errors";
 
 type Lesson = {
   _id: string;
@@ -146,7 +147,7 @@ export default function CourseDetailPage({
       await enroll({ courseId: course._id as Id<"academyCourses"> });
       toast.success("Enrolled — you're in!");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Enroll failed");
+      toast.error(errorText(err, "Enroll failed"));
     } finally {
       setBusy(false);
     }

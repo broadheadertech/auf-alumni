@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Source_Serif_4, JetBrains_Mono } from "next/font/google";
 import { Suspense } from "react";
+import { Toaster } from "@/components/ui/sonner";
 import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server";
 import "./globals.css";
 import { ConvexClientProvider } from "@/components/providers/ConvexClientProvider";
@@ -50,6 +51,23 @@ export default function RootLayout({
             <Suspense fallback={null}>
               <AnalyticsProvider>{children}</AnalyticsProvider>
             </Suspense>
+            {/*
+              Every toast in the application went nowhere until this was here.
+              The component existed and was never rendered, so all 295 calls to
+              toast.error / toast.success were silent -- a wrong password gave
+              no feedback at all, and neither did a failed save. Mounted once
+              at the root so every surface has it, rather than per layout where
+              one could be forgotten again.
+            */}
+            <Toaster
+              position="top-center"
+              richColors
+              closeButton
+              // Long enough to read a sentence; failures stay until dismissed,
+              // because an error that vanishes before it is read is the same
+              // as no error.
+              duration={5000}
+            />
           </ConvexClientProvider>
         </body>
       </html>

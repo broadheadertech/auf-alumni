@@ -22,6 +22,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { errorText } from "@/lib/errors";
 
 type Props = {
   /** The other user's userId (the profile owner). */
@@ -84,7 +85,7 @@ export function ConnectButton({ otherUserId, className }: Props) {
       setNoteOpen(false);
       setNote("");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not send request");
+      toast.error(errorText(err, "Could not send request"));
     } finally {
       setBusy(false);
     }
@@ -97,7 +98,7 @@ export function ConnectButton({ otherUserId, className }: Props) {
         await fn();
         toast.success(success);
       } catch (err) {
-        toast.error(err instanceof Error ? err.message : "Something went wrong");
+        toast.error(errorText(err, "Something went wrong"));
       } finally {
         setBusy(false);
       }

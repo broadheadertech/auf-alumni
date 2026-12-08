@@ -26,6 +26,7 @@ import { AUFAvatar } from "@/components/auf/AUFAvatar";
 import { ConnectButton } from "@/components/auf/ConnectButton";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { jobPostingSections } from "@/lib/job-posting";
+import { errorText } from "@/lib/errors";
 
 type GradKey = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -178,7 +179,7 @@ export default function JobDetailPage() {
       toast.success("Application sent");
       setApplied(true);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Apply failed");
+      toast.error(errorText(err, "Apply failed"));
     } finally {
       setBusy(false);
     }

@@ -36,6 +36,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { cn } from "@/lib/utils";
 import { AdminPage } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 type Config = {
   kind: LookupKind;
@@ -161,7 +162,7 @@ function ReferenceList({ config }: { config: Config }) {
       toast.success(success);
       return true;
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong");
+      toast.error(errorText(err, "Something went wrong"));
       return false;
     }
   };

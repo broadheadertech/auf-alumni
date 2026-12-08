@@ -28,6 +28,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { api } from "@/lib/convex-api";
+import { errorText } from "@/lib/errors";
 
 function fmtEventTime(ms: number): string {
   return new Date(ms).toLocaleString("en-PH", {
@@ -116,11 +117,9 @@ function Inner() {
         setState("saved");
       })
       .catch((e: unknown) => {
-        setError(
-          e instanceof Error && e.message
-            ? e.message.replace(/^\[.*?\]\s*/, "")
-            : "We could not record your reply.",
-        );
+        // Was a hand-rolled strip of one leading bracket group, which left
+        // the rest of the serialised failure on screen for the invitee.
+        setError(errorText(e, "We could not record your reply."));
         setState("failed");
       });
   }, [token, wanted, respond]);

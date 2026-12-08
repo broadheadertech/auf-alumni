@@ -15,7 +15,6 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
-import { ConvexError } from "convex/values";
 import type { FunctionReturnType } from "convex/server";
 import { toast } from "sonner";
 import {
@@ -64,6 +63,7 @@ import {
   Stat,
   StatStrip,
 } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 type EmployerView = NonNullable<FunctionReturnType<typeof api.adminData.employer>>;
 type PostingView = EmployerView["postings"][number];
@@ -83,14 +83,6 @@ const TIER_VALUE: Record<EmployerTier, "partner" | "verified" | "unverified"> = 
 function daysFromToday(iso: string): number {
   const today = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").getTime();
   return Math.round((new Date(iso + "T00:00:00Z").getTime() - today) / DAY);
-}
-
-function errorMessage(err: unknown, fallback: string): string {
-  if (err instanceof ConvexError) {
-    const data = err.data as { message?: string } | string;
-    return typeof data === "string" ? data : data?.message ?? fallback;
-  }
-  return err instanceof Error ? err.message : fallback;
 }
 
 export default function EmployerDetailPage() {
@@ -384,7 +376,7 @@ function EditContractDialog({
       toast.success(`${employer.name} updated`);
       onClose();
     } catch (err) {
-      toast.error(errorMessage(err, "Could not update employer"));
+      toast.error(errorText(err, "Could not update employer"));
     } finally {
       setBusy(false);
     }
@@ -625,7 +617,7 @@ function DocSlot({
       });
       toast.success(`${label} uploaded`);
     } catch (err) {
-      toast.error(errorMessage(err, "Upload failed"));
+      toast.error(errorText(err, "Upload failed"));
     } finally {
       setBusy(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -639,7 +631,7 @@ function DocSlot({
       await removeDocument({ employerOrgId: employerId as never, kind });
       toast.success(`${label} removed`);
     } catch (err) {
-      toast.error(errorMessage(err, "Could not remove"));
+      toast.error(errorText(err, "Could not remove"));
     } finally {
       setBusy(false);
     }

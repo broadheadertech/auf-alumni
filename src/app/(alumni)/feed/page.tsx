@@ -26,6 +26,7 @@ import {
 import { api } from "@/lib/convex-api";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";
 import { ConnectButton } from "@/components/auf/ConnectButton";
+import { errorText } from "@/lib/errors";
 
 type Post = {
   _id: string;
@@ -116,7 +117,7 @@ export default function FeedPage() {
       toast.success("Posted");
       setDraft("");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not post");
+      toast.error(errorText(err, "Could not post"));
     } finally {
       setSubmitting(false);
     }
@@ -127,7 +128,7 @@ export default function FeedPage() {
       await deletePost({ postId: postId as unknown as never });
       toast.success("Deleted");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Delete failed");
+      toast.error(errorText(err, "Delete failed"));
     }
   };
 

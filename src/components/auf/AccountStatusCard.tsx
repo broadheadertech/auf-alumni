@@ -33,6 +33,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 type Decision = "deactivated" | "rejected";
 
@@ -70,7 +71,7 @@ export function AccountStatusCard({
       toast.success(success);
       return true;
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Action failed");
+      toast.error(errorText(err, "Action failed"));
       return false;
     } finally {
       setBusy(false);

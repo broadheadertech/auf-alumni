@@ -28,6 +28,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AdminPage } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 const DEGREES = ["Undergraduate", "Graduate"] as const;
 
@@ -77,7 +78,7 @@ export default function AdminSettingsPage() {
           : "Taxonomy already has data — nothing to seed",
       );
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Seed failed");
+      toast.error(errorText(err, "Seed failed"));
     } finally {
       setSeeding(false);
     }
@@ -182,7 +183,7 @@ function CollegesPanel({
       setName("");
       setShortName("");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to add");
+      toast.error(errorText(err, "Failed to add"));
     } finally {
       setBusy(false);
     }
@@ -203,7 +204,7 @@ function CollegesPanel({
       toast.success("College updated");
       setEditId(null);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Update failed");
+      toast.error(errorText(err, "Update failed"));
     }
   };
   const onArchive = async (c: College) => {
@@ -223,7 +224,7 @@ function CollegesPanel({
       await setArchived({ collegeId: c._id as never, archived: !c.archived });
       toast.success(c.archived ? "College restored" : "College archived");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed");
+      toast.error(errorText(err, "Failed"));
     }
   };
 
@@ -403,7 +404,7 @@ function ProgramsPanel({
       toast.success(`Added ${name.trim()}`);
       setName("");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to add");
+      toast.error(errorText(err, "Failed to add"));
     } finally {
       setBusy(false);
     }
@@ -426,7 +427,7 @@ function ProgramsPanel({
       toast.success("Program updated");
       setEditId(null);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Update failed");
+      toast.error(errorText(err, "Update failed"));
     }
   };
   const onArchive = async (p: Program) => {
@@ -434,7 +435,7 @@ function ProgramsPanel({
       await setArchived({ programId: p._id as never, archived: !p.archived });
       toast.success(p.archived ? "Program restored" : "Program archived");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed");
+      toast.error(errorText(err, "Failed"));
     }
   };
 

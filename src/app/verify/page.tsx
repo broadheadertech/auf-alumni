@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/select";
 import { VerifiedBadge } from "@/components/auf/VerifiedBadge";
 import { SiteNav, SiteFooter } from "@/components/auf/SiteNav";
+import { errorText } from "@/lib/errors";
 
 const CURRENT_YEAR = new Date().getFullYear();
 const BATCH_OPTIONS: number[] = [];
@@ -98,7 +99,7 @@ export default function VerifyPage() {
         toast.success("Submitted for review");
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Submission failed";
+      const message = errorText(err, "Submission failed");
       toast.error(message);
     } finally {
       setSubmitting(false);

@@ -23,6 +23,7 @@ import { FilterPanel, type FilterField } from "@/components/auf/FilterPanel";
 import { BulkActionBar, SelectCheckbox } from "@/components/auf/BulkActionBar";
 import { cn } from "@/lib/utils";
 import { AdminPage } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 type Enquiry = {
   _id: string;
@@ -152,7 +153,7 @@ export default function AdminEnquiriesPage() {
       setNoteFor(null);
       setNoteDraft("");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not save the note");
+      toast.error(errorText(err, "Could not save the note"));
     } finally {
       setBusy(false);
     }

@@ -21,6 +21,7 @@ import { FilterPanel, type FilterField } from "@/components/auf/FilterPanel";
 import { useUrlFilters } from "@/lib/use-url-filters";
 import { cn } from "@/lib/utils";
 import { AdminPage } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 type Row = {
   _id: string;
@@ -113,7 +114,7 @@ export default function AdminArticlesPage() {
       const res = (await createDraft({})) as { articleId: string } | undefined;
       if (res) router.push(`/admin/articles/${res.articleId}`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not create article");
+      toast.error(errorText(err, "Could not create article"));
       setBusy(false);
     }
   };
@@ -124,7 +125,7 @@ export default function AdminArticlesPage() {
       await seedSamples({});
       toast.success("Loaded sample articles");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not load samples");
+      toast.error(errorText(err, "Could not load samples"));
     } finally {
       setBusy(false);
     }

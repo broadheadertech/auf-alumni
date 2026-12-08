@@ -22,6 +22,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AdminPage } from "@/components/auf/admin-ui";
+import { errorText } from "@/lib/errors";
 
 const PAGE_KEY = "home";
 
@@ -77,7 +78,7 @@ export default function AdminContentPage() {
       toast.success("Main page updated");
       setDraft({});
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Save failed");
+      toast.error(errorText(err, "Save failed"));
     } finally {
       setSaving(false);
     }

@@ -38,6 +38,7 @@ import { EmptyState } from "@/components/auf/EmptyState";
 import { FilterPanel, type FilterField } from "@/components/auf/FilterPanel";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 type MentorshipRequest = {
   _id: string;
@@ -367,7 +368,7 @@ function RequestDialog({ mentor, onClose }: { mentor: MentorCard | null; onClose
       toast.success(`Request sent to ${mentor!.displayName}`);
       close();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not send the request");
+      toast.error(errorText(err, "Could not send the request"));
     } finally {
       setBusy(false);
     }
@@ -474,7 +475,7 @@ function MyRequests({
       });
       toast.success("Mentorship accepted");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed");
+      toast.error(errorText(err, "Failed"));
     } finally {
       setBusy(null);
     }
@@ -486,7 +487,7 @@ function MyRequests({
       await respond({ requestId: req._id as unknown as never, action: "decline" });
       toast.success("Declined");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed");
+      toast.error(errorText(err, "Failed"));
     } finally {
       setBusy(null);
     }
@@ -498,7 +499,7 @@ function MyRequests({
       await markCompleted({ requestId: req._id as unknown as never });
       toast.success("Marked complete");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed");
+      toast.error(errorText(err, "Failed"));
     } finally {
       setBusy(null);
     }

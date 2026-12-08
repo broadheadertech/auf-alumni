@@ -23,6 +23,7 @@ import {
 import Image from "next/image";
 import { api } from "@/lib/convex-api";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";
+import { errorText } from "@/lib/errors";
 
 type Card = {
   _id: string;
@@ -112,7 +113,7 @@ export default function AlumniIdPage() {
       await setPhoto({ storageId: storageId as unknown as never });
       toast.success("ID photo updated");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Upload failed");
+      toast.error(errorText(err, "Upload failed"));
     } finally {
       setUploadingPhoto(false);
       e.target.value = "";
@@ -132,7 +133,7 @@ export default function AlumniIdPage() {
       ensureId({})
         .catch((err) => {
           toast.error(
-            err instanceof Error ? err.message : "Could not issue your ID",
+            errorText(err, "Could not issue your ID"),
           );
         })
         .finally(() => setMinting(false));
@@ -465,7 +466,7 @@ export default function AlumniIdPage() {
               ensureId({})
                 .catch((err) =>
                   toast.error(
-                    err instanceof Error ? err.message : "Failed",
+                    errorText(err, "Failed"),
                   ),
                 )
                 .finally(() => setMinting(false));

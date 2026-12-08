@@ -35,6 +35,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 type StatusFilter =
   | "all"
@@ -490,7 +491,7 @@ function PostJobDialog({
       reset();
       onClose();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to post job");
+      toast.error(errorText(err, "Failed to post job"));
     } finally {
       setSubmitting(false);
     }

@@ -22,6 +22,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { errorText } from "@/lib/errors";
 
 type Profile = {
   _id: string;
@@ -187,7 +188,7 @@ function CompanyProfileForm({ profile }: { profile: Profile }) {
       });
       toast.success("Company profile saved");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Save failed");
+      toast.error(errorText(err, "Save failed"));
     } finally {
       setSaving(false);
     }
@@ -217,7 +218,7 @@ function CompanyProfileForm({ profile }: { profile: Profile }) {
       await setLogo({ employerOrgId: profile._id as never, storageId: storageId as never });
       toast.success("Logo updated");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Upload failed");
+      toast.error(errorText(err, "Upload failed"));
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -286,7 +287,7 @@ function CompanyProfileForm({ profile }: { profile: Profile }) {
                   setLogo({ employerOrgId: profile._id as never, storageId: undefined }).then(
                     () => toast.success("Logo removed"),
                     (err: unknown) =>
-                      toast.error(err instanceof Error ? err.message : "Could not remove"),
+                      toast.error(errorText(err, "Could not remove")),
                   )
                 }
               >

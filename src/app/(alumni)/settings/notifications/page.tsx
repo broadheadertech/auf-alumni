@@ -8,6 +8,7 @@ import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { errorText } from "@/lib/errors";
 
 const ROWS: { key: string; label: string; description: string }[] = [
   {
@@ -96,7 +97,7 @@ export default function NotificationSettingsPage() {
       await updatePrefs({ prefs, digestFrequency: freq });
       toast.success("Saved");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Save failed");
+      toast.error(errorText(err, "Save failed"));
     } finally {
       setSaving(false);
     }

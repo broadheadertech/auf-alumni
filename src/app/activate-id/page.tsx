@@ -18,6 +18,7 @@ import { CheckCircle2, Loader2, ShieldAlert, ShieldCheck } from "lucide-react";
 import { api } from "@/lib/convex-api";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { errorText } from "@/lib/errors";
 
 export default function ActivateIdPage() {
   return (
@@ -122,7 +123,7 @@ function Inner() {
               : "Could not activate.",
         );
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Activation failed");
+      toast.error(errorText(err, "Activation failed"));
     } finally {
       setBusy(false);
     }

@@ -17,6 +17,7 @@ import {
 import { api } from "@/lib/convex-api";
 import type { Id } from "../../../../../../convex/_generated/dataModel";
 import { EmptyState } from "@/components/auf/EmptyState";
+import { errorText } from "@/lib/errors";
 
 type Lesson = {
   _id: string;
@@ -133,7 +134,7 @@ export default function LessonPage({
       });
       toast.success("Lesson complete");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not save");
+      toast.error(errorText(err, "Could not save"));
     } finally {
       setBusy(false);
     }

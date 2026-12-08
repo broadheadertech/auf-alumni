@@ -48,6 +48,7 @@ import {
   type CvExperience,
   type CvEducation,
 } from "@/lib/cv-data";
+import { errorText } from "@/lib/errors";
 
 const GENERATED_ON = "June 28, 2026";
 
@@ -182,7 +183,7 @@ export default function ResumePreviewPage() {
         `Imported text from ${savedResume.filename} — organize it into the sections below, then Save details.`,
       );
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "CV import failed");
+      toast.error(errorText(err, "CV import failed"));
     } finally {
       setImporting(false);
     }
