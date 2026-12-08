@@ -50,7 +50,15 @@ export default defineSchema({
         messagesPerDay: v.optional(v.number()),
       }),
     ),
-  }).index("email", ["email"]),
+  })
+    .index("email", ["email"])
+    // Every directory read has to know which accounts are hidden. Without
+    // these it collected the whole users table to find the handful that are
+    // switched off. Both fields are optional, and Convex orders `undefined`
+    // below every number, so a `.gt(field, 0)` range reads only the rows
+    // where the field is actually set — i.e. exactly the hidden accounts.
+    .index("by_suspended", ["suspendedAt"])
+    .index("by_deleted", ["deletedAt"]),
 
   // ---------- profiles ----------
   profiles: defineTable({
@@ -165,7 +173,14 @@ export default defineSchema({
       searchField: "displayName",
       filterFields: ["batch", "program", "city", "country"],
     })
-    .index("by_alumni_id", ["alumniId"]),
+    .index("by_alumni_id", ["alumniId"])
+    // `verifiedAt == null` is the gate on almost every profiles read: the
+    // directory, facets, suggestions, digests and the public slices all drop
+    // unverified rows. Indexing it turns "collect everything, then filter"
+    // into a range read over just the verified rows. Same `undefined`-sorts-
+    // first trick as the users indexes above; see verifiedProfiles() in
+    // convex/helpers/indexedReads.ts.
+    .index("by_verified", ["verifiedAt"]),
 
   // ---------- academic taxonomy (admin-managed reference data) ----------
   // Colleges and their courses/programs, managed from the admin settings page
@@ -244,6 +259,9 @@ export default defineSchema({
   })
     .index("by_status_time", ["status", "createdAt"])
     .index("by_email_time", ["email", "createdAt"])
+    // The admin list is every enquiry, newest first, with no status filter --
+    // so the leading `status` field of by_status_time is in the way.
+    .index("by_created", ["createdAt"])
     .searchIndex("search_message", {
       searchField: "message",
       filterFields: ["status", "topic"],
@@ -265,6 +283,9 @@ export default defineSchema({
   })
     .index("by_slug", ["slug"])
     .index("by_status_published", ["status", "publishedAt"])
+    // The admin list is ordered most-recently-edited first, which was being
+    // done by collecting every article and sorting in memory.
+    .index("by_updated", ["updatedAt"])
     .searchIndex("search_title", {
       searchField: "title",
       filterFields: ["status", "category"],
@@ -304,7 +325,11 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index("by_user", ["userId"])
-    .index("by_status_time", ["status", "updatedAt"]),
+    .index("by_status_time", ["status", "updatedAt"])
+    // by_status_time is keyed on updatedAt, but the admin throughput panel
+    // asks "approved, decided since X" — a different field, so it was
+    // scanning the table.
+    .index("by_status_decided", ["status", "decidedAt"]),
 
   // ---------- connections (Epic 5) ----------
   // One row per directed request. When status becomes "connected", that single
@@ -324,7 +349,16 @@ export default defineSchema({
   })
     .index("by_requester_status", ["requesterId", "status"])
     .index("by_recipient_status", ["recipientId", "status"])
-    .index("by_pair", ["userA", "userB"]),
+    .index("by_pair", ["userA", "userB"])
+    // A connection is stored once, with the lower id as userA, so finding
+    // everyone connected to a user means walking both sides. by_pair handles
+    // the userA side, but userB is not a usable prefix of it, so that half was
+    // a full table scan on every connections read.
+    .index("by_userB", ["userB"])
+    // The other three all need a specific user to narrow on. The analytics
+    // dashboard wants every connected pair in the system, which none of them
+    // can answer, so it was reading the whole table.
+    .index("by_status", ["status"]),
 
   // ---------- blocks (Epic 5 Story 5.4) ----------
   blocks: defineTable({
@@ -440,7 +474,11 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index("by_job_stage", ["jobId", "stage"])
-    .index("by_applicant_time", ["applicantId", "createdAt"]),
+    .index("by_applicant_time", ["applicantId", "createdAt"])
+    // by_applicant_time needs an applicant to narrow on. The analytics
+    // dashboard wants every application in a time window regardless of who
+    // filed it, which that index cannot answer.
+    .index("by_created", ["createdAt"]),
 
   // ---------- mentorshipRequests (Epic 14) ----------
   mentorshipRequests: defineTable({
@@ -562,6 +600,31 @@ export default defineSchema({
       searchField: "title",
       filterFields: ["category"],
     }),
+
+  // ---------- emailed event invitations ----------
+  // An invitation is sent to a typed-in address, which may belong to nobody on
+  // the platform, so the response cannot be keyed on a user. One row per
+  // invitation carries an unguessable token; the token IS the identity in the
+  // emailed link, exactly as cardActivations works, and it is what lets an
+  // RSVP be recorded without asking the recipient to sign in.
+  //
+  // Anyone holding the link can answer it. That is inherent to one-tap email
+  // RSVP and is why the token is random rather than derived from the event or
+  // the address: knowing either tells you nothing about the other.
+  eventInvites: defineTable({
+    token: v.string(),
+    eventId: v.id("events"),
+    email: v.string(),
+    invitedName: v.optional(v.string()),
+    invitedBy: v.optional(v.id("users")),
+    createdAt: v.number(),
+    // Set when the recipient answers. They may answer again to change it.
+    response: v.optional(v.string()), // "yes" | "maybe" | "no"
+    respondedAt: v.optional(v.number()),
+  })
+    .index("by_token", ["token"])
+    .index("by_event", ["eventId"])
+    .index("by_event_email", ["eventId", "email"]),
 
   rsvps: defineTable({
     eventId: v.id("events"),

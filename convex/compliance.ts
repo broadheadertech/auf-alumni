@@ -14,6 +14,7 @@ import { mutation, query } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { requireRole } from "./helpers/rbac";
 import { withAuditLog } from "./helpers/audit";
+import { pageOf } from "./helpers/paging";
 
 const ACK_SLA_BUSINESS_DAYS = 5;
 const FULFIL_SLA_BUSINESS_DAYS = 15;
@@ -25,23 +26,39 @@ const MS_PER_HOUR = 60 * 60 * 1000;
 // DSR (Data Subject Requests)
 // ============================================================================
 
+/** Upper bound on the DSR window a single request will read. See AUDIT_SCAN_CAP. */
+const DSR_SCAN_CAP = 5000;
+
 export const listDataSubjectRequests = query({
   args: {
     type: v.optional(v.string()),
+    pageSize: v.optional(v.number()),
+    /** Offset cursor from a previous page's `continueCursor`. */
+    cursor: v.optional(v.union(v.string(), v.null())),
+    /**
+     * Deprecated, and still honoured: a caller passing `limit` is a frontend
+     * built before this query was paginated, and it expects a bare array.
+     * Dropping it broke the live admin pages, because Convex rejects unknown
+     * arguments before the handler is ever entered. Remove once the deployed
+     * frontend sends pageSize/cursor.
+     */
     limit: v.optional(v.number()),
   },
-  handler: async (ctx, { type, limit }) => {
+  handler: async (ctx, { type, pageSize: rawPageSize, cursor, limit }) => {
     await requireRole(ctx, ["super-admin"]);
-    const rows = type
+    const candidates = type
       ? await ctx.db
           .query("dataSubjectRequests")
           .withIndex("by_type_time", (q) => q.eq("type", type))
           .order("desc")
-          .take(limit ?? 100)
+          .take(DSR_SCAN_CAP)
       : await ctx.db
           .query("dataSubjectRequests")
           .order("desc")
-          .take(limit ?? 100);
+          .take(DSR_SCAN_CAP);
+    const atCap = candidates.length >= DSR_SCAN_CAP;
+    const sliced = pageOf(candidates, { cursor, pageSize: rawPageSize });
+    const rows = sliced.page;
 
     const now = Date.now();
     const out = [];
@@ -60,7 +77,16 @@ export const listDataSubjectRequests = query({
         overdueFulfil,
       });
     }
-    return out;
+    // A legacy caller gets exactly what it got before: the rows, no wrapper.
+    if (limit !== undefined) return out.slice(0, Math.max(1, limit));
+
+    return {
+      ...sliced,
+      // `out` is `sliced.page` decorated with SLA flags, same order and
+      // length, so the counts above still describe it.
+      page: out,
+      atCap,
+    };
   },
 });
 

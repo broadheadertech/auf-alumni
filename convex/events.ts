@@ -10,12 +10,7 @@ import { v } from "convex/values";
 import { ConvexError } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import type { Doc, Id } from "./_generated/dataModel";
-import {
-  internalMutation,
-  mutation,
-  query,
-  type QueryCtx,
-} from "./_generated/server";
+import { internalMutation, mutation, query, type QueryCtx } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { isChannelEnabled, maybeInsertNotification } from "./notifications";
 import { requireRole } from "./helpers/rbac";
@@ -90,6 +85,7 @@ async function profileMatchesAudience(
   audience: Doc<"events">["audienceFilter"],
 ): Promise<boolean> {
   if (!audience) return true;
+  // @no-privacy-required: self-read: the viewer's own batch and program, tested against the event's audience filter; returns a boolean.
   const profile = await ctx.db
     .query("profiles")
     .withIndex("by_userId", (q) => q.eq("userId", userId))
@@ -595,11 +591,14 @@ export const sendDueReminders = internalMutation({
     const hour = 60 * 60 * 1000;
     const day = 24 * hour;
 
-    // Window: events starting between now and now + 25h
+    // Window: events starting between now and now + 25h.
+    // As an index range this reads only the window; as a .filter() it read
+    // every event ever created, once an hour, forever.
     const upcoming = await ctx.db
       .query("events")
-      .filter((q) => q.gt(q.field("startsAt"), now))
-      .filter((q) => q.lt(q.field("startsAt"), now + 25 * hour))
+      .withIndex("by_starts_at", (q) =>
+        q.gt("startsAt", now).lt("startsAt", now + 25 * hour),
+      )
       .collect();
 
     let sent = 0;
@@ -666,6 +665,171 @@ export const sendDueReminders = internalMutation({
       }
     }
     return { sent };
+  },
+});
+
+/** Unguessable invitation token. Same construction as the card activations. */
+function randomToken(bytes = 24): string {
+  const arr = new Uint8Array(bytes);
+  crypto.getRandomValues(arr);
+  return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+const INVITE_RESPONSES = new Set(["yes", "maybe", "no"]);
+
+/**
+ * Record an invitation and hand back its token, for the sending action to put
+ * in the link. Internal: the public entry point is the sendEventInvite action,
+ * which is the thing that is allowed to email somebody.
+ */
+export const createInvite = internalMutation({
+  args: {
+    // A raw string, normalised below: the caller is an action holding an id
+    // that came from a page's route parameter, so a malformed one should give
+    // a clean error rather than fail a cast. Same reasoning as getEventPublic.
+    eventId: v.string(),
+    email: v.string(),
+    invitedName: v.optional(v.string()),
+    invitedBy: v.optional(v.id("users")),
+  },
+  handler: async (ctx, args) => {
+    const email = args.email.trim().toLowerCase();
+    const eventId = ctx.db.normalizeId("events", args.eventId);
+    const event = eventId ? await ctx.db.get(eventId) : null;
+    if (!eventId || !event || event.cancelledAt) {
+      throw new ConvexError({
+        code: "no-event",
+        message: "That event no longer exists",
+      });
+    }
+    // Re-inviting the same address reuses its row, so an earlier link keeps
+    // working and one person cannot accumulate several conflicting answers.
+    const existing = await ctx.db
+      .query("eventInvites")
+      .withIndex("by_event_email", (q) =>
+        q.eq("eventId", eventId).eq("email", email),
+      )
+      .unique();
+    if (existing) return { token: existing.token, reused: true };
+
+    const token = randomToken();
+    await ctx.db.insert("eventInvites", {
+      token,
+      eventId,
+      email,
+      invitedName: args.invitedName,
+      invitedBy: args.invitedBy,
+      createdAt: Date.now(),
+    });
+    return { token, reused: false };
+  },
+});
+
+/**
+ * The invitation behind a token: the event, and the answer already given.
+ *
+ * Returns null for an unknown or stale token rather than throwing, so a dead
+ * link renders a plain explanation instead of an error page.
+ */
+export const getInvite = query({
+  args: { token: v.string() },
+  handler: async (ctx, { token }) => {
+    const invite = await ctx.db
+      .query("eventInvites")
+      .withIndex("by_token", (q) => q.eq("token", token))
+      .unique();
+    if (!invite) return null;
+    const event = await ctx.db.get(invite.eventId);
+    if (!event || event.cancelledAt) return null;
+    return {
+      eventTitle: event.title,
+      startsAt: event.startsAt,
+      location: event.locationLabel ?? (event.onlineUrl ? "Online" : null),
+      invitedName: invite.invitedName ?? null,
+      response: invite.response ?? null,
+      respondedAt: invite.respondedAt ?? null,
+    };
+  },
+});
+
+/**
+ * Answer an invitation from the emailed link. No sign-in: the token is the
+ * identity. Answering again replaces the previous answer.
+ *
+ * Where the invited address belongs to a member, the answer is mirrored into
+ * `rsvps` so that attendance counts and the event reminders -- both of which
+ * read that table and key on a user -- include it. An invitation to an address
+ * with no account is still recorded here, and is visible on the event's own
+ * invitation list.
+ */
+export const respondToInvite = mutation({
+  args: { token: v.string(), response: v.string() },
+  handler: async (ctx, { token, response }) => {
+    if (!INVITE_RESPONSES.has(response)) {
+      throw new ConvexError({
+        code: "bad-response",
+        message: "Response must be yes, maybe or no",
+      });
+    }
+    const invite = await ctx.db
+      .query("eventInvites")
+      .withIndex("by_token", (q) => q.eq("token", token))
+      .unique();
+    if (!invite) {
+      throw new ConvexError({
+        code: "unknown-invite",
+        message: "This invitation link is not valid",
+      });
+    }
+    const event = await ctx.db.get(invite.eventId);
+    if (!event || event.cancelledAt) {
+      throw new ConvexError({
+        code: "no-event",
+        message: "That event has been cancelled",
+      });
+    }
+
+    const now = Date.now();
+    await ctx.db.patch(invite._id, { response, respondedAt: now });
+
+    // Mirror into rsvps when the address belongs to a member, so the counts
+    // and reminders see it. "no" removes any existing row rather than storing
+    // a negative, because by_event_status counts are read as attendance.
+    const user = await ctx.db
+      .query("users")
+      .withIndex("email", (q) => q.eq("email", invite.email))
+      .first();
+    let mirrored = false;
+    if (user) {
+      const existing = await ctx.db
+        .query("rsvps")
+        .withIndex("by_user_status", (q) => q.eq("userId", user._id))
+        .collect();
+      const forThisEvent = existing.find((r) => r.eventId === invite.eventId);
+      if (response === "no") {
+        if (forThisEvent) await ctx.db.delete(forThisEvent._id);
+      } else if (forThisEvent) {
+        await ctx.db.patch(forThisEvent._id, { status: response, rsvpedAt: now });
+        mirrored = true;
+      } else {
+        await ctx.db.insert("rsvps", {
+          eventId: invite.eventId,
+          userId: user._id,
+          status: response,
+          rsvpedAt: now,
+        });
+        mirrored = true;
+      }
+    }
+
+    return {
+      ok: true as const,
+      response,
+      mirrored,
+      eventTitle: event.title,
+      startsAt: event.startsAt,
+      location: event.locationLabel ?? (event.onlineUrl ? "Online" : null),
+    };
   },
 });
 
@@ -750,13 +914,25 @@ export const listPublic = query({
  */
 export const setEventPublic = mutation({
   args: { eventId: v.id("events"), isPublic: v.boolean() },
-  handler: async (ctx, { eventId, isPublic }) => {
+  // The type argument is needed because withAuditLog defaults Args to `any`,
+  // which would widen ctx.db.get(eventId) to a union of every document type.
+  handler: withAuditLog<{ eventId: Id<"events">; isPublic: boolean }>(async (
+    ctx,
+    { eventId, isPublic },
+  ) => {
     await requireRole(ctx, ["super-admin", "moderator"]);
     const event = await ctx.db.get(eventId);
     if (!event) {
       throw new ConvexError({ code: "not-found", message: "Event not found" });
     }
     await ctx.db.patch(eventId, { isPublic });
-    return { isPublic };
-  },
+    // Exposing an event to logged-out visitors is a disclosure decision, so
+    // who flipped it and in which direction belongs in the trail.
+    return {
+      action: "set-event-public",
+      target: { type: "event", id: eventId as string },
+      metadata: { isPublic, previousIsPublic: event.isPublic ?? false },
+      result: { isPublic },
+    };
+  }),
 });

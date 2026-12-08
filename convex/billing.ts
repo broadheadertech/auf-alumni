@@ -16,6 +16,7 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { internalMutation, mutation, query } from "./_generated/server";
 import { requireRole } from "./helpers/rbac";
 import { withAuditLog } from "./helpers/audit";
+import { appUrl as appUrlBase } from "./helpers/appUrl";
 
 // @no-audit-required: user self-service initiating checkout; processor handles money.
 export const startCheckout = mutation({
@@ -40,8 +41,7 @@ export const startCheckout = mutation({
     }
     // Processor selection deferred. Until live processor is wired in,
     // return a placeholder so the UI flow can be tested end-to-end.
-    const appUrl =
-      process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    const appUrl = appUrlBase();
     return {
       checkoutUrl: `${appUrl}/employer/billing?placeholder=true&plan=${encodeURIComponent(
         planTier,

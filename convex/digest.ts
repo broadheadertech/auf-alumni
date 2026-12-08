@@ -29,6 +29,7 @@ import {
   type DigestModel,
   type DigestPeer,
 } from "./digestModel";
+import { appUrl as appUrlBase } from "./helpers/appUrl";
 
 export type ComposedDigest = {
   to: string;
@@ -93,7 +94,7 @@ export const composeDigest = internalQuery({
     if (!wantsDigest) return null;
 
     const now = Date.now();
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    const appUrl = appUrlBase();
 
     // Batchmates: verified profiles in the recipient's batch (any program) —
     // feeds both the "recently joined/verified" and mentorship sections.

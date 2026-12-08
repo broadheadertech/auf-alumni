@@ -22,6 +22,7 @@ import { VerificationSubmittedEmail } from "../../src/emails/VerificationSubmitt
 import { VerificationApprovedEmail } from "../../src/emails/VerificationApproved";
 import { VerificationRejectedEmail } from "../../src/emails/VerificationRejected";
 import { VerificationInfoRequestedEmail } from "../../src/emails/VerificationInfoRequested";
+import { appUrl as appUrlBase } from "../helpers/appUrl";
 
 export const sendVerificationEmail = internalAction({
   args: {
@@ -36,8 +37,7 @@ export const sendVerificationEmail = internalAction({
     message: v.optional(v.string()),
   },
   handler: async (ctx, { to, recipientName, kind, message }): Promise<unknown> => {
-    const appUrl =
-      process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    const appUrl = appUrlBase();
 
     let subject: string;
     let html: string;

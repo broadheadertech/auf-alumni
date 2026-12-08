@@ -23,6 +23,7 @@ import {
 } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { isChannelEnabled, maybeInsertNotification } from "./notifications";
+import { verifiedProfiles } from "./helpers/indexedReads";
 
 const NOTE_MAX_LENGTH = 200;
 const REQUESTS_PER_DAY = 50;
@@ -432,7 +433,7 @@ export const inbox = query({
       .collect();
     const asB = await ctx.db
       .query("connections")
-      .filter((q) => q.eq(q.field("userB"), me))
+      .withIndex("by_userB", (q) => q.eq("userB", me))
       .collect();
     const connected = [...asA, ...asB].filter(
       (r) => r.status === "connected",
@@ -450,6 +451,7 @@ export const inbox = query({
       for (const r of rows) {
         const otherId =
           r.requesterId === me ? r.recipientId : r.requesterId;
+        // @no-privacy-required: returns only identity fields (displayName, slug) that applyPrivacy always includes.
         const otherProfile = await ctx.db
           .query("profiles")
           .withIndex("by_userId", (q) => q.eq("userId", otherId))
@@ -490,7 +492,7 @@ export const myCounts = query({
       .collect();
     const asB = await ctx.db
       .query("connections")
-      .filter((q) => q.eq(q.field("userB"), me))
+      .withIndex("by_userB", (q) => q.eq("userB", me))
       .collect();
     const all = [...asA, ...asB];
     return {
@@ -515,11 +517,9 @@ export const mentorsAvailableCount = query({
   args: {},
   handler: async (ctx) => {
     // @no-privacy-required: aggregate count only; no per-alumna data returned.
-    const profiles = await ctx.db.query("profiles").collect();
-    return profiles.filter(
-      (p) =>
-        p.verifiedAt != null &&
-        (p.openTo ?? []).some((tag) => tag.toLowerCase().includes("mentor")),
+    const profiles = await verifiedProfiles(ctx);
+    return profiles.filter((p) =>
+      (p.openTo ?? []).some((tag) => tag.toLowerCase().includes("mentor")),
     ).length;
   },
 });

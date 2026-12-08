@@ -17,6 +17,8 @@
  * lists. Not called by any cron — strictly manual.
  */
 
+// @full-scan-file-ok: seeder: reading every row is the job
+
 import { internalMutation } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 
@@ -465,6 +467,7 @@ export const run = internalMutation({
   args: {},
   handler: async (ctx) => {
     // Idempotency guard
+    // @no-privacy-required: seeder writing demo rows; there is no viewer.
     const marker = await ctx.db
       .query("profiles")
       .withIndex("by_slug", (q) => q.eq("slug", "lara-mendoza"))

@@ -24,6 +24,7 @@ import {
 } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { isChannelEnabled, maybeInsertNotification } from "./notifications";
+import { appUrlOrNull } from "./helpers/appUrl";
 
 const MESSAGES_PER_RECIPIENT_PER_DAY = 30;
 const MAX_LENGTH = 4000;
@@ -87,6 +88,7 @@ async function bothVerifiedAlumni(
 ): Promise<boolean> {
   const profiles = await Promise.all(
     [a, b].map((id) =>
+      // @no-privacy-required: reads verifiedAt and displayName only, both always included; returns a boolean or a name.
       ctx.db
         .query("profiles")
         .withIndex("by_userId", (q) => q.eq("userId", id))
@@ -114,6 +116,7 @@ async function canMessage(
 
 /** How the recipient should be addressed and where their inbox lives. */
 async function inboxOf(ctx: QueryCtx | MutationCtx, userId: Id<"users">) {
+  // @no-privacy-required: reads verifiedAt and displayName only, both always included; returns a boolean or a name.
   const profile = await ctx.db
     .query("profiles")
     .withIndex("by_userId", (q) => q.eq("userId", userId))
@@ -129,6 +132,7 @@ async function inboxOf(ctx: QueryCtx | MutationCtx, userId: Id<"users">) {
 
 /** Employer org names a user administers (labels employer threads). */
 async function employerLabel(ctx: QueryCtx, userId: Id<"users">): Promise<string | null> {
+  // @full-scan-ok: employerOrgs membership is tested against the adminUserIds array, and Convex cannot index an array's elements
   const orgs = await ctx.db.query("employerOrgs").collect();
   const names = orgs.filter((o) => (o.adminUserIds ?? []).includes(userId)).map((o) => o.name);
   return names.length ? names.join(", ") : null;
@@ -248,14 +252,22 @@ export const sendMessage = mutation({
       recipient.email &&
       (await isChannelEnabled(ctx, recipientId, "dmEmail"))
     ) {
-      const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "";
+      // Degrades rather than throws: this runs inside the mutation that
+      // saves the message, so raising here would lose the message over an
+      // email-configuration problem. A relative href is not resolvable by a
+      // mail client, so without a base URL the link is simply omitted.
+      const base = appUrlOrNull();
       await ctx.scheduler.runAfter(0, internal.actions.email.send, {
         to: recipient.email,
         subject: `New message from ${senderLabel}`,
         html: `<p>Hi ${recipient.name ?? "there"},</p>
           <p><strong>${senderLabel}</strong> sent you a message on the AUF Alumni Network:</p>
           <blockquote>${preview.replace(/[<>]/g, "")}</blockquote>
-          <p><a href="${appUrl}${recipient.href}">Read and reply</a></p>
+          <p>${
+            base
+              ? `<a href="${base}${recipient.href}">Read and reply</a>`
+              : "Open the AUF Alumni Network to read and reply."
+          }</p>
           <p>— AUF Alumni Network</p>`,
       });
     }
@@ -288,6 +300,7 @@ export const listMyThreads = query({
     for (const t of merged) {
       const otherId = t.userA === me ? t.userB : t.userA;
       const other = await ctx.db.get(otherId);
+      // @no-privacy-required: returns only identity fields (displayName, slug) that applyPrivacy always includes.
       const otherProfile = await ctx.db
         .query("profiles")
         .withIndex("by_userId", (q) => q.eq("userId", otherId))
@@ -320,6 +333,7 @@ export const getThread = query({
     if (thread.userA !== me && thread.userB !== me) return null;
 
     const otherId = thread.userA === me ? thread.userB : thread.userA;
+    // @no-privacy-required: returns only identity fields (displayName, slug) that applyPrivacy always includes.
     const otherProfile = await ctx.db
       .query("profiles")
       .withIndex("by_userId", (q) => q.eq("userId", otherId))
@@ -399,6 +413,7 @@ export const threadWith = query({
     if (!me || me === otherUserId) return null;
     const allowed = await canMessage(ctx, me, otherUserId);
     const thread = await findThread(ctx, me, otherUserId);
+    // @no-privacy-required: returns only identity fields (displayName, slug) that applyPrivacy always includes.
     const otherProfile = await ctx.db
       .query("profiles")
       .withIndex("by_userId", (q) => q.eq("userId", otherUserId))

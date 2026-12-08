@@ -25,6 +25,7 @@ import { ConvexError } from "convex/values";
 import { Scrypt } from "lucia";
 import { internalAction } from "./_generated/server";
 import { internal } from "./_generated/api";
+import { appUrl as appUrlBase } from "./helpers/appUrl";
 
 const TOKEN_TTL_MS = 30 * 60 * 1000;
 /** Per-address throttle, so this can't be used to bomb a mailbox. */
@@ -71,8 +72,9 @@ export const requestPasswordReset = internalAction({
       expiresAt,
     });
 
-    const appUrl =
-      process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    // A reset link is the whole content of this email; one pointing at
+    // localhost would lock the person out rather than help them.
+    const appUrl = appUrlBase();
     const resetUrl = `${appUrl}/reset-password?token=${token}`;
 
     await ctx.runAction(internal.actions.email.send, {

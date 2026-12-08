@@ -62,6 +62,19 @@
   --brand-50: oklch(0.97 0.02 264);
   --brand-100: oklch(0.93 0.04 264);
   --brand-200: oklch(0.85 0.08 264);
+  /* Admin console chrome.
+     The sidebar is brand navy rather than white so the console reads as AUF's
+     own tool instead of a default dashboard, and because the university's
+     logo is a white wordmark that only resolves on a dark ground. Gold is the
+     active marker and nothing else, so "where am I" is the one thing colour
+     is spent on. */
+  --admin-nav: oklch(0.21 0.085 264);
+  --admin-nav-ink: oklch(0.97 0.012 264);
+  --admin-nav-muted: oklch(0.75 0.035 264);
+  --admin-nav-hover: oklch(0.27 0.10 264);
+  --admin-nav-active: oklch(0.31 0.11 264);
+  --admin-nav-edge: oklch(0.29 0.09 264);
+
   --gold: oklch(0.78 0.14 82);
   --gold-50: oklch(0.97 0.04 82);
   --gold-ink: oklch(0.50 0.10 82);

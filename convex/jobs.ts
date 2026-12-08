@@ -358,6 +358,7 @@ export const browse = query({
   handler: async (ctx, { onlyStrong }) => {
     const userId = await getAuthUserId(ctx);
     if (!userId) return [];
+    // @no-privacy-required: self-read: the viewer's own profile, used to score job matches.
     const profile = await ctx.db
       .query("profiles")
       .withIndex("by_userId", (q) => q.eq("userId", userId))
@@ -416,6 +417,7 @@ export const myAvailableCount = query({
   handler: async (ctx) => {
     const userId = await getAuthUserId(ctx);
     if (!userId) return 0;
+    // @no-privacy-required: self-read: the authenticated user's own row.
     const profile = await ctx.db
       .query("profiles")
       .withIndex("by_userId", (q) => q.eq("userId", userId))
@@ -582,6 +584,7 @@ async function resolveMyOrgs(ctx: QueryCtx, userId: Id<"users">) {
     roles.has("partner-employer-admin") ||
     roles.has("verified-employer-admin");
   if (!isAdmin && !isEmployer) return [];
+  // @full-scan-ok: employerOrgs membership is tested against the adminUserIds array, and Convex cannot index an array's elements
   const orgs = await ctx.db.query("employerOrgs").collect();
   return isAdmin
     ? orgs
@@ -1168,6 +1171,7 @@ export const respondToInterview = mutation({
     });
 
     const job = await ctx.db.get(app.jobId);
+    // @no-privacy-required: self-read: the responder's own displayName, for the employer's notification.
     const profile = await ctx.db
       .query("profiles")
       .withIndex("by_userId", (q) => q.eq("userId", userId))

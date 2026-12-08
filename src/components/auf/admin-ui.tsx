@@ -110,7 +110,7 @@ export function SectionHeading({
         className,
       )}
     >
-      <h2 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+      <h2 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--brand)] dark:text-muted-foreground">
         {children}
       </h2>
       {action}
@@ -123,7 +123,11 @@ export function SectionHeading({
 export type StatTone = "default" | "good" | "warn" | "bad";
 
 const STAT_VALUE_TONE: Record<StatTone, string> = {
-  default: "",
+  // Brand navy, not near-black: figures are on every admin page, so this is
+  // where a brand reaches furthest for the least noise. The semantic tones
+  // below keep their own colours, because those carry meaning rather than
+  // identity.
+  default: "text-[var(--brand-ink)] dark:text-foreground",
   good: "text-emerald-700 dark:text-emerald-400",
   warn: "text-amber-700 dark:text-amber-400",
   bad: "text-destructive",
