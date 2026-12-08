@@ -24,12 +24,20 @@ import { useLookupOptions } from "@/lib/use-lookup-options";
 import { useUrlFilters } from "@/lib/use-url-filters";
 import { parseBatchInput } from "@/lib/batch-input";
 import {
-  DirectoryCard,
   type DirectoryCardData,
 } from "@/components/auf/DirectoryCard";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { FilterPanel, type FilterField } from "@/components/auf/FilterPanel";
-import { AdminPage } from "@/components/auf/admin-ui";
+import {
+  AdminPage,
+  CellStack,
+  Chip,
+  DataTable,
+  Td,
+  Th,
+  THead,
+  Tr,
+} from "@/components/auf/admin-ui";
 import { Pagination } from "@/components/auf/Pagination";
 import { useServerPagination } from "@/lib/use-pagination";
 
@@ -292,11 +300,62 @@ export default function AdminDirectoryPage() {
               cta={{ label: "Clear all filters", onClick: reset }}
             />
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2">
-              {paged.pageItems.map((card) => (
-                <DirectoryCard key={card.slug} data={card} />
-              ))}
-            </div>
+            // A roster is read by scanning, so it is a table. Two cards per
+            // row showed eight people per screen and spent most of the width
+            // on whitespace; these rows show twenty-five in less height, which
+            // is the difference between browsing and searching.
+            <DataTable data-tour="directory-table">
+              <THead>
+                <Th width="34%">Alumna</Th>
+                <Th width="28%">Role</Th>
+                <Th width="22%">Location</Th>
+                <Th width="16%">Open to</Th>
+              </THead>
+              <tbody>
+                {paged.pageItems.map((card) => (
+                  <Tr key={card.slug}>
+                    <Td>
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--brand-100)] text-[11px] font-semibold text-[var(--brand-ink)]">
+                          {card.initials}
+                        </span>
+                        <CellStack
+                          primary={card.displayName}
+                          secondary={`${card.program} '${String(card.batch).slice(-2)}`}
+                          href={`/profile/${card.slug}`}
+                        />
+                      </div>
+                    </Td>
+                    <Td>
+                      {card.currentRole ? (
+                        <CellStack
+                          primary={card.currentRole}
+                          secondary={card.company ?? undefined}
+                        />
+                      ) : (
+                        <span className="text-muted-foreground">&mdash;</span>
+                      )}
+                    </Td>
+                    <Td>
+                      {[card.city, card.country].filter(Boolean).join(", ") || (
+                        <span className="text-muted-foreground">&mdash;</span>
+                      )}
+                    </Td>
+                    <Td>
+                      {card.openTo.length > 0 ? (
+                        <div className="flex flex-wrap gap-1">
+                          {card.openTo.map((t) => (
+                            <Chip key={t}>{OPEN_TO_LABEL[t as OpenToKind] ?? t}</Chip>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="text-muted-foreground">&mdash;</span>
+                      )}
+                    </Td>
+                  </Tr>
+                ))}
+              </tbody>
+            </DataTable>
           )}
           {!loading && paged.total > 0 && (
             <Pagination state={paged} noun="alumnus" plural={pagedPlural} />

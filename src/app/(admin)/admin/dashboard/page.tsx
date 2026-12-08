@@ -558,7 +558,10 @@ function Tile({
           {label}
         </span>
       </div>
-      <div className="mt-1 text-[26px] font-semibold leading-none tracking-tight tabular-nums">
+      {/* Brand navy, matching Stat in admin-ui: the dashboard has its own tile
+          rather than using that primitive, so the two have to be kept in step
+          by hand until they are merged. */}
+      <div className="mt-1 text-[26px] font-semibold leading-none tracking-tight tabular-nums text-[var(--brand-ink)] dark:text-foreground">
         {value}
       </div>
       {sub && <div className="mt-1 text-[11px] leading-tight text-muted-foreground">{sub}</div>}

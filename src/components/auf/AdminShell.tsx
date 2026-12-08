@@ -193,7 +193,8 @@ function Sidebar({
   return (
     <aside
       className={cn(
-        "flex w-60 shrink-0 flex-col border-r border-border bg-card",
+        "flex w-60 shrink-0 flex-col border-r",
+        "border-[var(--admin-nav-edge)] bg-[var(--admin-nav)] text-[var(--admin-nav-ink)]",
         "fixed inset-y-0 left-0 z-50 h-screen transition-transform",
         "lg:sticky lg:top-0 lg:z-auto lg:translate-x-0",
         drawerOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
@@ -201,24 +202,28 @@ function Sidebar({
       role="navigation"
       aria-label="Admin"
     >
-      <div className="flex items-center justify-between px-4 py-3">
+      <div className="flex items-center justify-between border-b border-[var(--admin-nav-edge)] px-4 py-3.5">
         <Link
           href="/admin/dashboard"
           onClick={refreshHome}
           className="flex items-center gap-2"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-foreground text-sm font-bold text-background">
-            AUF
-          </span>
-          <span className="text-sm font-semibold tracking-tight">
-            Admin Console
-          </span>
+          {/* The real seal and wordmark. The asset is a white wordmark on
+              transparency, which is unreadable on a light surface and exact
+              on this one -- which is part of why the sidebar is dark. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/auf-logo.png"
+            alt="Angeles University Foundation"
+            className="h-7 w-auto"
+          />
+          <span className="sr-only">Admin Console</span>
         </Link>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close menu"
-          className="lg:hidden rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="lg:hidden rounded-md p-1.5 text-[var(--admin-nav-muted)] hover:bg-[var(--admin-nav-hover)] hover:text-[var(--admin-nav-ink)]"
         >
           <X size={18} />
         </button>
@@ -228,7 +233,7 @@ function Sidebar({
         {GROUPS.map((group, gi) => (
           <div key={group.label ?? `g${gi}`}>
             {group.label && (
-              <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+              <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--admin-nav-muted)]">
                 {group.label}
               </div>
             )}
@@ -241,10 +246,11 @@ function Sidebar({
                     href={item.href}
                     onClick={onClose}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm transition-colors",
+                      "relative flex items-center gap-2.5 rounded-md py-1.5 pl-3.5 pr-2.5 text-sm transition-colors",
+                      // Gold is spent on one thing only: which page you are on.
                       isActive
-                        ? "bg-foreground font-medium text-background"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                        ? "bg-[var(--admin-nav-active)] font-medium text-[var(--admin-nav-ink)] before:absolute before:left-0 before:top-1/2 before:h-5 before:w-[3px] before:-translate-y-1/2 before:rounded-r before:bg-[var(--gold)]"
+                        : "text-[var(--admin-nav-muted)] hover:bg-[var(--admin-nav-hover)] hover:text-[var(--admin-nav-ink)]",
                     )}
                   >
                     <item.Icon size={16} className="shrink-0" />
@@ -257,7 +263,7 @@ function Sidebar({
         ))}
       </nav>
 
-      <div className="border-t border-border p-3">
+      <div className="border-t border-[var(--admin-nav-edge)] p-3">
         <SignOutButton />
       </div>
     </aside>
@@ -274,7 +280,7 @@ function SignOutButton() {
         await signOut();
         router.push("/");
       }}
-      className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm text-[var(--admin-nav-muted)] transition-colors hover:bg-[var(--admin-nav-hover)] hover:text-[var(--admin-nav-ink)]"
     >
       <LogOut size={16} />
       Sign out
