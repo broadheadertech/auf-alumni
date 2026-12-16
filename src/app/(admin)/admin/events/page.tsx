@@ -26,7 +26,7 @@ import {
   Plus,
   Users,
   Video,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useAsOf } from "@/lib/use-as-of";
 import type { EventView } from "../../../../../convex/adminData";
@@ -221,7 +221,7 @@ export default function AdminEventsPage() {
   return (
     <AdminPage
       title="Events"
-      description="Alumni events and who they're sent to — everyone, by year graduated, or by programme."
+      description="Alumni events and who they're sent to: everyone, by year graduated, or by programme."
       actions={
         <Link href="/admin/events/new" className={buttonVariants({ size: "sm" })}>
           <Plus className="h-4 w-4" />
@@ -344,7 +344,7 @@ function EventRow({ event }: { event: EventView }) {
                   title={
                     event.isPublic
                       ? "Visible to logged-out visitors on the home page"
-                      : "Alumni only — not shown to visitors"
+                      : "Alumni only, not shown to visitors"
                   }
                   className={cn(
                     "rounded-full border px-2 py-0.5 text-[11px] transition",

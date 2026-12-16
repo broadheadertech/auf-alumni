@@ -13,7 +13,7 @@
 
 import { useMemo, useState } from "react";
 import { useQuery } from "convex/react";
-import { BarChart3, Clock, Award, TrendingUp, Users } from "lucide-react";
+import { BarChart3, Clock, Award, TrendingUp, Users } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import type { ApplicationRecord } from "../../../../../convex/adminData";
 import { STAGE_LABEL, STAGE_ORDER } from "@/lib/employer-format";
@@ -333,7 +333,7 @@ export default function EmployerAnalyticsPage() {
           </div>
 
           <p className="mt-4 text-xs text-muted-foreground">
-            Live data — trend and conversion from the {filtered.length} applications
+            Live data: trend and conversion from the {filtered.length} applications
             in range; funnel and breakdowns from all {history.length} applications
             to {org.name}.
           </p>

@@ -1251,7 +1251,7 @@ export const PENDING_ALUMNI: PendingAlumnus[] = [
     flags: ["id-quality-low"],
     idDoc: { filename: "marco_id_photo.jpg", uploadedAt: "2026-06-27", sizeKb: 119 },
     diplomaDoc: null,
-    note: "Personal email — could not auto-verify via school domain.",
+    note: "Personal email: could not auto-verify via school domain.",
   },
   {
     id: "ver-003",
@@ -1289,7 +1289,7 @@ export const PENDING_ALUMNI: PendingAlumnus[] = [
     flags: ["no-registry-match"],
     idDoc: null,
     diplomaDoc: { filename: "jlim_diploma_scan.pdf", uploadedAt: "2026-06-26", sizeKb: 503 },
-    note: "No registry hit (stub mode). Diploma looks legitimate — needs manual cross-check.",
+    note: "No registry hit (stub mode). Diploma looks legitimate, needs manual cross-check.",
   },
   {
     id: "ver-005",
@@ -1638,7 +1638,7 @@ export const EVENTS: AdminEvent[] = [
     id: "evt-001",
     title: "AUF Grand Alumni Homecoming 2026",
     description:
-      "Our flagship annual reunion — all colleges, all batches. Dinner, awarding of distinguished alumni, and the AUF Got Talent finals.",
+      "Our flagship annual reunion: all colleges, all batches. Dinner, awarding of distinguished alumni, and the AUF Got Talent finals.",
     category: "reunion",
     startsAt: "2026-08-22T17:00",
     location: "AUF Gymnasium, Angeles City",
@@ -1666,7 +1666,7 @@ export const EVENTS: AdminEvent[] = [
   },
   {
     id: "evt-003",
-    title: "Class of 2018 — 8-Year Reunion",
+    title: "Class of 2018: 8-Year Reunion",
     description:
       "Batch 2018, it's been eight years! Casual dinner and drinks at Marquee Mall. Bring your families.",
     category: "reunion",
@@ -1683,7 +1683,7 @@ export const EVENTS: AdminEvent[] = [
     id: "evt-004",
     title: "Healthcare Alumni Career Fair",
     description:
-      "Nursing and Allied Medical Professions alumni — meet 12 hiring hospitals and agencies recruiting locally and abroad.",
+      "Nursing and Allied Medical Professions alumni: meet 12 hiring hospitals and agencies recruiting locally and abroad.",
     category: "career-fair",
     startsAt: "2026-09-05T09:00",
     location: "AUF Allied Medical Building",
@@ -1702,7 +1702,7 @@ export const EVENTS: AdminEvent[] = [
   },
   {
     id: "evt-005",
-    title: "AUF Scholarship Fund — Benefit Gala",
+    title: "AUF Scholarship Fund: Benefit Gala",
     description:
       "An evening to raise funds for deserving AUF students. Open to all alumni who want to give back.",
     category: "fundraiser",
@@ -1719,7 +1719,7 @@ export const EVENTS: AdminEvent[] = [
     id: "evt-006",
     title: "Young Alumni Mixer (Batches 2022–2024)",
     description:
-      "Recent grads — network with peers and near-peers over coffee. Light, casual, great for first jobs and referrals.",
+      "Recent grads: network with peers and near-peers over coffee. Light, casual, great for first jobs and referrals.",
     category: "meetup",
     startsAt: "2026-05-17T16:00",
     location: "The Nest Cafe, Angeles City",

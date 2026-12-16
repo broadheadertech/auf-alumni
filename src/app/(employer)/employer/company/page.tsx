@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Building2, ExternalLink, ImagePlus, Lock, Save } from "lucide-react";
+import { Building2, ExternalLink, ImagePlus, Lock, Save } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useLookupOptions } from "@/lib/use-lookup-options";
 import { Card, CardContent } from "@/components/ui/card";
@@ -416,7 +416,7 @@ function CompanyProfileForm({ profile }: { profile: Profile }) {
                 className="mt-1.5"
               />
               <p className="mt-1 text-[11px] text-muted-foreground">
-                Shown to AUF admins only — not on the public page.
+                Shown to AUF admins only, not on the public page.
               </p>
             </div>
           </div>

@@ -10,13 +10,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { fetchQuery } from "convex/nextjs";
-import { MapPin } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 import { api } from "@/lib/convex-api";
+import { PageHeader } from "@/components/auf/PublicShell";
 
 export const metadata: Metadata = {
-  title: "Hiring partners — AUF Alumni",
+  title: "Hiring partners | AUF Alumni",
   description:
-    "Companies that hire from the verified AUF alumni network — partners, employers and the open roles they're filling now.",
+    "Companies that hire from the verified AUF alumni network: partners, employers and the open roles they're filling now.",
 };
 
 type CompanyRow = {
@@ -37,22 +38,6 @@ async function safeFetch<T>(p: Promise<T>, fallback: T): Promise<T> {
   } catch {
     return fallback;
   }
-}
-
-function firstLetter(name: string): string {
-  return (name.trim().charAt(0) || "?").toUpperCase();
-}
-
-function gradFor(name: string): 1 | 2 | 3 | 4 | 5 | 6 {
-  let h = 0;
-  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
-  return ((h % 6) + 1) as 1 | 2 | 3 | 4 | 5 | 6;
-}
-
-function tierChipClass(tier: string): string {
-  if (tier === "partner") return "auf-chip auf-chip-gold";
-  if (tier === "verified") return "auf-chip auf-chip-brand";
-  return "auf-chip";
 }
 
 function tierLabel(tier: string): string {
@@ -91,100 +76,79 @@ export default async function CompaniesIndexPage({
   ];
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-7 py-12 sm:py-16">
-      <div className="section-eyebrow brand-fg mb-3">Hiring partners</div>
-      <h1 className="font-serif text-[36px] sm:text-[44px] leading-tight font-semibold">
-        Companies hiring AUF alumni.
-      </h1>
-      <p className="ink-2 text-[15px] mt-3 max-w-[60ch] leading-[1.6]">
-        Verified and partner employers with a real connection to the AUF
-        community — the people who post jobs here also work and refer here.
-      </p>
+    <>
+      <PageHeader
+        crumbs={[{ label: "Hiring partners" }]}
+        eyebrow="Hiring partners"
+        title="Companies hiring AUF alumni."
+        lead="Verified and partner employers with a real connection to the AUF community: the people who post jobs here also work and refer here."
+      />
 
-      <div className="flex flex-wrap items-center gap-2 mt-7">
-        {filters.map((f) => (
-          <Link
-            key={f.href}
-            href={f.href}
-            className={
-              f.active
-                ? "auf-chip auf-chip-brand"
-                : "auf-chip hover:bg-[var(--surface-2)]"
-            }
-          >
-            {f.label}
-          </Link>
-        ))}
-        <span className="ink-3 text-[12px] ml-auto">
-          {rows.length} {rows.length === 1 ? "company" : "companies"}
-        </span>
-      </div>
+      <div className="pub-wrap pub-body">
+        <div className="pub-cnt flex flex-wrap items-center gap-x-6 gap-y-3">
+          <nav className="pub-btns !gap-2" aria-label="Employer tier">
+            {filters.map((f) => (
+              <Link
+                key={f.href}
+                href={f.href}
+                aria-current={f.active ? "page" : undefined}
+                className={`pub-btn is-s${f.active ? "" : " is-o"}`}
+              >
+                {f.label}
+              </Link>
+            ))}
+          </nav>
+          <span>
+            {rows.length} {rows.length === 1 ? "company" : "companies"}
+          </span>
+        </div>
 
-      {rows.length === 0 ? (
-        <div className="auf-card mt-8 p-10 text-center">
-          <div className="font-serif text-[18px] font-semibold">
-            No companies yet
+        {rows.length === 0 ? (
+          <div className="pub-empty pub-ledger">
+            <p>No companies yet</p>
+            <p>
+              Once employers join the network they&apos;ll show up here. Are you
+              hiring?{" "}
+              <Link href="/for-employers" className="pub-lk">
+                Get verified
+              </Link>
+              .
+            </p>
           </div>
-          <p className="ink-2 text-[13.5px] mt-2 leading-[1.55] max-w-[40ch] mx-auto">
-            Once employers join the network they&apos;ll show up here. Are you
-            hiring?{" "}
-            <Link href="/for-employers" className="brand-fg hover:underline">
-              Get verified
-            </Link>
-            .
-          </p>
-        </div>
-      ) : (
-        <div className="grid gap-4 mt-8 md:grid-cols-2 lg:grid-cols-3">
-          {rows.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/companies/${c.slug}`}
-              className="auf-card p-5 flex flex-col gap-3 hover:border-[var(--brand)] transition"
-            >
-              <div className="flex items-start gap-3">
-                {c.logoUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={c.logoUrl}
-                    alt=""
-                    width={48}
-                    height={48}
-                    className="w-12 h-12 rounded-lg object-cover bg-[var(--surface-2)]"
-                  />
-                ) : (
-                  <span
-                    className={`av-grad-${gradFor(c.name)} w-12 h-12 rounded-lg text-white font-semibold flex items-center justify-center text-[20px]`}
-                  >
-                    {firstLetter(c.name)}
-                  </span>
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="font-serif text-[17px] font-semibold leading-snug truncate">
-                    {c.name}
-                  </div>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className={tierChipClass(c.tier)}>
-                      {tierLabel(c.tier)}
-                    </span>
-                    {c.hqCity && (
-                      <span className="ink-3 text-[12px] inline-flex items-center gap-1 truncate">
-                        <MapPin size={11} />
-                        {c.hqCity}
-                      </span>
+        ) : (
+          <ul className="pub-ledger">
+            {rows.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/companies/${c.slug}`} className="pub-row">
+                  <div className="flex items-center gap-4">
+                    {c.logoUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={c.logoUrl}
+                        alt=""
+                        width={48}
+                        height={48}
+                        className="h-12 w-12 flex-none border border-[var(--pub-line)] object-cover"
+                      />
                     )}
+                    <h2 className="!text-[28px]">{c.name}</h2>
                   </div>
-                </div>
-              </div>
-              <div className="ink-3 text-[12.5px] mt-auto pt-2 border-t auf-hairline">
-                {c.jobsCount} {c.jobsCount === 1 ? "job" : "jobs"} ·{" "}
-                {c.alumniCount}{" "}
-                {c.alumniCount === 1 ? "alum here" : "alumni here"}
-              </div>
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
+                  <p>{tierLabel(c.tier)}</p>
+                  <p className="pub-m">{c.hqCity ?? ""}</p>
+                  <p className="pub-m">
+                    {c.jobsCount} {c.jobsCount === 1 ? "job" : "jobs"} ·{" "}
+                    {c.alumniCount}{" "}
+                    {c.alumniCount === 1 ? "alum here" : "alumni here"}
+                  </p>
+                  <p className="pub-go">
+                    <ArrowRight size={20} className="ml-auto text-[var(--pub-action)]" aria-hidden />
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </>
   );
 }

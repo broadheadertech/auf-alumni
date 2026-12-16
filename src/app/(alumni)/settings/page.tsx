@@ -12,7 +12,7 @@ import {
   FileText,
   Loader2,
   Sparkles,
-} from "lucide-react";
+} from "@/components/icons";
 import Link from "next/link";
 import { api } from "@/lib/convex-api";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -31,6 +31,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 type DiscoveryProfile = {
   openToWork?: boolean;
@@ -190,7 +191,7 @@ export default function SettingsPage() {
               <h2 className="font-semibold">Discovery banners</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 Surface receptivity signals at the top of your profile and on
-                discovery surfaces. Both are off by default — switch on the
+                discovery surfaces. Both are off by default. Switch on the
                 ones you want recruiters and peers to see.
               </p>
             </div>
@@ -243,7 +244,7 @@ export default function SettingsPage() {
               />
               <span className="flex-1">
                 <span className="block text-sm font-medium">
-                  Open to hire — surface on company page
+                  Open to hire: surface on company page
                 </span>
                 <span className="block text-xs text-muted-foreground">
                   Use this if you (or your employer) want alumni to see active
@@ -315,7 +316,7 @@ export default function SettingsPage() {
             href="/settings/resume"
             className={buttonVariants({ variant: "outline" })}
           >
-            Manage resume →
+            Manage resume <LinkArrow />
           </Link>
         </CardContent>
       </Card>

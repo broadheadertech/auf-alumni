@@ -22,7 +22,7 @@ import {
   Sparkles,
   Trash2,
   Upload,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 
 type ResumeMeta = {
@@ -106,7 +106,7 @@ export default function ResumeSettingsPage() {
         Your default resume
       </h1>
       <p className="text-[14px] ink-2 mt-2 max-w-prose">
-        Keep one resume on file and re-use it on every job application — or
+        Keep one resume on file and re-use it on every job application, or
         let us auto-generate one from your profile, then upload the saved
         PDF back here.
       </p>
@@ -197,7 +197,7 @@ export default function ResumeSettingsPage() {
           <h2 className="font-medium text-[15px]">Generate AUF CV</h2>
         </div>
         <p className="text-[12.5px] ink-3 mb-3">
-          Builds an AUF-branded CV from your profile — verified-alumnus seal,
+          Builds an AUF-branded CV from your profile: verified-alumnus seal,
           your Alumni ID, and a security watermark. Choose which sections to
           show (contact, summary, experience, education, skills,
           certifications), then save as PDF via your browser&apos;s print

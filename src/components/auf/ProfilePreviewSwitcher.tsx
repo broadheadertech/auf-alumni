@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Eye } from "lucide-react";
+import { Eye } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 export type PreviewViewer = "self" | "stranger" | "alumnus" | "connection";

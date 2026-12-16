@@ -14,10 +14,11 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { CheckCircle2, Loader2, ShieldAlert, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Loader2, ShieldAlert, ShieldCheck } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 export default function ActivateIdPage() {
   return (
@@ -66,9 +67,9 @@ function Inner() {
           </p>
           <Link
             href="/id"
-            className="mt-4 inline-block text-sm text-primary hover:underline"
+            className="lk-arrow mt-4 text-sm text-primary"
           >
-            View my digital ID →
+            View my digital ID <LinkArrow />
           </Link>
         </div>
       </Shell>
@@ -116,7 +117,7 @@ function Inner() {
       else
         toast.error(
           r.reason === "expired"
-            ? "This link has expired — ask AUF to reissue it."
+            ? "This link has expired. Ask AUF to reissue it."
             : r.reason === "used"
               ? "This link was already used."
               : "Could not activate.",
@@ -141,7 +142,7 @@ function Inner() {
       <h1 className="text-lg font-semibold">Set your ID PIN</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         This 4–6 digit PIN is your second security factor. Only you should know
-        it — AUF staff can&apos;t see it.
+        it. AUF staff can&apos;t see it.
       </p>
 
       <div className="mt-4 space-y-3">

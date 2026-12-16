@@ -24,7 +24,7 @@ import {
   MessageCircle,
   Users,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { useQuery } from "convex/react";
 import { api } from "@/lib/convex-api";
 import { GlobalSearch } from "./GlobalSearch";

@@ -267,7 +267,7 @@ export default function AdminDirectoryPage() {
   return (
     <AdminPage
       title="Alumni directory"
-      description="Full verified-alumni roster. Admin-only — the directory is private to alumni and is not exposed in the alumnus-facing app."
+      description="Full verified-alumni roster. Admin-only: the directory is private to alumni and is not exposed in the alumnus-facing app."
     >
 
       <FilterPanel

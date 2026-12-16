@@ -13,7 +13,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -21,9 +21,9 @@ import { Label } from "@/components/ui/label";
 import { EmptyState } from "@/components/auf/EmptyState";
 
 const PLAN_TIERS = [
-  { value: "starter", label: "Starter — ₱2,000 · 1 post / mo" },
-  { value: "growth", label: "Growth — ₱5,000 · 5 posts / mo" },
-  { value: "scale", label: "Scale — Custom · unlimited" },
+  { value: "starter", label: "Starter (₱2,000 · 1 post / mo)" },
+  { value: "growth", label: "Growth (₱5,000 · 5 posts / mo)" },
+  { value: "scale", label: "Scale (Custom · unlimited)" },
 ];
 
 export default function EmployerBillingPage() {
@@ -77,7 +77,7 @@ export default function EmployerBillingPage() {
       });
       const label =
         PLAN_TIERS.find((p) => p.value === planTier)?.label ?? planTier;
-      toast.success(`Plan activated — ${label.split(" — ")[0]} (demo, no charge)`);
+      toast.success(`Plan activated: ${label.split(" (")[0]} (demo, no charge)`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Plan change failed");
     } finally {
@@ -90,7 +90,7 @@ export default function EmployerBillingPage() {
       <h1 className="text-2xl font-semibold tracking-tight">Billing</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Plan, quota, and recent payment events. Card data never touches our
-        servers — the processor handles checkout.
+        servers. The processor handles checkout.
       </p>
 
       {employers.length > 1 && (
@@ -156,7 +156,7 @@ export default function EmployerBillingPage() {
             {busy ? "Activating…" : "Activate plan"}
           </Button>
           <p className="text-xs text-muted-foreground">
-            Demo activation — applies the plan and quota immediately with no real
+            Demo activation: applies the plan and quota immediately with no real
             charge. A live processor (Stripe / PayMongo / Maya) replaces this in
             Phase 3.1.
           </p>

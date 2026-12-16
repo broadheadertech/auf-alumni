@@ -22,10 +22,11 @@ import {
   Sparkles,
   Trash2,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";
 import { ConnectButton } from "@/components/auf/ConnectButton";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 type Post = {
   _id: string;
@@ -256,9 +257,9 @@ function ProfileStrength() {
         </div>
         <Link
           href="/profile/edit"
-          className="text-[11px] brand-fg mt-1.5 underline underline-offset-2 inline-block"
+          className="lk-arrow text-[11px] brand-fg mt-1.5"
         >
-          Add 2 skills →
+          Add 2 skills <LinkArrow />
         </Link>
       </div>
     </div>
@@ -424,14 +425,14 @@ function RightCardJobs({ jobs }: { jobs: Job[] }) {
         </div>
         <Link
           href="/jobs"
-          className="text-[12px] brand-fg font-medium hover:underline"
+          className="lk-arrow text-[12px] brand-fg"
         >
-          All →
+          All <LinkArrow />
         </Link>
       </div>
       {jobs.length === 0 ? (
         <p className="text-[12.5px] ink-3">
-          No matched jobs yet — check the Jobs tab.
+          No matched jobs yet. Check the Jobs tab.
         </p>
       ) : (
         <div className="space-y-3">

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation } from "convex/react";
 import { toast } from "sonner";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2 } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 
 const CATEGORIES = [
@@ -64,7 +64,7 @@ export default function NewCoursePage() {
         category,
         level,
       });
-      toast.success("Draft created — add your first lesson");
+      toast.success("Draft created. Add your first lesson");
       router.push(`/academy/teach/${result.slug}/edit`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not create course");
@@ -88,7 +88,7 @@ export default function NewCoursePage() {
           Create a course
         </h1>
         <p className="mt-1.5 text-[13.5px] ink-2">
-          Start with the framing — you&apos;ll add lessons after the draft is saved.
+          Start with the framing. You&apos;ll add lessons after the draft is saved.
         </p>
       </div>
 

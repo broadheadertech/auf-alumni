@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   Upload,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import {
   DEGREES,
@@ -504,7 +504,7 @@ export default function ProfileEditPage() {
               </>
             ) : (
               <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                <CheckCircle2 className="h-3.5 w-3.5" /> All set — nice profile.
+                <CheckCircle2 className="h-3.5 w-3.5" /> All set. Nice profile.
               </span>
             )}
           </div>
@@ -536,7 +536,7 @@ export default function ProfileEditPage() {
       {isPreviewMode && (
         <Card className="mb-6 border-[var(--color-accent)]/30 bg-[oklch(0.55_0.20_25_/_0.05)]">
           <CardContent className="p-4 text-sm">
-            <strong>Preview mode</strong> — viewing as a{" "}
+            <strong>Preview mode</strong>: viewing as a{" "}
             {viewerPreview === "stranger"
               ? "stranger (no account)"
               : viewerPreview === "alumnus"
@@ -670,7 +670,7 @@ export default function ProfileEditPage() {
                   required
                 />
                 <p className="mt-1 text-xs text-muted-foreground">
-                  How your name appears across the app. Always visible — name is
+                  How your name appears across the app. Always visible: name is
                   identity, not a private field.
                 </p>
               </div>
@@ -1013,7 +1013,7 @@ export default function ProfileEditPage() {
                 />
                 <p className="mt-1 text-xs text-muted-foreground">
                   Used for posting your Alumni ID and printed invitations. It
-                  starts visible only to you — open it up only if you want to.
+                  starts visible only to you. Open it up only if you want to.
                   Your city and country are set under Identity.
                 </p>
               </FieldWithPrivacy>
@@ -1049,7 +1049,7 @@ export default function ProfileEditPage() {
                     </div>
                   ))}
                   <p className="text-xs text-muted-foreground">
-                    Paste the address or just the handle part — https:// is
+                    Paste the address or just the handle part, https:// is
                     added for you. Anything that is not a web address is
                     dropped when you save.
                   </p>

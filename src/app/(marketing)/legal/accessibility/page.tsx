@@ -1,31 +1,36 @@
 import type { Metadata } from "next";
+import { TextPage } from "@/components/auf/PublicShell";
 
 export const metadata: Metadata = {
-  title: "Accessibility — AUF Alumni Network",
+  title: "Accessibility | AUF Alumni Network",
   description:
     "The AUF Alumni Network is committed to WCAG 2.2 AA. What we have shipped, known gaps, and how to report accessibility issues.",
 };
 
 export default function AccessibilityPage() {
   return (
-    <div className="max-w-[860px] mx-auto px-4 sm:px-7 py-12 sm:py-16">
-      <div className="section-eyebrow brand-fg mb-3">Accessibility</div>
-      <h1 className="font-serif text-[40px] sm:text-[48px] leading-tight font-semibold">
-        Accessibility statement.
-      </h1>
-      <p className="text-[16px] ink-2 mt-4 leading-[1.6] max-w-[60ch]">
-        Angeles University Foundation is committed to making the alumni
+    <TextPage
+      group="Legal"
+      href="/legal/accessibility"
+      crumb="Accessibility"
+      eyebrow="Accessibility"
+      title="Accessibility statement."
+      lead={
+        <>
+          Angeles University Foundation is committed to making the alumni
         network usable by every Auf&iacute;an, including those who rely on
         assistive technology. This statement explains the standard we hold
         ourselves to and where we still fall short.
-      </p>
-      <p className="text-[13px] ink-3 mt-3">Last updated 2026-05-25</p>
+        </>
+      }
+    >
+      <p className="text-[13px] leading-[19px] ink-3">Last updated 2026-05-25</p>
 
       <section>
-        <h2 className="font-serif text-[24px] mt-10 mb-3">
+        <h2>
           Our standard
         </h2>
-        <p className="text-[15px] ink-2 leading-[1.7]">
+        <p>
           The platform targets <strong>WCAG 2.2 Level AA</strong>. New
           features are reviewed against AA success criteria before they
           ship, and the existing surface is audited every quarter by the
@@ -34,66 +39,64 @@ export default function AccessibilityPage() {
       </section>
 
       <section>
-        <h2 className="font-serif text-[24px] mt-10 mb-3">
+        <h2>
           Known limitations
         </h2>
-        <ul className="list-disc pl-5 space-y-1.5 text-[15px] ink-2 leading-[1.6]">
+        <ul>
           <li>
-            Mobile layout is still being refined; some tables on the
-            directory and admin queue scroll horizontally on small screens.
+            <span>Mobile layout is still being refined; some tables on the
+            directory and admin queue scroll horizontally on small screens.</span>
           </li>
           <li>
-            Dark mode is incomplete — a small number of components fall
+            <span>Dark mode is incomplete: a small number of components fall
             back to the light palette and may not yet meet contrast targets
-            in dark mode.
+            in dark mode.</span>
           </li>
           <li>
-            Avatar uploads and a few legacy modals lack a full keyboard
-            focus trap. Fixes are scheduled for the next release.
+            <span>Avatar uploads and a few legacy modals lack a full keyboard
+            focus trap. Fixes are scheduled for the next release.</span>
           </li>
           <li>
-            Auto-generated charts in the admin dashboard do not yet expose
-            data tables for screen readers.
+            <span>Auto-generated charts in the admin dashboard do not yet expose
+            data tables for screen readers.</span>
           </li>
         </ul>
       </section>
 
       <section>
-        <h2 className="font-serif text-[24px] mt-10 mb-3">
+        <h2>
           Tools and choices
         </h2>
-        <ul className="list-disc pl-5 space-y-1.5 text-[15px] ink-2 leading-[1.6]">
+        <ul>
           <li>
-            <strong>Geist Sans</strong> for body and UI text, chosen for
-            legibility at small sizes.
+            <span><strong>Geist Sans</strong> for body and UI text, chosen for
+            legibility at small sizes.</span>
           </li>
           <li>
-            <strong>OKLCH-based palette</strong> so brand colours hold
-            consistent contrast across light, dark, and printed surfaces.
+            <span><strong>OKLCH-based palette</strong> so brand colours hold
+            consistent contrast across light, dark, and printed surfaces.</span>
           </li>
           <li>
-            <strong>Keyboard navigation</strong> across the admin
+            <span><strong>Keyboard navigation</strong> across the admin
             verification queue, including row selection, approve, and
-            decline actions.
+            decline actions.</span>
           </li>
           <li>
-            <strong>Semantic HTML</strong> — landmarks, headings, lists,
+            <span><strong>Semantic HTML</strong>: landmarks, headings, lists,
             and form labels are used as intended; ARIA only where native
-            HTML cannot express the intent.
+            HTML cannot express the intent.</span>
           </li>
         </ul>
       </section>
 
       <section>
-        <h2 className="font-serif text-[24px] mt-10 mb-3">
+        <h2>
           Report an accessibility issue
         </h2>
-        <p className="text-[15px] ink-2 leading-[1.7]">
+        <p>
           If something on the platform is not usable for you, please email{" "}
           <a
-            href="mailto:accessibility@auf.edu.ph"
-            className="brand-fg underline underline-offset-4"
-          >
+            href="mailto:accessibility@auf.edu.ph">
             accessibility@auf.edu.ph
           </a>
           . Describe the page, the assistive technology you use, and what
@@ -102,6 +105,6 @@ export default function AccessibilityPage() {
           cycle.
         </p>
       </section>
-    </div>
+    </TextPage>
   );
 }

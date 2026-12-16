@@ -22,7 +22,7 @@ import {
   RotateCcw,
   ScanLine,
   ShieldCheck,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { CARD_STATUS_LABEL, alumniIdOf, type CardStatus } from "@/lib/id-cards";
 import { Card, CardContent } from "@/components/ui/card";
@@ -126,7 +126,7 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
         toast.success(`Activation email sent to ${email.trim()}`);
       } else {
         toast.success(
-          `Activation email sent to ${email.trim()} — the link could not be shown here`,
+          `Activation email sent to ${email.trim()}. The link could not be shown here`,
         );
       }
     } catch (err) {
@@ -148,9 +148,9 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
       });
       setVResult(result.ok ? "ok" : "fail");
       if (!result.ok && result.reason === "locked") {
-        toast.error("Too many wrong attempts — this card is locked for 15 minutes");
+        toast.error("Too many wrong attempts. This card is locked for 15 minutes");
       } else if (!result.ok && result.reason === "needs-reactivation") {
-        toast.error("This card predates the current security scheme — re-issue the PIN");
+        toast.error("This card predates the current security scheme. Re-issue the PIN");
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not verify");
@@ -281,7 +281,7 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
                     onClick={async () => {
                       await reissue({ alumnaId: alumna.id });
                       setActivationLink(null);
-                      toast.message("Card cleared — ready to reissue");
+                      toast.message("Card cleared, ready to reissue");
                     }}
                   >
                     <RotateCcw className="h-3.5 w-3.5" /> Reissue
@@ -290,7 +290,7 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
               )}
               <p className="mt-1 text-[11px] text-muted-foreground">
                 Non-programmable card. Its fixed UID can only be read with the
-                AUF RFID reader — most USB readers type it into the focused
+                AUF RFID reader. Most USB readers type it into the focused
                 field. Reading &amp; binding are admin-only; alumni cannot
                 self-register a card.
               </p>
@@ -309,7 +309,7 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
               ) : (
                 <>
                   <p className="mt-0.5 text-[11px] text-muted-foreground">
-                    The alumna sets her own PIN via a one-time link — staff never
+                    The alumna sets her own PIN via a one-time link. Staff never
                     see it. Email it to her:
                   </p>
                   <div className="mt-1.5 flex gap-2">
@@ -395,8 +395,8 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
                   )}
                 >
                   {vResult === "ok"
-                    ? `✓ Access granted — ${alumna.name}`
-                    : "✗ Denied — UID or PIN does not match"}
+                    ? `✓ Access granted: ${alumna.name}`
+                    : "✗ Denied: UID or PIN does not match"}
                 </p>
               )}
             </div>
@@ -449,7 +449,7 @@ export function AlumniIdCard({ alumna }: { alumna: AlumnaIdInput }) {
               </p>
             )}
             <p className="mt-2 text-[10.5px] text-muted-foreground">
-              Public-tier facts only — private fields stay hidden. This is the
+              Public-tier facts only: private fields stay hidden. This is the
               live result of the QR&apos;s verification page.
             </p>
           </div>

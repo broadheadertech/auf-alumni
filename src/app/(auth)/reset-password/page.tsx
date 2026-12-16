@@ -15,9 +15,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useAction } from "convex/react";
 import { ConvexError } from "convex/values";
 import { toast } from "sonner";
-import { ArrowRight, Check, ShieldAlert } from "lucide-react";
+import { ArrowRight, Check, ShieldAlert } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { AuthShell, Field } from "@/components/auf/AuthChrome";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 const MIN_PASSWORD_LENGTH = 12;
 const REDIRECT_DELAY_MS = 1500;
@@ -68,8 +69,7 @@ function ResetForm() {
   if (!token) {
     return (
       <div
-        className="p-5 rounded-lg flex items-start gap-3"
-        style={{ background: "var(--surface-2)" }}
+        className="pub-notice"
       >
         <div
           className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
@@ -78,7 +78,7 @@ function ResetForm() {
           <ShieldAlert size={16} />
         </div>
         <div>
-          <div className="font-serif text-[18px] font-semibold leading-tight">
+          <div className="font-serif text-[25px] leading-tight text-[var(--pub-navy)]">
             No reset token in this URL
           </div>
           <p className="text-[13.5px] ink-2 mt-1.5 leading-[1.55]">
@@ -87,7 +87,7 @@ function ResetForm() {
           </p>
           <Link
             href="/forgot-password"
-            className="auf-btn auf-btn-primary inline-flex mt-4 !py-2 !px-4 !text-[13px]"
+            className="auf-btn auf-btn-primary inline-flex mt-4"
           >
             Request a reset link <ArrowRight size={13} />
           </Link>
@@ -99,8 +99,7 @@ function ResetForm() {
   if (tokenInvalid) {
     return (
       <div
-        className="p-5 rounded-lg flex items-start gap-3"
-        style={{ background: "var(--surface-2)" }}
+        className="pub-notice"
       >
         <div
           className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
@@ -109,7 +108,7 @@ function ResetForm() {
           <ShieldAlert size={16} />
         </div>
         <div>
-          <div className="font-serif text-[18px] font-semibold leading-tight">
+          <div className="font-serif text-[25px] leading-tight text-[var(--pub-navy)]">
             This reset link is invalid or expired
           </div>
           <p className="text-[13.5px] ink-2 mt-1.5 leading-[1.55]">
@@ -118,7 +117,7 @@ function ResetForm() {
           </p>
           <Link
             href="/forgot-password"
-            className="auf-btn auf-btn-primary inline-flex mt-4 !py-2 !px-4 !text-[13px]"
+            className="auf-btn auf-btn-primary inline-flex mt-4"
           >
             Request a new link <ArrowRight size={13} />
           </Link>
@@ -131,8 +130,7 @@ function ResetForm() {
     return (
       <div>
         <div
-          className="p-5 rounded-lg flex items-start gap-3"
-          style={{ background: "var(--surface-2)" }}
+          className="pub-notice"
         >
           <div
             className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
@@ -141,7 +139,7 @@ function ResetForm() {
             <Check size={16} />
           </div>
           <div>
-            <div className="font-serif text-[18px] font-semibold leading-tight">
+            <div className="font-serif text-[25px] leading-tight text-[var(--pub-navy)]">
               Password updated
             </div>
             <p className="text-[13.5px] ink-2 mt-1.5 leading-[1.55]">
@@ -153,9 +151,9 @@ function ResetForm() {
         <div className="mt-6 text-center text-[13.5px] ink-2">
           <Link
             href="/login"
-            className="brand-fg font-medium hover:underline"
+            className="lk-arrow brand-fg"
           >
-            Go to sign in →
+            Go to sign in <LinkArrow />
           </Link>
         </div>
       </div>
@@ -265,7 +263,7 @@ function ResetForm() {
 
       <button
         type="submit"
-        className="auf-btn auf-btn-primary w-full justify-center !py-3 !text-[14px] mt-2"
+        className="auf-btn auf-btn-primary w-full justify-center !min-h-[50px] mt-2"
         disabled={!canSubmit}
       >
         {submitting ? "Updating…" : (
@@ -278,9 +276,9 @@ function ResetForm() {
       <div className="pt-4 text-center text-[13px] ink-2">
         <Link
           href="/login"
-          className="brand-fg font-medium hover:underline"
+          className="lk-arrow brand-fg"
         >
-          ← Back to sign in
+          <LinkArrow back /> Back to sign in
         </Link>
       </div>
     </form>

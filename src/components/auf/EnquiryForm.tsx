@@ -14,12 +14,8 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Check, Loader2, Send } from "lucide-react";
+import { Check, Loader2, Send } from "@/components/icons";
 import { api } from "@/lib/convex-api";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
 
 const TOPICS = [
   { value: "general", label: "General enquiry" },
@@ -94,7 +90,7 @@ function Inner({ className }: { className?: string }) {
       });
       setSent(true);
       setMessage("");
-      toast.success("Message sent — we'll reply within one business day.");
+      toast.success("Message sent. We'll reply within one business day.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not send your message");
     } finally {
@@ -105,16 +101,18 @@ function Inner({ className }: { className?: string }) {
   if (sent) {
     return (
       <div className={className}>
-        <div className="auf-card p-6 text-center">
-          <Check className="mx-auto h-8 w-8 brand-fg" />
-          <h3 className="font-serif text-[20px] font-semibold mt-2">Message sent</h3>
-          <p className="text-[14px] ink-2 mt-1">
+        <div className="pub-ok" role="status">
+          <p className="flex items-center gap-2">
+            <Check className="h-5 w-5 flex-none" aria-hidden />
+            <span className="font-serif text-[25px] leading-tight">Message sent</span>
+          </p>
+          <p className="mt-1 font-normal">
             The Office of Alumni Relations replies within one business day.
           </p>
           <button
             type="button"
             onClick={() => setSent(false)}
-            className="auf-btn auf-btn-outline auf-btn-sm mt-4"
+            className="pub-btn is-o is-s mt-4"
           >
             Send another message
           </button>
@@ -124,86 +122,92 @@ function Inner({ className }: { className?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={className}>
-      <div className="auf-card p-6 space-y-4">
+    <form onSubmit={onSubmit} className={`pub-form${className ? ` ${className}` : ""}`}>
+      <div>
+        <label className="pub-fl" htmlFor="enq-topic">
+          What is this about?
+        </label>
+        <select
+          id="enq-topic"
+          value={topic}
+          onChange={(e) => setTopic(e.target.value as Topic)}
+          className="pub-t"
+        >
+          {TOPICS.map((t) => (
+            <option key={t.value} value={t.value}>
+              {t.label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label className="pub-fl" htmlFor="enq-name">
+          Your name
+        </label>
+        <input
+          id="enq-name"
+          className="pub-t"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={120}
+          required
+        />
+      </div>
+      <div>
+        <label className="pub-fl" htmlFor="enq-email">
+          Email
+        </label>
+        <input
+          id="enq-email"
+          type="email"
+          className="pub-t"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          maxLength={200}
+          required
+        />
+      </div>
+      {topic === "employer" && (
         <div>
-          <Label htmlFor="enq-topic">What is this about?</Label>
-          <select
-            id="enq-topic"
-            value={topic}
-            onChange={(e) => setTopic(e.target.value as Topic)}
-            className="mt-1.5 h-9 w-full rounded-md border border-border bg-background px-2.5 text-sm"
-          >
-            {TOPICS.map((t) => (
-              <option key={t.value} value={t.value}>
-                {t.label}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <Label htmlFor="enq-name">Your name</Label>
-            <Input
-              id="enq-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={120}
-              required
-              className="mt-1.5"
-            />
-          </div>
-          <div>
-            <Label htmlFor="enq-email">Email</Label>
-            <Input
-              id="enq-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              maxLength={200}
-              required
-              className="mt-1.5"
-            />
-          </div>
-        </div>
-        {topic === "employer" && (
-          <div>
-            <Label htmlFor="enq-org">Company</Label>
-            <Input
-              id="enq-org"
-              value={organisation}
-              onChange={(e) => setOrganisation(e.target.value)}
-              maxLength={120}
-              placeholder="Who are you hiring for?"
-              className="mt-1.5"
-            />
-          </div>
-        )}
-        <div>
-          <Label htmlFor="enq-message">Message</Label>
-          <Textarea
-            id="enq-message"
-            rows={5}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            minLength={10}
-            maxLength={4000}
-            required
-            placeholder={
-              topic === "employer"
-                ? "Tell us the roles you're hiring for and the batches or programs you're after."
-                : "How can we help?"
-            }
-            className="mt-1.5"
+          <label className="pub-fl" htmlFor="enq-org">
+            Company
+          </label>
+          <input
+            id="enq-org"
+            className="pub-t"
+            value={organisation}
+            onChange={(e) => setOrganisation(e.target.value)}
+            maxLength={120}
+            placeholder="Who are you hiring for?"
           />
-          <p className="mt-1 text-right text-[11px] ink-3 tabular-nums">
-            {message.trim().length}/4000
-          </p>
         </div>
-        <Button type="submit" disabled={busy || message.trim().length < 10}>
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+      )}
+      <div>
+        <label className="pub-fl" htmlFor="enq-message">
+          Message
+        </label>
+        <textarea
+          id="enq-message"
+          rows={5}
+          className="pub-t"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          minLength={10}
+          maxLength={4000}
+          required
+          placeholder={
+            topic === "employer"
+              ? "Tell us the roles you're hiring for and the batches or programs you're after."
+              : "How can we help?"
+          }
+        />
+        <p className="pub-hint text-right tabular-nums">{message.trim().length}/4000</p>
+      </div>
+      <div>
+        <button type="submit" className="pub-btn" disabled={busy || message.trim().length < 10}>
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
           {busy ? "Sending…" : "Send message"}
-        </Button>
+        </button>
       </div>
     </form>
   );

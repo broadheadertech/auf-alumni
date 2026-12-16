@@ -273,7 +273,7 @@ export default function NewEventPage() {
                 type="url"
                 placeholder={
                   category === "online-meeting"
-                    ? "https://meet.google.com/… — where attendees join"
+                    ? "https://meet.google.com/… (where attendees join)"
                     : undefined
                 }
                 value={onlineUrl}
@@ -349,7 +349,7 @@ export default function NewEventPage() {
               </legend>
               {agenda.length === 0 && (
                 <p className="text-xs text-muted-foreground">
-                  No agenda items yet — the section is hidden on the event page
+                  No agenda items yet. The section is hidden on the event page
                   until you add some.
                 </p>
               )}
@@ -481,7 +481,7 @@ export default function NewEventPage() {
                   Programs
                   {category === "by-program" && (
                     <span className="ml-1 text-muted-foreground">
-                      (required — pick the course(s) this event is for)
+                      (required: pick the course(s) this event is for)
                     </span>
                   )}
                 </Label>

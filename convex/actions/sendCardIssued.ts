@@ -26,7 +26,7 @@ export const sendCardIssued = action({
     );
     return await ctx.runAction(internal.actions.email.send, {
       to,
-      subject: "Your AUF Alumni ID is ready — set your PIN",
+      subject: "Your AUF Alumni ID is ready: set your PIN",
       html,
     });
   },

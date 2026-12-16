@@ -12,7 +12,7 @@ import {
   UserMinus,
   UserPlus,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";

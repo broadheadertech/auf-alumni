@@ -12,7 +12,7 @@ import {
   Play,
   Plus,
   Trash2,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import type { Id } from "../../../../../../../convex/_generated/dataModel";
 import { EmptyState } from "@/components/auf/EmptyState";
@@ -168,10 +168,10 @@ export default function EditCoursePage({
     try {
       if (course.status === "published") {
         await unpublishCourse({ courseId: course._id as Id<"academyCourses"> });
-        toast.success("Unpublished — moved back to draft");
+        toast.success("Unpublished, moved back to draft");
       } else {
         await publishCourse({ courseId: course._id as Id<"academyCourses"> });
-        toast.success("Published — alumni can now enroll");
+        toast.success("Published. Alumni can now enroll");
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not change status");

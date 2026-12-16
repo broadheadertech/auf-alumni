@@ -34,7 +34,7 @@ function previewLine(model: Props): string {
     const items = model.batchmates.items;
     const first = items[0];
     return items.length > 1
-      ? `${first.name} ${first.detail} — and more from your batch`
+      ? `${first.name} ${first.detail}, and more from your batch`
       : `${first.name} ${first.detail}`;
   }
   if (model.mentorship) return model.mentorship.headline;
@@ -100,7 +100,7 @@ export function WeeklyDigest(model: Props) {
               <Text style={{ margin: "4px 0" }}>
                 {mentorship.headline}
                 {mentorship.sampleNames.length > 0 && (
-                  <> — including {joinNames(mentorship.sampleNames)}</>
+                  <>, including {joinNames(mentorship.sampleNames)}</>
                 )}
                 .
               </Text>
@@ -143,7 +143,7 @@ export function WeeklyDigest(model: Props) {
           )}
 
           <Text style={{ ...mutedStyle, marginTop: 24 }}>
-            — AUF Alumni Network
+            AUF Alumni Network
           </Text>
           <Text style={{ ...mutedStyle, fontSize: 12 }}>
             You receive this weekly digest because it is enabled in your

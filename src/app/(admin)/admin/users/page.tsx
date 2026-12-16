@@ -14,7 +14,7 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Ban, Loader2, ShieldMinus, ShieldPlus, UserCheck } from "lucide-react";
+import { Ban, Loader2, ShieldMinus, ShieldPlus, UserCheck } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useUrlFilters } from "@/lib/use-url-filters";
 import { runBulk, useBulkSelection } from "@/lib/use-bulk-selection";

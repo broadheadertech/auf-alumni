@@ -26,7 +26,7 @@ import {
   RotateCcw,
   Sparkles,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import type { LookupKind } from "@/lib/use-lookup-options";
 import { Card, CardContent } from "@/components/ui/card";
@@ -66,9 +66,9 @@ const CONFIGS: Record<string, Config> = {
     kind: "status",
     title: "Statuses",
     description:
-      "Employment statuses alumni choose on their profile — used for tracer-study reporting.",
+      "Employment statuses alumni choose on their profile, used for tracer-study reporting.",
     itemLabel: "status",
-    namePlaceholder: "e.g. Employed — full-time",
+    namePlaceholder: "e.g. Employed (full-time)",
     groupLabel: null,
     groupPlaceholder: "",
     showDescription: true,
@@ -259,7 +259,7 @@ function ReferenceList({ config }: { config: Config }) {
             <div>
               <div className="font-medium">No {config.title.toLowerCase()} yet</div>
               <p className="mt-1 text-sm text-muted-foreground">
-                Start from a suggested list, then edit as needed — or add your own below.
+                Start from a suggested list, then edit as needed, or add your own below.
               </p>
             </div>
             <Button

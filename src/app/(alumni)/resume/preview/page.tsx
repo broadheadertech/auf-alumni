@@ -28,7 +28,7 @@ import {
   Plus,
   ShieldCheck,
   Trash2,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { extractResumeText } from "@/lib/extract-resume-text";
 import {
@@ -167,7 +167,7 @@ export default function ResumePreviewPage() {
   // the editor so they can organize it into the proper sections before saving.
   const onImportFromCv = async () => {
     if (!savedResume?.url) {
-      toast.error("No uploaded CV found — add one in Resume settings first.");
+      toast.error("No uploaded CV found. Add one in Resume settings first.");
       return;
     }
     setImporting(true);
@@ -179,7 +179,7 @@ export default function ResumePreviewPage() {
       setDraft({ ...(override ?? base), summary: text });
       setEditing(true);
       toast.success(
-        `Imported text from ${savedResume.filename} — organize it into the sections below, then Save details.`,
+        `Imported text from ${savedResume.filename}. Organize it into the sections below, then Save details.`,
       );
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "CV import failed");
@@ -305,7 +305,7 @@ export default function ResumePreviewPage() {
           </div>
           <p className="mt-2 text-[11px] italic ink-3">
             Template provided by AUF Admin.
-            {usingDemo && " Demo data — your real profile fields populate this once signed in."}
+            {usingDemo && " Demo data: your real profile fields populate this once signed in."}
           </p>
         </div>
       </div>

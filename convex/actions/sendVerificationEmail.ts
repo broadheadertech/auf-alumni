@@ -46,7 +46,7 @@ export const sendVerificationEmail = internalAction({
       subject = "We received your AUF verification";
       html = await render(VerificationSubmittedEmail({ recipientName }));
     } else if (kind === "approved") {
-      subject = "You're verified — welcome to AUF Alumni";
+      subject = "You're verified. Welcome to AUF Alumni";
       html = await render(
         VerificationApprovedEmail({
           recipientName,

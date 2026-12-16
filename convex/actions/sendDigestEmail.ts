@@ -51,7 +51,7 @@ export const sendDigestEmail = internalAction({
       }
       const html = await render(createElement(WeeklyDigest, composed.model));
       const subject = sanitizeSubject(
-        `Your AUF Alumni week — ${digestHighlight(composed.model)}`,
+        `Your AUF Alumni week: ${digestHighlight(composed.model)}`,
       );
       const result: { sent: boolean; reason?: string } = await ctx.runAction(
         internal.actions.email.send,

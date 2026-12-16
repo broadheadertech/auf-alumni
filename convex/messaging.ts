@@ -268,7 +268,7 @@ export const sendMessage = mutation({
               ? `<a href="${base}${recipient.href}">Read and reply</a>`
               : "Open the AUF Alumni Network to read and reply."
           }</p>
-          <p>— AUF Alumni Network</p>`,
+          <p>AUF Alumni Network</p>`,
       });
     }
     return { messageId, threadId: thread._id };

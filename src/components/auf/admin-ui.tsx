@@ -30,7 +30,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ChevronLeft, MoreHorizontal } from "lucide-react";
+import { ChevronLeft, MoreHorizontal } from "@/components/icons";
 import {
   DropdownMenu,
   DropdownMenuContent,

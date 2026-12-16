@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useQuery } from "convex/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -212,7 +212,7 @@ export default function AdminAuditPage() {
       {res?.atCap && (
         <Callout tone="warn">
           Showing the most recent {paged.total.toLocaleString()} entries. The
-          log holds more than one page of history can reach — narrow by action
+          log holds more than one page of history can reach. Narrow by action
           or target to see older records.
         </Callout>
       )}

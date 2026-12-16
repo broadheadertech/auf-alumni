@@ -12,7 +12,7 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { toast } from "sonner";
-import { Ban, Loader2, RotateCcw, ShieldX } from "lucide-react";
+import { Ban, Loader2, RotateCcw, ShieldX } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import {
   ACCOUNT_STATUS_LABEL,

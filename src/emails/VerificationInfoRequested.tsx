@@ -63,7 +63,7 @@ export function VerificationInfoRequestedEmail({
               </a>
             </Text>
             <Text style={{ color: "#666", fontSize: 13, marginTop: 24 }}>
-              — AUF Alumni Network
+              AUF Alumni Network
             </Text>
           </Section>
         </Container>

@@ -6,9 +6,11 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div data-density="cozy" className="flex min-h-screen flex-col">
+    <div data-density="cozy" className="pub flex min-h-screen flex-col">
       <MarketingNav />
-      <main className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        {children}
+      </main>
       <MarketingFooter />
     </div>
   );

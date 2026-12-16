@@ -14,7 +14,7 @@
 import { Suspense, useMemo, useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Check, ChevronDown, FileCheck2, FileText } from "lucide-react";
+import { Check, ChevronDown, FileCheck2, FileText } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

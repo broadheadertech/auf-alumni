@@ -47,7 +47,7 @@ export function VerificationApprovedEmail({ recipientName, directoryUrl }: Props
             <Text>Hi {name},</Text>
             <Text>
               Your AUF affiliation has been confirmed. You can now use the full
-              alumni network — search the directory, send connection requests,
+              alumni network: search the directory, send connection requests,
               and (soon) RSVP to events and explore opportunities.
             </Text>
             <Button
@@ -65,7 +65,7 @@ export function VerificationApprovedEmail({ recipientName, directoryUrl }: Props
               Open the directory
             </Button>
             <Text style={{ color: "#666", fontSize: 13, marginTop: 24 }}>
-              — AUF Alumni Network
+              AUF Alumni Network
             </Text>
           </Section>
         </Container>

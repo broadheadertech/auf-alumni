@@ -28,7 +28,7 @@ import {
   Search,
   Trash2,
   Upload,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useAsOf } from "@/lib/use-as-of";
 import {

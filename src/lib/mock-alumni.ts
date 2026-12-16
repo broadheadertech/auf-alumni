@@ -56,7 +56,7 @@ export const ALUMNI: AlumniProfile[] = [
     city: "Manila",
     country: "Philippines",
     skills: ["TypeScript", "React", "Node.js", "AWS", "System Design"],
-    bio: "AUF IT '18. Now leading a 6-person platform team at Globe. Happy to chat with juniors thinking about backend or platform engineering — I came up through frontend and the jump was harder than people make it sound.",
+    bio: "AUF IT '18. Now leading a 6-person platform team at Globe. Happy to chat with juniors thinking about backend or platform engineering. I came up through frontend and the jump was harder than people make it sound.",
     experience: [
       { role: "Senior Software Engineer", company: "Globe Telecom", years: "2022 – Present" },
       { role: "Software Engineer", company: "Kalibrr", years: "2019 – 2022" },
@@ -104,7 +104,7 @@ export const ALUMNI: AlumniProfile[] = [
     city: "Toronto",
     country: "Canada",
     skills: ["Critical Care", "NCLEX", "Patient Advocacy"],
-    bio: "Migrated to Canada in 2022. If you're an AUF Nursing grad considering the Canadian route, I've made every mistake there is to make — please ask me first.",
+    bio: "Migrated to Canada in 2022. If you're an AUF Nursing grad considering the Canadian route, I've made every mistake there is to make, so please ask me first.",
     experience: [
       { role: "ICU Nurse", company: "Toronto General Hospital", years: "2023 – Present" },
       { role: "Staff Nurse", company: "The Medical City", years: "2020 – 2022" },
@@ -127,7 +127,7 @@ export const ALUMNI: AlumniProfile[] = [
     city: "Angeles City",
     country: "Philippines",
     skills: ["Sustainable Design", "BIM", "Project Management", "Revit"],
-    bio: "Started my own practice in 2019, mostly residential and small commercial in Pampanga. Hire AUF Architecture grads every intake — happy to talk OJT.",
+    bio: "Started my own practice in 2019, mostly residential and small commercial in Pampanga. Hire AUF Architecture grads every intake. Happy to talk OJT.",
     experience: [
       { role: "Principal Architect", company: "Tan + Associates", years: "2019 – Present" },
       { role: "Project Architect", company: "Recio + Casas", years: "2014 – 2019" },
@@ -150,7 +150,7 @@ export const ALUMNI: AlumniProfile[] = [
     city: "Singapore",
     country: "Singapore",
     skills: ["IFRS", "External Audit", "Financial Reporting", "CPA"],
-    bio: "Big 4 audit in SG. The CPA-to-SG path is well-trodden — I can save you about 6 months of guessing.",
+    bio: "Big 4 audit in SG. The CPA-to-SG path is well-trodden. I can save you about 6 months of guessing.",
     experience: [
       { role: "Senior Manager", company: "PwC Singapore", years: "2024 – Present" },
       { role: "Manager", company: "PwC Philippines", years: "2020 – 2024" },
@@ -174,7 +174,7 @@ export const ALUMNI: AlumniProfile[] = [
     city: "San Francisco",
     country: "United States",
     skills: ["Python", "PyTorch", "Fraud Models", "MLOps"],
-    bio: "Got into Stripe via an alumni referral — that's literally why I want this platform to exist. DM me if you're a CS grad eyeing US tech.",
+    bio: "Got into Stripe via an alumni referral. That's literally why I want this platform to exist. DM me if you're a CS grad eyeing US tech.",
     experience: [
       { role: "ML Engineer", company: "Stripe", years: "2024 – Present" },
       { role: "Software Engineer", company: "Shopee", years: "2022 – 2024" },
@@ -243,7 +243,7 @@ export const ALUMNI: AlumniProfile[] = [
     city: "Singapore",
     country: "Singapore",
     skills: ["Engineering Leadership", "Hiring", "Go", "Distributed Systems"],
-    bio: "Same batch as Maria S — we joke that AUF IT '18 punched above its weight. I run a 12-person team at Grab. Always hiring senior engineers.",
+    bio: "Same batch as Maria S. We joke that AUF IT '18 punched above its weight. I run a 12-person team at Grab. Always hiring senior engineers.",
     experience: [
       { role: "Engineering Manager", company: "Grab", years: "2023 – Present" },
       { role: "Tech Lead", company: "Grab", years: "2021 – 2023" },
@@ -267,7 +267,7 @@ export const ALUMNI: AlumniProfile[] = [
     city: "Angeles City",
     country: "Philippines",
     skills: ["Operations", "F&B", "Fundraising", "Franchising"],
-    bio: "Built a 14-branch food chain starting from a single stall in Marquee Mall. Will absolutely hire AUF grads — DM me, don't be shy.",
+    bio: "Built a 14-branch food chain starting from a single stall in Marquee Mall. Will absolutely hire AUF grads. DM me, don't be shy.",
     experience: [
       { role: "Founder & CEO", company: "Sariling Atin Foods", years: "2017 – Present" },
       { role: "Operations Manager", company: "Jollibee Foods Corp", years: "2014 – 2017" },
@@ -290,7 +290,7 @@ export const ALUMNI: AlumniProfile[] = [
     city: "Tokyo",
     country: "Japan",
     skills: ["AppSec", "Red Teaming", "Python", "Go"],
-    bio: "Security engineering in Tokyo. The Japan path is unusual for CS grads — if you're curious about it, I can break down the visa side honestly.",
+    bio: "Security engineering in Tokyo. The Japan path is unusual for CS grads. If you're curious about it, I can break down the visa side honestly.",
     experience: [
       { role: "Security Engineer", company: "Mercari", years: "2023 – Present" },
       { role: "Software Engineer", company: "Cyber Security PH", years: "2020 – 2023" },
@@ -313,7 +313,7 @@ export const ALUMNI: AlumniProfile[] = [
     city: "Dubai",
     country: "UAE",
     skills: ["Construction Management", "High-Rise", "Primavera P6"],
-    bio: "Working on high-rises in Dubai. Salary jump from PH to UAE for CE grads is wild — happy to share numbers privately.",
+    bio: "Working on high-rises in Dubai. Salary jump from PH to UAE for CE grads is wild. Happy to share numbers privately.",
     experience: [
       { role: "Project Engineer", company: "Emaar Properties", years: "2021 – Present" },
       { role: "Site Engineer", company: "Megaworld", years: "2016 – 2021" },

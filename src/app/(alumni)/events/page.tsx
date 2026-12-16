@@ -10,7 +10,7 @@ import {
   MapPin,
   Search,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { EmptyState } from "@/components/auf/EmptyState";
 
@@ -95,7 +95,7 @@ export default function EventsPage() {
         status,
       });
       if ((result as { status: string }).status === "waitlist") {
-        toast.success("Event full — you're on the waitlist");
+        toast.success("Event full. You're on the waitlist");
       } else if (status === "cancelled") {
         toast.success("RSVP cancelled");
       } else {
@@ -189,7 +189,7 @@ export default function EventsPage() {
             <EmptyState
               icon={CalendarPlus}
               message="No upcoming events"
-              description="Check back soon — AUF posts reunions, webinars, and meetups here."
+              description="Check back soon. AUF posts reunions, webinars, and meetups here."
             />
           )
         ) : (

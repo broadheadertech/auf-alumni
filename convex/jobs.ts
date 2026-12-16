@@ -1071,7 +1071,7 @@ export const scheduleInterview = mutation({
     const when = new Date(startsAt).toUTCString();
     await maybeInsertNotification(ctx, app.applicantId, "interviewInApp", {
       kind: "interview-scheduled",
-      title: `Interview scheduled — ${job.title}`,
+      title: `Interview scheduled: ${job.title}`,
       body: `${org?.name ?? "The employer"} proposed ${when}. Confirm whether you can make it.`,
       href: "/applications",
     });
@@ -1108,7 +1108,7 @@ export const cancelInterview = mutation({
 
     await maybeInsertNotification(ctx, app.applicantId, "interviewInApp", {
       kind: "interview-cancelled",
-      title: `Interview cancelled — ${job.title}`,
+      title: `Interview cancelled: ${job.title}`,
       body: reason?.trim() || "The employer cancelled this interview.",
       href: "/applications",
     });
@@ -1181,7 +1181,7 @@ export const respondToInterview = mutation({
       await maybeInsertNotification(ctx, job.createdBy, "interviewInApp", {
         kind: "interview-response",
         title: `${profile?.displayName ?? "An applicant"} ${response} the interview`,
-        body: `${job.title}${note?.trim() ? ` — "${note.trim()}"` : ""}`,
+        body: `${job.title}${note?.trim() ? `: "${note.trim()}"` : ""}`,
         href: "/employer/applicants",
       });
     }

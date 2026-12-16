@@ -16,7 +16,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Building2, Check, Loader2, X } from "lucide-react";
+import { Building2, Check, Loader2, X } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -138,7 +138,7 @@ export default function JobModerationPage() {
     setBusyId(job._id);
     try {
       await approveJob({ jobId: job._id as never });
-      toast.success(`“${job.title}” approved — now live to alumni`);
+      toast.success(`“${job.title}” approved, now live to alumni`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Approve failed");
     } finally {

@@ -43,7 +43,7 @@ export const bootstrapAfterSignup = mutation({
     if (!user) {
       throw new ConvexError({
         code: "user-not-found",
-        message: "Auth user missing — Convex Auth setup may have failed",
+        message: "Auth user missing. Convex Auth setup may have failed",
       });
     }
 

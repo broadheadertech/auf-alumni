@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TextPage } from "@/components/auf/PublicShell";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 export const metadata: Metadata = {
-  title: "Community guidelines — AUF Alumni Network",
+  title: "Community guidelines | AUF Alumni Network",
   description:
-    "The standards of conduct on the AUF Alumni Network — respectful interaction, no spam, no impersonation, and a kind tone toward every Aufian.",
+    "The standards of conduct on the AUF Alumni Network: respectful interaction, no spam, no impersonation, and a kind tone toward every Aufian.",
 };
 
 const RULES: Array<{ title: string; body: string }> = [
@@ -22,7 +24,7 @@ const RULES: Array<{ title: string; body: string }> = [
   },
   {
     title: "4. No harassment.",
-    body: "Repeated unwanted contact, targeted attacks, doxxing, or sexual harassment lead to immediate suspension. Block, mute, and report — we will follow up.",
+    body: "Repeated unwanted contact, targeted attacks, doxxing, or sexual harassment lead to immediate suspension. Block, mute, and report. We will follow up.",
   },
   {
     title: "5. Do not scrape the directory.",
@@ -46,41 +48,38 @@ const RULES: Array<{ title: string; body: string }> = [
   },
   {
     title: "10. Report what you see.",
-    body: "If a post or profile crosses a line, use Report — every flag goes to a human reviewer, not a model.",
+    body: "If a post or profile crosses a line, use Report. Every flag goes to a human reviewer, not a model.",
   },
 ];
 
 export default function GuidelinesPage() {
   return (
-    <div className="max-w-[860px] mx-auto px-4 sm:px-7 py-12 sm:py-16">
-      <div className="section-eyebrow brand-fg mb-3">Community guidelines</div>
-      <h1 className="font-serif text-[40px] sm:text-[48px] leading-tight font-semibold">
-        How we behave here.
-      </h1>
-      <p className="text-[16px] ink-2 mt-4 leading-[1.6] max-w-[60ch]">
-        Ten standards that make the AUF Alumni Network worth being on.
-        Breaking them can lead to content removal, suspension, or a
-        permanent ban — at the discretion of the Trust &amp; Safety team.
-      </p>
+    <TextPage
+      group="Support"
+      href="/guidelines"
+      crumb="Guidelines"
+      eyebrow="Community guidelines"
+      title="How we behave here."
+      lead={
+        <>
+          Ten standards that make the AUF Alumni Network worth being on.
+          Breaking them can lead to content removal, suspension, or a
+          permanent ban, at the discretion of the Trust &amp; Safety team.
+        </>
+      }
+    >
+      {RULES.map((r) => (
+        <section key={r.title}>
+          <h2>{r.title}</h2>
+          <p>{r.body}</p>
+        </section>
+      ))}
 
-      <section className="mt-12">
-        <ul className="space-y-5">
-          {RULES.map((r) => (
-            <li key={r.title}>
-              <div className="text-[15px] font-semibold ink">{r.title}</div>
-              <p className="text-[14px] ink-2 mt-1 leading-[1.6]">{r.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-12">
-        <p className="text-[14px] ink-2">
-          <Link href="/report" className="brand-fg underline underline-offset-4">
-            Report violations &rarr;
-          </Link>
-        </p>
-      </section>
-    </div>
+      <div className="pub-btns">
+        <Link href="/report" className="auf-btn auf-btn-outline">
+          Report violations <LinkArrow />
+        </Link>
+      </div>
+    </TextPage>
   );
 }

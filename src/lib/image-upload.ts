@@ -26,10 +26,10 @@ export class ImagePrepError extends Error {}
 
 export async function prepareImageForUpload(file: File): Promise<PreparedImage> {
   if (!file.type.startsWith("image/")) {
-    throw new ImagePrepError("That file isn't an image — pick a JPG, PNG or HEIC photo.");
+    throw new ImagePrepError("That file isn't an image. Pick a JPG, PNG or HEIC photo.");
   }
   if (file.size > MAX_INPUT_BYTES) {
-    throw new ImagePrepError("That image is over 30 MB — please pick a smaller one.");
+    throw new ImagePrepError("That image is over 30 MB. Please pick a smaller one.");
   }
 
   const bitmap = await decode(file);
@@ -76,7 +76,7 @@ async function decode(file: File): Promise<ImageBitmap | HTMLImageElement> {
           new ImagePrepError(
             file.type === "image/heic" || file.type === "image/heif"
               ? "This browser can't read HEIC photos. On iPhone, Settings → Camera → Formats → Most Compatible, or save the photo as JPG first."
-              : "That image couldn't be read — try saving it as a JPG or PNG.",
+              : "That image couldn't be read. Try saving it as a JPG or PNG.",
           ),
         );
       img.src = url;

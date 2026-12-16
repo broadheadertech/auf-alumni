@@ -14,7 +14,7 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { toast } from "sonner";
-import { CalendarClock, Loader2, X } from "lucide-react";
+import { CalendarClock, Loader2, X } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

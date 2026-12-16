@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,47 +12,47 @@ import { Label } from "@/components/ui/label";
 const ROWS: { key: string; label: string; description: string }[] = [
   {
     key: "connectionRequestEmail",
-    label: "Connection requests — email",
+    label: "Connection requests (email)",
     description: "When someone requests to connect with you",
   },
   {
     key: "connectionRequestInApp",
-    label: "Connection requests — in-app",
+    label: "Connection requests (in-app)",
     description: "Notification appears in the bell dropdown",
   },
   {
     key: "connectionAcceptedEmail",
-    label: "Connection accepted — email",
+    label: "Connection accepted (email)",
     description: "When someone accepts your connection request",
   },
   {
     key: "connectionAcceptedInApp",
-    label: "Connection accepted — in-app",
+    label: "Connection accepted (in-app)",
     description: "Notification appears in the bell dropdown",
   },
   {
     key: "dmEmail",
-    label: "Direct messages — email",
+    label: "Direct messages (email)",
     description: "Email summary of new messages (P2)",
   },
   {
     key: "dmInApp",
-    label: "Direct messages — in-app",
+    label: "Direct messages (in-app)",
     description: "Live message notification",
   },
   {
     key: "eventReminderEmail",
-    label: "Event reminders — email",
+    label: "Event reminders (email)",
     description: "24h and 1h before events you've RSVP'd to",
   },
   {
     key: "eventReminderInApp",
-    label: "Event reminders — in-app",
+    label: "Event reminders (in-app)",
     description: "Bell-dropdown reminder",
   },
   {
     key: "digestEmail",
-    label: "Weekly digest — email",
+    label: "Weekly digest (email)",
     description: "Specific named alumni, suggested connections, upcoming events",
   },
   {
@@ -108,7 +108,7 @@ export default function NotificationSettingsPage() {
         Notification preferences
       </h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Decide which channels can reach you. Defaults are conservative —
+        Decide which channels can reach you. Defaults are conservative:
         connection-related events on, broad emails off-by-noise.
       </p>
 

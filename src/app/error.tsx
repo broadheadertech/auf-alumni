@@ -16,7 +16,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import * as Sentry from "@sentry/nextjs";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw } from "@/components/icons";
 
 export default function RouteError({
   error,
@@ -35,7 +35,7 @@ export default function RouteError({
         Something went wrong
       </h1>
       <p className="mt-2 text-[14.5px] ink-2">
-        This page didn&apos;t load. It is usually temporary — try again, and if
+        This page didn&apos;t load. It is usually temporary. Try again, and if
         it keeps happening let the Alumni Relations office know.
       </p>
       {error.digest && (

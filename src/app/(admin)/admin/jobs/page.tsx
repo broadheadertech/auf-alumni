@@ -18,7 +18,7 @@ import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
 import type { FunctionReturnType } from "convex/server";
 import { toast } from "sonner";
-import { ArrowUpDown, Check, ChevronRight, Loader2, X } from "lucide-react";
+import { ArrowUpDown, Check, ChevronRight, Loader2, X } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useAsOf } from "@/lib/use-as-of";
 import { fmtDate, type PostingStatus } from "@/lib/mock-admin";
@@ -46,6 +46,7 @@ import { useUrlFilters } from "@/lib/use-url-filters";
 import { cn } from "@/lib/utils";
 import { Pagination } from "@/components/auf/Pagination";
 import { usePagination } from "@/lib/use-pagination";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 type EmployerView = FunctionReturnType<typeof api.adminData.employers>[number];
 type PostingView = EmployerView["postings"][number];
@@ -188,7 +189,7 @@ export default function AdminJobsPage() {
     setBusyId(r.posting.id);
     try {
       await approveJob({ jobId: r.posting.id as never });
-      toast.success(`“${r.posting.title}” approved — now published`);
+      toast.success(`“${r.posting.title}” approved, now published`);
     } catch (err) {
       toast.error(errorMessage(err, "Approve failed"));
     } finally {
@@ -225,9 +226,9 @@ export default function AdminJobsPage() {
       actions={
         <Link
           href="/admin/moderation/jobs"
-          className="text-[13px] underline underline-offset-2"
+          className="lk-arrow text-[13px]"
         >
-          Job moderation &rarr;
+          Job moderation <LinkArrow />
         </Link>
       }
     >

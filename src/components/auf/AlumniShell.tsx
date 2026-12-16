@@ -29,7 +29,7 @@ import {
   MessageCircle,
   Settings,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { AUFWordmark } from "./AUFMark";
 import { AUFAvatar } from "./AUFAvatar";

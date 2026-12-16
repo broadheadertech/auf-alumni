@@ -13,7 +13,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { ExternalLink, RotateCcw, Save, ShieldCheck } from "lucide-react";
+import { ExternalLink, RotateCcw, Save, ShieldCheck } from "@/components/icons";
 import {
   CV_ACCENTS,
   CV_SECTIONS,
@@ -59,12 +59,12 @@ export default function AdminCvTemplatePage() {
   const onSave = () => {
     saveCvTemplate(cfg);
     setDirty(false);
-    toast.success("CV template saved — alumni CVs now use it");
+    toast.success("CV template saved. Alumni CVs now use it");
   };
   const onReset = () => {
     setCfg(DEFAULT_CV_TEMPLATE);
     setDirty(true);
-    toast.message("Reverted to defaults — Save to apply");
+    toast.message("Reverted to defaults. Save to apply");
   };
 
   const accentHex = CV_ACCENTS[cfg.accent].hex;
@@ -72,7 +72,7 @@ export default function AdminCvTemplatePage() {
   return (
     <AdminPage
       title="CV template"
-      description="The official AUF CV template. Alumni generate their CV against this — set the branding, verification marks, and which sections they may include."
+      description="The official AUF CV template. Alumni generate their CV against this: set the branding, verification marks, and which sections they may include."
       actions={
         <>
           <Button variant="ghost" size="sm" onClick={onReset}>
@@ -87,7 +87,7 @@ export default function AdminCvTemplatePage() {
       }
     >
       <p className="mt-1 text-sm text-muted-foreground">
-        The official AUF CV template. Alumni generate their CV against this — set
+        The official AUF CV template. Alumni generate their CV against this: set
         the branding, verification marks, and which sections they may include.
       </p>
 

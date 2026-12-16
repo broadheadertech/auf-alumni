@@ -14,7 +14,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CircleHelp, PlayCircle } from "lucide-react";
+import { CircleHelp, PlayCircle } from "@/components/icons";
 import { topicForPath, type Surface } from "@/lib/guide/content";
 import { tourForPath } from "@/lib/guide/tours";
 import { cn } from "@/lib/utils";

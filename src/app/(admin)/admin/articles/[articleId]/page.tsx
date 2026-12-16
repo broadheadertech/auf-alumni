@@ -19,7 +19,7 @@ import {
   Send,
   Trash2,
   Undo2,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";

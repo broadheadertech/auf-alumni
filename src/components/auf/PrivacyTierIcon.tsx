@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Globe, GraduationCap, Users, Lock } from "lucide-react";
+import { Globe, GraduationCap, Users, Lock } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 

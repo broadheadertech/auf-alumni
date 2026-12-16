@@ -8,8 +8,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { fetchQuery } from "convex/nextjs";
-import { ShieldCheck, ShieldX } from "lucide-react";
+import { ShieldCheck, ShieldX } from "@/components/icons";
 import { api } from "@/lib/convex-api";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 type Params = Promise<{ alumniId: string }>;
 
@@ -20,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { alumniId } = await params;
   return {
-    title: `Verify Alumni ID ${alumniId} — AUF Alumni Network`,
+    title: `Verify Alumni ID ${alumniId} | AUF Alumni Network`,
     robots: "noindex",
   };
 }
@@ -70,7 +71,7 @@ export default async function VerifyAlumniIdPage({
             href="/"
             className="auf-btn auf-btn-outline auf-btn-sm mt-4 inline-flex"
           >
-            ← Back to home
+            <LinkArrow back /> Back to home
           </Link>
         </div>
       </div>
@@ -116,7 +117,7 @@ export default async function VerifyAlumniIdPage({
             href={`/u/${result.slug}`}
             className="auf-btn auf-btn-outline auf-btn-sm"
           >
-            View public profile →
+            View public profile <LinkArrow />
           </Link>
         </div>
 

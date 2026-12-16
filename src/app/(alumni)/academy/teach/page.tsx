@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useQuery } from "convex/react";
-import { ArrowLeft, BookOpen, Loader2, Plus, Users } from "lucide-react";
+import { ArrowLeft, BookOpen, Loader2, Plus, Users } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 
 type InstructorCourse = {
@@ -54,7 +54,7 @@ export default function TeachDashboardPage() {
           </h1>
           <p className="mt-2 max-w-xl text-[14px] ink-2">
             Package what you know into a short course. Lessons can be videos or
-            written articles — publish when you have at least one.
+            written articles. Publish when you have at least one.
           </p>
         </div>
         <Link href="/academy/teach/new" className="auf-btn auf-btn-primary">
@@ -71,7 +71,7 @@ export default function TeachDashboardPage() {
               You haven&apos;t created a course yet
             </h3>
             <p className="mt-2 text-[13.5px] ink-2">
-              Share a practical skill — career tips, healthcare workflows,
+              Share a practical skill: career tips, healthcare workflows,
               design patterns, leadership lessons. Your fellow alumni will
               benefit.
             </p>

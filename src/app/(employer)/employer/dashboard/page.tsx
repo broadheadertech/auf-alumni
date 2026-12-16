@@ -9,13 +9,14 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { useQuery } from "convex/react";
-import { ArrowRight, BarChart3, Briefcase, FileText, Users } from "lucide-react";
+import { ArrowRight, BarChart3, Briefcase, FileText, Users } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { StatTile, StageBadge, JobStatusBadge } from "@/components/auf/employer-ui";
 import { STAGE_ORDER, STAGE_LABEL, fmtDate } from "@/lib/employer-format";
 import { cn } from "@/lib/utils";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 export default function EmployerDashboardPage() {
   const orgs = useQuery(api.employerOrgs.listMine);
@@ -124,9 +125,9 @@ export default function EmployerDashboardPage() {
               <h2 className="text-sm font-medium">Hiring pipeline</h2>
               <Link
                 href="/employer/applicants"
-                className="text-xs text-muted-foreground hover:text-foreground"
+                className="lk-arrow text-xs text-muted-foreground hover:text-foreground"
               >
-                View all →
+                View all <LinkArrow />
               </Link>
             </div>
             <div className="mt-3 space-y-2">
@@ -160,9 +161,9 @@ export default function EmployerDashboardPage() {
               <h2 className="text-sm font-medium">Posting performance</h2>
               <Link
                 href="/employer/jobs"
-                className="text-xs text-muted-foreground hover:text-foreground"
+                className="lk-arrow text-xs text-muted-foreground hover:text-foreground"
               >
-                Manage →
+                Manage <LinkArrow />
               </Link>
             </div>
             <div className="mt-3 space-y-2">
@@ -207,9 +208,9 @@ export default function EmployerDashboardPage() {
             <h2 className="text-sm font-medium">Recent applicants</h2>
             <Link
               href="/employer/applicants"
-              className="text-xs text-muted-foreground hover:text-foreground"
+              className="lk-arrow text-xs text-muted-foreground hover:text-foreground"
             >
-              All applicants →
+              All applicants <LinkArrow />
             </Link>
           </div>
           {recent.length === 0 ? (

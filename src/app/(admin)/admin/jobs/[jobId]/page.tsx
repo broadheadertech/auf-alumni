@@ -27,7 +27,7 @@ import {
   Loader2,
   MapPin,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useAsOf } from "@/lib/use-as-of";
 import { fmtDate } from "@/lib/mock-admin";
@@ -118,7 +118,7 @@ export default function AdminJobDetailPage() {
     setBusy(true);
     try {
       await approveJob({ jobId: posting.id as never });
-      toast.success(`“${posting.title}” approved — now published`);
+      toast.success(`“${posting.title}” approved, now published`);
     } catch (err) {
       toast.error(errorMessage(err, "Approve failed"));
     } finally {

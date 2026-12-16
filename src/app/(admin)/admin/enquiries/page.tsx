@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Inbox, Loader2, Mail, StickyNote } from "lucide-react";
+import { Inbox, Loader2, Mail, StickyNote } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useUrlFilters } from "@/lib/use-url-filters";
 import { runBulk, useBulkSelection } from "@/lib/use-bulk-selection";

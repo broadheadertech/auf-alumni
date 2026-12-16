@@ -19,7 +19,7 @@ import {
   Loader2,
   RefreshCw,
   ShieldCheck,
-} from "lucide-react";
+} from "@/components/icons";
 import Image from "next/image";
 import { api } from "@/lib/convex-api";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";

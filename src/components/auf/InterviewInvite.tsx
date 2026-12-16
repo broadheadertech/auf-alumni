@@ -12,7 +12,7 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { toast } from "sonner";
-import { CalendarClock, Check, Loader2, X } from "lucide-react";
+import { CalendarClock, Check, Loader2, X } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,7 +53,7 @@ export function InterviewInvite({
       });
       toast.success(
         response === "accepted"
-          ? "Confirmed — see you there"
+          ? "Confirmed. See you there"
           : "Let them know. They can propose another time.",
       );
       setDeclining(false);
@@ -138,7 +138,7 @@ export function InterviewInvite({
             <div className="mt-3 space-y-2">
               {declining && (
                 <Input
-                  placeholder="Optional — when would suit you instead?"
+                  placeholder="Optional: when would suit you instead?"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                 />

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "convex/react";
-import { BookOpen, CheckCircle2, Loader2, Plus } from "lucide-react";
+import { BookOpen, CheckCircle2, Loader2, Plus } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 
 type GradKey = 1 | 2 | 3 | 4 | 5 | 6;

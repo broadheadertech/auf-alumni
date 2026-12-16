@@ -1,4 +1,4 @@
-import { GraduationCap } from "lucide-react";
+import { GraduationCap } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 type VerifiedBadgeProps = {

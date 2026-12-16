@@ -17,7 +17,7 @@ import {
   Clock,
   FileText,
   MapPin,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/auf/EmptyState";
@@ -108,7 +108,7 @@ export default function MyApplicationsPage() {
         </h1>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">
-        Track the status of every role you&apos;ve applied to — including whether
+        Track the status of every role you&apos;ve applied to, including whether
         the employer has reviewed your CV.
       </p>
 

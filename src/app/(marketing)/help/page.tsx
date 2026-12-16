@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Plus } from "@/components/icons";
+import { TextPage } from "@/components/auf/PublicShell";
 
 export const metadata: Metadata = {
-  title: "Help center — AUF Alumni Network",
+  title: "Help center | AUF Alumni Network",
   description:
     "Answers to common questions about verification, privacy, account management, and reporting on the AUF Alumni Network.",
 };
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
 const FAQS: Array<{ q: string; a: string }> = [
   {
     q: "How does alumni verification work?",
-    a: "When you sign up, we match the name, batch year, and program you provide against the AUF registrar. If a clean match is found you are auto-approved. If anything is ambiguous, the AUF Alumni Relations team reviews your account manually — you may be asked to upload a photo of your student ID, diploma, or transcript.",
+    a: "When you sign up, we match the name, batch year, and program you provide against the AUF registrar. If a clean match is found you are auto-approved. If anything is ambiguous, the AUF Alumni Relations team reviews your account manually. You may be asked to upload a photo of your student ID, diploma, or transcript.",
   },
   {
     q: "How long does verification take?",
@@ -21,7 +23,7 @@ const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "How do I change my privacy settings?",
-    a: "Go to Settings → Privacy. Every field on your profile has its own visibility — public, alumni-only, connections-only, or private. You can also toggle off search-engine indexing of your public profile and decide which employer tiers can contact you.",
+    a: "Go to Settings → Privacy. Every field on your profile has its own visibility: public, alumni-only, connections-only, or private. You can also toggle off search-engine indexing of your public profile and decide which employer tiers can contact you.",
   },
   {
     q: "How do I delete my account?",
@@ -35,56 +37,41 @@ const FAQS: Array<{ q: string; a: string }> = [
 
 export default function HelpPage() {
   return (
-    <div className="max-w-[860px] mx-auto px-4 sm:px-7 py-12 sm:py-16">
-      <div className="section-eyebrow brand-fg mb-3">Help center</div>
-      <h1 className="font-serif text-[40px] sm:text-[48px] leading-tight font-semibold">
-        How can we help?
-      </h1>
-      <p className="text-[16px] ink-2 mt-4 leading-[1.6] max-w-[60ch]">
-        Quick answers to the questions alumni and employers ask us most. If
-        you&apos;re stuck on something not listed here, our support team is
-        one email away.
-      </p>
-
-      <section className="mt-12">
-        <h2 className="font-serif text-[24px] mb-4">Frequently asked</h2>
-        <ul className="auf-card divide-y" style={{ borderColor: "var(--border-soft)" }}>
-          {FAQS.map((f) => (
-            <li key={f.q}>
-              <details className="group p-5">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
-                  <span className="font-medium text-[15px]">{f.q}</span>
-                  <span
-                    className="ink-3 text-[18px] leading-none mt-0.5 transition group-open:rotate-45"
-                    aria-hidden
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="text-[14px] ink-2 mt-3 leading-[1.65]">{f.a}</p>
-              </details>
-            </li>
-          ))}
-        </ul>
+    <TextPage
+      group="Support"
+      href="/help"
+      crumb="Help center"
+      eyebrow="Help center"
+      title="How can we help?"
+      lead="Quick answers to the questions alumni and employers ask us most. If you're stuck on something not listed here, our support team is one email away."
+    >
+      <section>
+        <h2>Frequently asked</h2>
+        {FAQS.map((f) => (
+          <details key={f.q} className="group">
+            <summary>
+              <span>{f.q}</span>
+              <Plus
+                size={20}
+                strokeWidth={1.7}
+                className="shrink-0 text-[var(--ink-2)] transition-transform group-open:rotate-45"
+                aria-hidden
+              />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </section>
 
-      <section className="mt-14 auf-card p-6">
-        <h2 className="font-serif text-[20px] font-semibold">
-          Still need a hand?
-        </h2>
-        <p className="text-[14px] ink-2 mt-2 leading-[1.6]">
-          Email{" "}
-          <a
-            href="mailto:support@auf.edu.ph"
-            className="brand-fg underline underline-offset-4"
-          >
-            support@auf.edu.ph
-          </a>{" "}
+      <section>
+        <h2>Still need a hand?</h2>
+        <p>
+          Email <a href="mailto:support@auf.edu.ph">support@auf.edu.ph</a>{" "}
           and we&apos;ll get back to you within one business day. For urgent
           admissions or registrar questions, you can also reach AUF directly
           at +63 (45) 625-2999 (extension 8 for Alumni Relations).
         </p>
       </section>
-    </div>
+    </TextPage>
   );
 }

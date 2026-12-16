@@ -13,7 +13,7 @@ import {
   Loader2,
   Play,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import type { Id } from "../../../../../convex/_generated/dataModel";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";
@@ -22,6 +22,7 @@ import {
   type NextCourse,
 } from "@/components/auf/CourseCompletion";
 import { EmptyState } from "@/components/auf/EmptyState";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 type Lesson = {
   _id: string;
@@ -144,7 +145,7 @@ export default function CourseDetailPage({
     setBusy(true);
     try {
       await enroll({ courseId: course._id as Id<"academyCourses"> });
-      toast.success("Enrolled — you're in!");
+      toast.success("Enrolled. You're in!");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Enroll failed");
     } finally {
@@ -193,7 +194,7 @@ export default function CourseDetailPage({
                 )}
                 {course.status !== "published" && course.isMine && (
                   <span className="auf-chip auf-chip-gold">
-                    Draft — not published
+                    Draft, not published
                   </span>
                 )}
               </div>
@@ -238,7 +239,7 @@ export default function CourseDetailPage({
             </div>
             {totalLessons === 0 ? (
               <p className="text-[13.5px] ink-3">
-                No lessons yet — check back soon.
+                No lessons yet. Check back soon.
               </p>
             ) : (
               <ol className="space-y-2">
@@ -367,17 +368,17 @@ export default function CourseDetailPage({
             {course.isMine ? (
               <Link
                 href={`/academy/teach/${course.slug}/edit`}
-                className="brand-fg mt-3 inline-block text-[13px] hover:underline"
+                className="lk-arrow brand-fg mt-3 text-[13px]"
               >
-                Edit course →
+                Edit course <LinkArrow />
               </Link>
             ) : course.instructorOpenTo.includes("Mentorship") &&
               course.instructorSlug ? (
               <Link
                 href={`/mentorship?mentor=${encodeURIComponent(course.instructorSlug)}`}
-                className="brand-fg mt-3 inline-block text-[13px] hover:underline"
+                className="lk-arrow brand-fg mt-3 text-[13px]"
               >
-                Request 1:1 mentorship →
+                Request 1:1 mentorship <LinkArrow />
               </Link>
             ) : null}
           </div>

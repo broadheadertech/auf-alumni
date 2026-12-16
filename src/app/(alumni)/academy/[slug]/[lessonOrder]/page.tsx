@@ -13,7 +13,7 @@ import {
   ArrowRight,
   Check,
   Loader2,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import type { Id } from "../../../../../../convex/_generated/dataModel";
 import { EmptyState } from "@/components/auf/EmptyState";

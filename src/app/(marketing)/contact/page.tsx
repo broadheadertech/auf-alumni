@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/auf/EnquiryForm";
+import { PageHeader } from "@/components/auf/PublicShell";
 
 export const metadata: Metadata = {
-  title: "Contact — AUF Alumni Network",
+  title: "Contact | AUF Alumni Network",
   description:
-    "Reach the AUF Alumni Network team — general inquiries, support, employer partnerships, data privacy, and security contacts.",
+    "Reach the AUF Alumni Network team: general inquiries, support, employer partnerships, data privacy, and security contacts.",
 };
 
 const CHANNELS: Array<{ label: string; email: string; note: string }> = [
@@ -37,81 +38,66 @@ const CHANNELS: Array<{ label: string; email: string; note: string }> = [
 
 export default function ContactPage() {
   return (
-    <div className="max-w-[860px] mx-auto px-4 sm:px-7 py-12 sm:py-16">
-      <div className="section-eyebrow brand-fg mb-3">Contact</div>
-      <h1 className="font-serif text-[40px] sm:text-[48px] leading-tight font-semibold">
-        We&apos;re here to help.
-      </h1>
-      <p className="text-[16px] ink-2 mt-4 leading-[1.6] max-w-[60ch]">
-        The AUF Alumni Network is operated by the Office of Alumni Relations
-        at Angeles University Foundation. Pick the channel that matches your
-        question and we will get back to you within one business day. Use the
-        form below and it reaches the right desk — no mail app needed.
-      </p>
+    <>
+      <PageHeader
+        crumbs={[{ label: "Contact" }]}
+        eyebrow="Contact"
+        title={<>We&apos;re here to help.</>}
+        lead={
+          <>
+            The AUF Alumni Network is operated by the Office of Alumni Relations
+            at Angeles University Foundation. Pick the channel that matches your
+            question and we will get back to you within one business day. Use the
+            form below and it reaches the right desk, no mail app needed.
+          </>
+        }
+      />
 
-      <EnquiryForm className="mt-10" />
-
-      <section className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10">
-        <div>
-          <h2 className="font-serif text-[20px] font-semibold mb-4">
-            Prefer email?
-          </h2>
-          <ul className="space-y-4">
-            {CHANNELS.map((c) => (
-              <li key={c.email}>
-                <div className="text-[14px] font-medium ink">{c.label}</div>
-                <a
-                  href={`mailto:${c.email}`}
-                  className="brand-fg text-[14px] underline underline-offset-4"
-                >
-                  {c.email}
-                </a>
-                <p className="text-[13px] ink-3 mt-1 leading-[1.5]">{c.note}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="pub-wrap pub-body pub-cgrid">
+        <EnquiryForm />
 
         <div>
-          <h2 className="font-serif text-[20px] font-semibold mb-4">
-            Office of Alumni Relations
-          </h2>
-          <address className="not-italic text-[14px] ink-2 leading-[1.7]">
-            Angeles University Foundation
-            <br />
-            McArthur Highway
-            <br />
-            Angeles City 2009
-            <br />
-            Pampanga, Philippines
-          </address>
+          <section aria-labelledby="contact-email">
+            <h2 id="contact-email">Prefer email?</h2>
+            <ul className="mt-2">
+              {CHANNELS.map((c) => (
+                <li key={c.email} className="pub-ct">
+                  <p>
+                    <b>{c.label}</b>
+                  </p>
+                  <p>
+                    <a href={`mailto:${c.email}`}>{c.email}</a>
+                  </p>
+                  <p className="pub-m">{c.note}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-          <div className="mt-5">
-            <div className="text-[13px] section-eyebrow ink-3 mb-1">Phone</div>
-            <a
-              href="tel:+63456252999"
-              className="brand-fg text-[14px] underline underline-offset-4"
-            >
-              +63 (45) 625-2999
-            </a>
-            <p className="text-[13px] ink-3 mt-1">
-              Extension 8 for Alumni Relations.
+          <section className="mt-11" aria-labelledby="contact-office">
+            <h2 id="contact-office">Office of Alumni Relations</h2>
+            <address className="mt-4 not-italic">
+              Angeles University Foundation
+              <br />
+              McArthur Highway
+              <br />
+              Angeles City 2009
+              <br />
+              Pampanga, Philippines
+            </address>
+            <p className="mt-4 font-semibold">Phone</p>
+            <p>
+              <a href="tel:+63456252999" className="pub-lk">
+                +63 (45) 625-2999
+              </a>
             </p>
-          </div>
-
-          <div className="mt-5">
-            <div className="text-[13px] section-eyebrow ink-3 mb-1">
-              Office hours
-            </div>
-            <p className="text-[14px] ink-2">
-              Monday to Friday, 8:00 AM to 5:00 PM (PHT).
-            </p>
-            <p className="text-[13px] ink-3 mt-1">
-              Closed on Philippine public holidays.
-            </p>
-          </div>
+            <p className="pub-m">Extension 8 for Alumni Relations.</p>
+            <p className="mt-4 font-semibold">Office hours</p>
+            <p>Monday to Friday, 8:00 AM to 5:00 PM (PHT).</p>
+            <p className="pub-m">Closed on Philippine public holidays.</p>
+          </section>
         </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 }

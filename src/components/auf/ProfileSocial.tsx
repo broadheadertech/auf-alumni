@@ -28,11 +28,10 @@ import {
   ThumbsUp,
   UserCheck,
   UserPlus,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ConnectButton } from "@/components/auf/ConnectButton";
-import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
@@ -82,7 +81,7 @@ export function ProfileSocial({ profileUserId, skills, isMe }: Props) {
   const viewerIsOwner = isMe || (signedIn && me?._id === profileUserId);
 
   return (
-    <div className="mt-6 space-y-6">
+    <>
       <SkillsEndorsements
         profileUserId={profileUserId}
         skills={skills}
@@ -94,7 +93,7 @@ export function ProfileSocial({ profileUserId, skills, isMe }: Props) {
         viewerIsOwner={viewerIsOwner}
         signedIn={signedIn}
       />
-    </div>
+    </>
   );
 }
 
@@ -150,12 +149,12 @@ export function FollowControl({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-3 text-sm">
-      <span className="ink-2">
-        <span className="font-semibold text-foreground">{followers}</span>{" "}
+    <div className="pub-follow">
+      <span>
+        <b>{followers}</b>{" "}
         follower{followers === 1 ? "" : "s"}
-        <span className="mx-2 text-muted-foreground">·</span>
-        <span className="font-semibold text-foreground">{following}</span>{" "}
+        <span className="mx-2" aria-hidden>·</span>
+        <b>{following}</b>{" "}
         following
       </span>
       {!viewerIsOwner && signedIn && (
@@ -264,15 +263,14 @@ function SkillsEndorsements({
   };
 
   return (
-    <Card className="auf-card">
-      <CardContent className="space-y-4 p-6">
-        <div className="flex items-center gap-2">
-          <Star className="h-4 w-4 brand-fg" aria-hidden="true" />
-          <h2 className="font-serif text-lg font-semibold">
-            Skills &amp; endorsements
-          </h2>
-        </div>
-        <ul className="space-y-2">
+    <section className="pub-psec">
+      <div className="pub-psec-h">
+        <h2>
+          <Star aria-hidden="true" />
+          Skills &amp; endorsements
+        </h2>
+      </div>
+        <ul className="pub-skills">
           {skills.map((skill) => {
             const row = byName.get(skill);
             const count = row?.count ?? 0;
@@ -282,22 +280,19 @@ function SkillsEndorsements({
             return (
               <li
                 key={skill}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/60 bg-background p-3"
+                className="pub-skill"
               >
                 <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setRevealed(open ? null : skill)}
-                    className="inline-flex items-center gap-2 text-left text-sm font-medium hover:underline"
+                    className="pub-skill-n"
                     aria-expanded={open}
                     aria-controls={`endorsers-${skill}`}
                   >
                     <span>{skill}</span>
                     <span
-                      className={cn(
-                        "auf-chip",
-                        count > 0 && "auf-chip-brand",
-                      )}
+                      className={cn("pub-skill-c", count > 0 && "is-on")}
                     >
                       {count}
                     </span>
@@ -305,7 +300,7 @@ function SkillsEndorsements({
                   {open && recent.length > 0 && (
                     <div
                       id={`endorsers-${skill}`}
-                      className="flex w-full flex-wrap items-center gap-2 pt-2"
+                      className="pub-skill-r"
                     >
                       <span className="text-xs ink-2">Recent:</span>
                       {recent.map((r, i) =>
@@ -358,8 +353,7 @@ function SkillsEndorsements({
             );
           })}
         </ul>
-      </CardContent>
-    </Card>
+    </section>
   );
 }
 
@@ -424,7 +418,7 @@ function Recommendations({
         relationship,
         body: body.trim(),
       });
-      toast.success("Sent — awaiting approval");
+      toast.success("Sent, awaiting approval");
       setDialogOpen(false);
       setBody("");
       setRelationship("peer");
@@ -458,13 +452,12 @@ function Recommendations({
   };
 
   return (
-    <Card className="auf-card">
-      <CardContent className="space-y-5 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Briefcase className="h-4 w-4 brand-fg" aria-hidden="true" />
-            <h2 className="font-serif text-lg font-semibold">Recommendations</h2>
-          </div>
+    <section className="pub-psec">
+        <div className="pub-psec-h">
+          <h2>
+            <Briefcase aria-hidden="true" />
+            Recommendations
+          </h2>
           {!viewerIsOwner && signedIn && (
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
               <DialogTrigger
@@ -512,7 +505,7 @@ function Recommendations({
                       maxLength={3000}
                       value={body}
                       onChange={(e) => setBody(e.target.value)}
-                      placeholder="Share specifics about working with them — what they did, how, and the impact."
+                      placeholder="Share specifics about working with them: what they did, how, and the impact."
                     />
                     <div className="flex justify-between text-[11px] ink-3">
                       <span>
@@ -559,14 +552,14 @@ function Recommendations({
               {pending.map((p) => (
                 <li
                   key={p._id}
-                  className="rounded-lg border border-amber-200/70 bg-amber-50/40 p-4"
+                  className="pub-rec is-pending"
                 >
                   <RecHeader
                     name={p.authorName}
                     slug={p.authorSlug}
                     relationship={p.relationship}
                   />
-                  <p className="mt-2 font-serif text-sm italic ink-2">
+                  <p className="pub-rec-q">
                     “{p.body}”
                   </p>
                   <div className="mt-3 flex gap-2">
@@ -597,16 +590,16 @@ function Recommendations({
 
         {/* Published list */}
         {published === undefined ? (
-          <p className="text-sm ink-3">Loading…</p>
+          <p className="pub-psec-e">Loading…</p>
         ) : published.length === 0 ? (
-          <p className="text-sm ink-3">
+          <p className="pub-psec-e">
             No recommendations yet.
             {!viewerIsOwner && signedIn && " Be the first to write one."}
           </p>
         ) : (
-          <ul className="space-y-5">
+          <ul className="pub-recs">
             {published.map((r) => (
-              <li key={r._id} className="border-l-2 border-border/60 pl-4">
+              <li key={r._id} className="pub-rec">
                 <RecHeader
                   name={r.authorName}
                   slug={r.authorSlug}
@@ -614,15 +607,14 @@ function Recommendations({
                   company={r.authorCompany}
                   relationship={r.relationship}
                 />
-                <blockquote className="mt-2 font-serif text-sm italic ink-2">
+                <blockquote>
                   “{r.body}”
                 </blockquote>
               </li>
             ))}
           </ul>
         )}
-      </CardContent>
-    </Card>
+    </section>
   );
 }
 
@@ -643,22 +635,22 @@ function RecHeader({
   const relLabel =
     RELATIONSHIPS.find((r) => r.value === relationship)?.label ?? relationship;
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="pub-rec-h">
       <AUFAvatar name={name} size={36} grad={3} />
       <div className="min-w-0 flex-1">
         {slug ? (
           <Link
             href={`/u/${slug}`}
-            className="text-sm font-semibold hover:underline"
+            className="font-semibold hover:underline"
           >
             {name}
           </Link>
         ) : (
-          <span className="text-sm font-semibold">{name}</span>
+          <span className="font-semibold">{name}</span>
         )}
-        {subtitle && <div className="text-xs ink-3">{subtitle}</div>}
+        {subtitle && <div className="pub-rec-s">{subtitle}</div>}
       </div>
-      <span className="auf-chip">{relLabel}</span>
+      <span className="pub-tag">{relLabel}</span>
     </div>
   );
 }

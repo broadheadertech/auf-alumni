@@ -54,7 +54,7 @@ export async function extractResumeText(
     } else if (ext === "doc") {
       // Legacy binary .doc isn't reliably readable in the browser.
       throw new Error(
-        "Old .doc files can't be read in the browser — re-save as PDF or DOCX.",
+        "Old .doc files can't be read in the browser. Re-save as PDF or DOCX.",
       );
     } else {
       raw = new TextDecoder("utf-8").decode(buffer);
@@ -66,7 +66,7 @@ export async function extractResumeText(
   const text = collapseWhitespace(raw);
   if (!text) {
     throw new Error(
-      "No text found — the file may be a scanned image with no selectable text.",
+      "No text found: the file may be a scanned image with no selectable text.",
     );
   }
   return { text, chars: text.length };

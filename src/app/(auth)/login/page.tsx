@@ -13,9 +13,10 @@ import { useAuthActions } from "@convex-dev/auth/react";
 import { useForm } from "react-hook-form";
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
 import { toast } from "sonner";
-import { ArrowRight, GraduationCap, Lock } from "lucide-react";
+import { ArrowRight, GraduationCap, Lock } from "@/components/icons";
 import { LoginSchema, type LoginInput } from "@/lib/schemas/user";
 import { AuthShell, Field } from "@/components/auf/AuthChrome";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -54,7 +55,7 @@ export default function LoginPage() {
     >
       <button
         type="button"
-        className="auf-btn auf-btn-outline w-full justify-center !py-3 !text-[14px] !font-medium mb-2.5"
+        className="auf-btn auf-btn-outline w-full justify-center mb-2.5"
         onClick={() => toast.info("Google sign-in coming soon")}
       >
         <GoogleGlyph />
@@ -62,12 +63,7 @@ export default function LoginPage() {
       </button>
       <button
         type="button"
-        className="auf-btn auf-btn-outline w-full justify-center !py-3 !text-[14px] !font-medium"
-        style={{
-          background: "var(--brand-deep)",
-          color: "white",
-          borderColor: "var(--brand-deep)",
-        }}
+        className="auf-btn auf-btn-outline w-full justify-center"
         onClick={() => toast.info("AUF SSO coming soon")}
       >
         <GraduationCap size={15} /> Continue with AUF Student SSO
@@ -142,7 +138,7 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          className="auf-btn auf-btn-primary w-full justify-center !py-3 !text-[14px] mt-2"
+          className="auf-btn auf-btn-primary w-full justify-center !min-h-[50px] mt-2"
           disabled={submitting}
         >
           {submitting ? "Signing in…" : (
@@ -157,15 +153,14 @@ export default function LoginPage() {
         New to AUF Alumni?
         <Link
           href="/signup"
-          className="ml-1 brand-fg font-medium hover:underline"
+          className="lk-arrow ml-1 brand-fg"
         >
-          Create an account →
+          Create an account <LinkArrow />
         </Link>
       </div>
 
       <div
-        className="mt-5 p-3 rounded-lg flex items-start gap-2.5 text-[12px] ink-2"
-        style={{ background: "var(--surface-2)" }}
+        className="mt-6 flex items-start gap-2.5 text-[15px] ink-2"
       >
         <Lock size={13} className="mt-0.5 ink-3" />
         <div>
@@ -178,13 +173,7 @@ export default function LoginPage() {
 }
 
 function Divider({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-3 my-6">
-      <div className="flex-1 h-px bg-[var(--border-soft)]" />
-      <div className="text-[11px] ink-3 uppercase tracking-wider">{label}</div>
-      <div className="flex-1 h-px bg-[var(--border-soft)]" />
-    </div>
-  );
+  return <div className="pub-or my-6">{label}</div>;
 }
 
 function GoogleGlyph() {

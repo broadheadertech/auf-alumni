@@ -99,7 +99,7 @@ export const submit = mutation({
     if (recent.length >= MAX_PER_HOUR) {
       throw new ConvexError({
         code: "rate_limited",
-        message: "You've sent several messages already — we'll reply to those first.",
+        message: "You've sent several messages already. We'll reply to those first.",
       });
     }
 

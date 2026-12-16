@@ -234,7 +234,7 @@ export const upsertDemoAccount = internalMutation({
                   {
                     role: p.currentRole,
                     company: p.company,
-                    years: `${p.batch} — Present`,
+                    years: `${p.batch} to Present`,
                   },
                 ]
               : [],

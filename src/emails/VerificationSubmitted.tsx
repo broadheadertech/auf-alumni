@@ -49,11 +49,11 @@ export function VerificationSubmittedEmail({ recipientName }: Props) {
               under 48 hours.
             </Text>
             <Text>
-              You can check your status anytime at the verification page —
-              we&apos;ll also email you the moment we have a decision.
+              You can check your status anytime at the verification page.
+              We&apos;ll also email you the moment we have a decision.
             </Text>
             <Text style={{ color: "#666", fontSize: 13 }}>
-              — AUF Alumni Network
+              AUF Alumni Network
             </Text>
           </Section>
         </Container>

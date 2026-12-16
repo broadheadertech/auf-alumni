@@ -5,7 +5,7 @@ import {
   Mic,
   Tag,
   type LucideIcon,
-} from "lucide-react";
+} from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 export type OpenToKind =

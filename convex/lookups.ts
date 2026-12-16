@@ -263,8 +263,8 @@ export const LOOKUP_SEED: Record<Kind, Array<{ name: string; group?: string; des
     { name: "Remote", group: "Remote" },
   ],
   status: [
-    { name: "Employed — full-time", description: "Working full-time for an employer" },
-    { name: "Employed — part-time", description: "Working part-time for an employer" },
+    { name: "Employed (full-time)", description: "Working full-time for an employer" },
+    { name: "Employed (part-time)", description: "Working part-time for an employer" },
     { name: "Self-employed / Business owner" },
     { name: "Freelance / Contractual" },
     { name: "Pursuing further studies" },
