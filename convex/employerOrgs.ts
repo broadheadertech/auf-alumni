@@ -238,7 +238,7 @@ async function requireCompanyEditor(
   if (!isPlatformAdmin && !(org.adminUserIds ?? []).includes(userId)) {
     throw new ConvexError({
       code: "forbidden",
-      message: "You don't manage this employer",
+      message: "You do not manage this employer",
     });
   }
   if (!isPlatformAdmin && org.suspendedAt) {

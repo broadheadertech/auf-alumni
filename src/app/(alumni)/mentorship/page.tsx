@@ -475,7 +475,7 @@ function MyRequests({
       });
       toast.success("Mentorship accepted");
     } catch (err) {
-      toast.error(errorText(err, "Failed"));
+      toast.error(errorText(err, "Could not accept the request"));
     } finally {
       setBusy(null);
     }
@@ -487,7 +487,7 @@ function MyRequests({
       await respond({ requestId: req._id as unknown as never, action: "decline" });
       toast.success("Declined");
     } catch (err) {
-      toast.error(errorText(err, "Failed"));
+      toast.error(errorText(err, "Could not decline the request"));
     } finally {
       setBusy(null);
     }
@@ -499,7 +499,7 @@ function MyRequests({
       await markCompleted({ requestId: req._id as unknown as never });
       toast.success("Marked complete");
     } catch (err) {
-      toast.error(errorText(err, "Failed"));
+      toast.error(errorText(err, "Could not close the mentorship"));
     } finally {
       setBusy(null);
     }

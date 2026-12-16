@@ -86,7 +86,7 @@ export async function runBulk(
         id: ids[i],
         // Each failure is reported per row, so it goes through the same
         // extraction as every other error rather than printing the raw one.
-        message: errorText(r.reason, "Failed"),
+        message: errorText(r.reason, "Could not complete this one"),
       });
   });
   return { ok, failed };

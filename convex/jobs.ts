@@ -327,7 +327,7 @@ export const rejectJob = mutation({
     if (!reason.trim()) {
       throw new ConvexError({
         code: "reason-required",
-        message: "Reason required",
+        message: "A reason is required",
       });
     }
     await ctx.db.patch(jobId, {
@@ -519,7 +519,7 @@ export const apply = mutation({
       ) {
         throw new ConvexError({
           code: "invalid-salary",
-          message: "Salary range must be non-negative and max ≥ min",
+          message: "Salary range cannot be negative, and the maximum must be at least the minimum",
         });
       }
       if (

@@ -80,7 +80,7 @@ export default function EmployerBillingPage() {
         PLAN_TIERS.find((p) => p.value === planTier)?.label ?? planTier;
       toast.success(`Plan activated — ${label.split(" — ")[0]} (demo, no charge)`);
     } catch (err) {
-      toast.error(errorText(err, "Plan change failed"));
+      toast.error(errorText(err, "Could not change the plan"));
     } finally {
       setBusy(false);
     }

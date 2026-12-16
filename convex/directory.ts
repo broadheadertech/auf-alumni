@@ -45,7 +45,7 @@ async function requireMember(ctx: QueryCtx) {
   if (!user || user.deletedAt || user.suspendedAt) {
     throw new ConvexError({
       code: "forbidden",
-      message: "This account can't browse the directory",
+      message: "This account cannot browse the directory",
     });
   }
   return userId;

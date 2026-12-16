@@ -215,7 +215,7 @@ export default function JobsBoardPage() {
         return;
       }
       if (resumeFile.size > 8 * 1024 * 1024) {
-        toast.error("Resume must be ≤ 8 MB");
+        toast.error("Your CV must be 8 MB or smaller");
         return;
       }
     }
@@ -247,7 +247,7 @@ export default function JobsBoardPage() {
       setDialogJobId(null);
       resetApplyForm();
     } catch (err) {
-      toast.error(errorText(err, "Apply failed"));
+      toast.error(errorText(err, "Could not submit your application"));
     } finally {
       setBusyJobId(null);
     }

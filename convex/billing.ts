@@ -98,7 +98,7 @@ export const activateDemoPlan = mutation({
     if (!isPlatform && !isMember) {
       throw new ConvexError({
         code: "forbidden",
-        message: "You don't manage this employer organisation",
+        message: "You do not manage this employer organisation",
       });
     }
     const plan = PLAN_CONFIG[planTier];

@@ -60,7 +60,7 @@ export default function ResumeSettingsPage() {
       return;
     }
     if (file.size > 8 * 1024 * 1024) {
-      toast.error("Resume must be ≤ 8 MB");
+      toast.error("Your CV must be 8 MB or smaller");
       return;
     }
     setUploading(true);
@@ -71,7 +71,7 @@ export default function ResumeSettingsPage() {
         headers: { "Content-Type": file.type || "application/pdf" },
         body: file,
       });
-      if (!res.ok) throw new Error("Upload failed");
+      if (!res.ok) throw new Error("Could not upload your CV");
       const { storageId } = (await res.json()) as { storageId: string };
       await setResume({
         storageId: storageId as unknown as never,
@@ -80,7 +80,7 @@ export default function ResumeSettingsPage() {
       toast.success("Resume saved");
       if (fileRef.current) fileRef.current.value = "";
     } catch (err) {
-      toast.error(errorText(err, "Upload failed"));
+      toast.error(errorText(err, "Could not upload your CV"));
     } finally {
       setUploading(false);
     }
@@ -94,7 +94,7 @@ export default function ResumeSettingsPage() {
       await removeResume({});
       toast.success("Resume removed");
     } catch (err) {
-      toast.error(errorText(err, "Failed"));
+      toast.error(errorText(err, "Could not remove your CV"));
     } finally {
       setRemoving(false);
     }

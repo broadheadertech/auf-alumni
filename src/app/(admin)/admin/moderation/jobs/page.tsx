@@ -141,7 +141,7 @@ export default function JobModerationPage() {
       await approveJob({ jobId: job._id as never });
       toast.success(`“${job.title}” approved — now live to alumni`);
     } catch (err) {
-      toast.error(errorText(err, "Approve failed"));
+      toast.error(errorText(err, "Could not approve the posting"));
     } finally {
       setBusyId(null);
     }
@@ -159,7 +159,7 @@ export default function JobModerationPage() {
       setRejectingId(null);
       setReason("");
     } catch (err) {
-      toast.error(errorText(err, "Reject failed"));
+      toast.error(errorText(err, "Could not reject the posting"));
     } finally {
       setBusyId(null);
     }

@@ -323,7 +323,7 @@ export const markLessonComplete = mutation({
     if (!row) {
       throw new ConvexError({
         code: "not-enrolled",
-        message: "Enroll first",
+        message: "Enroll in this course before marking a lesson complete",
       });
     }
     const already = row.completedLessonIds.includes(lessonId);
@@ -459,7 +459,7 @@ export const updateCourse = mutation({
     if (!course || course.instructorId !== userId) {
       throw new ConvexError({
         code: "forbidden",
-        message: "You don't own this course",
+        message: "This course belongs to another instructor",
       });
     }
     const update: Record<string, unknown> = { updatedAt: Date.now() };
@@ -496,7 +496,7 @@ export const publishCourse = mutation({
     if (!course || course.instructorId !== userId) {
       throw new ConvexError({
         code: "forbidden",
-        message: "You don't own this course",
+        message: "This course belongs to another instructor",
       });
     }
     const lessons = await ctx.db
@@ -538,7 +538,7 @@ export const unpublishCourse = mutation({
     if (!course || course.instructorId !== userId) {
       throw new ConvexError({
         code: "forbidden",
-        message: "You don't own this course",
+        message: "This course belongs to another instructor",
       });
     }
     await ctx.db.patch(courseId, {
@@ -571,7 +571,7 @@ export const addLesson = mutation({
     if (!course || course.instructorId !== userId) {
       throw new ConvexError({
         code: "forbidden",
-        message: "You don't own this course",
+        message: "This course belongs to another instructor",
       });
     }
     if (!VALID_KINDS.includes(args.kind as (typeof VALID_KINDS)[number])) {
@@ -590,7 +590,7 @@ export const addLesson = mutation({
     if (args.kind === "video" && !args.videoUrl?.trim()) {
       throw new ConvexError({
         code: "missing-video",
-        message: "Video lessons need a videoUrl",
+        message: "A video lesson needs a video link",
       });
     }
     if (args.kind === "article") {
@@ -641,7 +641,7 @@ export const deleteLesson = mutation({
     if (!course || course.instructorId !== userId) {
       throw new ConvexError({
         code: "forbidden",
-        message: "You don't own this course",
+        message: "This course belongs to another instructor",
       });
     }
     await ctx.db.delete(lessonId);

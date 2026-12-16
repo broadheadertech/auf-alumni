@@ -168,7 +168,7 @@ export const update = mutation({
     await requireRole(ctx, [...ADMIN_ROLES]);
     const item = await ctx.db.get(itemId as Id<"referenceItems">);
     if (!item) {
-      throw new ConvexError({ code: "not-found", message: "Item not found" });
+      throw new ConvexError({ code: "not-found", message: "That item no longer exists" });
     }
     const patch: Partial<Doc<"referenceItems">> = { updatedAt: Date.now() };
     if (name != null) {
@@ -197,7 +197,7 @@ export const setArchived = mutation({
     await requireRole(ctx, [...ADMIN_ROLES]);
     const item = await ctx.db.get(itemId as Id<"referenceItems">);
     if (!item) {
-      throw new ConvexError({ code: "not-found", message: "Item not found" });
+      throw new ConvexError({ code: "not-found", message: "That item no longer exists" });
     }
     if (!archived) await assertUnique(ctx, item.kind as Kind, item.name, item._id);
     await ctx.db.patch(item._id, {
@@ -222,7 +222,7 @@ export const move = mutation({
     await requireRole(ctx, [...ADMIN_ROLES]);
     const item = await ctx.db.get(itemId as Id<"referenceItems">);
     if (!item) {
-      throw new ConvexError({ code: "not-found", message: "Item not found" });
+      throw new ConvexError({ code: "not-found", message: "That item no longer exists" });
     }
     const rows = await rowsOfKind(ctx, item.kind as Kind);
     const index = rows.findIndex((r) => r._id === item._id);

@@ -98,7 +98,7 @@ export function ConnectButton({ otherUserId, className }: Props) {
         await fn();
         toast.success(success);
       } catch (err) {
-        toast.error(errorText(err, "Something went wrong"));
+        toast.error(errorText(err, "Could not send the connection request"));
       } finally {
         setBusy(false);
       }

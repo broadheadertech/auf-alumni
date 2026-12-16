@@ -183,7 +183,7 @@ export default function ResumePreviewPage() {
         `Imported text from ${savedResume.filename} — organize it into the sections below, then Save details.`,
       );
     } catch (err) {
-      toast.error(errorText(err, "CV import failed"));
+      toast.error(errorText(err, "Could not read that CV"));
     } finally {
       setImporting(false);
     }

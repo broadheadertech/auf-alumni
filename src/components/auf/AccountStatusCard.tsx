@@ -71,7 +71,7 @@ export function AccountStatusCard({
       toast.success(success);
       return true;
     } catch (err) {
-      toast.error(errorText(err, "Action failed"));
+      toast.error(errorText(err, "Could not update the account status"));
       return false;
     } finally {
       setBusy(false);

@@ -189,7 +189,7 @@ export default function AdminUsersPage() {
       await fn();
       toast.success(success);
     } catch (err) {
-      toast.error(errorText(err, "Action failed"));
+      toast.error(errorText(err, "Could not update the account"));
     } finally {
       setBusyId(null);
     }

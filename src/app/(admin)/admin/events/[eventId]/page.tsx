@@ -109,7 +109,7 @@ export default function AdminEventDetailPage() {
       });
       toast.success(`Invitation sent to ${email.trim()}`);
     } catch (err) {
-      toast.error(errorText(err, "Send failed"));
+      toast.error(errorText(err, "Could not send the invitation"));
     } finally {
       setSending(false);
     }

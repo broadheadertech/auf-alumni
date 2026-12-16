@@ -126,7 +126,7 @@ export default function CompliancePage() {
       setSeverity("high");
       setNewOpen(false);
     } catch (err) {
-      toast.error(errorText(err, "Could not start"));
+      toast.error(errorText(err, "Could not open the incident"));
     } finally {
       setBusy(false);
     }
@@ -148,7 +148,7 @@ export default function CompliancePage() {
       setClosingId(null);
       setClosureNotes("");
     } catch (err) {
-      toast.error(errorText(err, "Could not close"));
+      toast.error(errorText(err, "Could not close the incident"));
     } finally {
       setBusy(false);
     }
@@ -166,7 +166,7 @@ export default function CompliancePage() {
       });
       toast.success(`${kind === "npc" ? "NPC" : "Subjects"} marked notified`);
     } catch (err) {
-      toast.error(errorText(err, "Could not mark"));
+      toast.error(errorText(err, "Could not record the notification"));
     } finally {
       setBusy(false);
     }

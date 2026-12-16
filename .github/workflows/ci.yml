@@ -62,6 +62,9 @@ jobs:
       - name: Table-scan lint
         run: npm run lint:scans
 
+      - name: Error-copy lint
+        run: npm run lint:copy
+
       - name: Tests
         run: npm run test
 

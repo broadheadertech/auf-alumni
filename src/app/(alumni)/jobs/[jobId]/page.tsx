@@ -179,7 +179,7 @@ export default function JobDetailPage() {
       toast.success("Application sent");
       setApplied(true);
     } catch (err) {
-      toast.error(errorText(err, "Apply failed"));
+      toast.error(errorText(err, "Could not submit your application"));
     } finally {
       setBusy(false);
     }

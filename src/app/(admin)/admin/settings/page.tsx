@@ -78,7 +78,7 @@ export default function AdminSettingsPage() {
           : "Taxonomy already has data — nothing to seed",
       );
     } catch (err) {
-      toast.error(errorText(err, "Seed failed"));
+      toast.error(errorText(err, "Could not load the starter colleges and programs"));
     } finally {
       setSeeding(false);
     }
@@ -204,7 +204,7 @@ function CollegesPanel({
       toast.success("College updated");
       setEditId(null);
     } catch (err) {
-      toast.error(errorText(err, "Update failed"));
+      toast.error(errorText(err, "Could not save the college"));
     }
   };
   const onArchive = async (c: College) => {
@@ -224,7 +224,7 @@ function CollegesPanel({
       await setArchived({ collegeId: c._id as never, archived: !c.archived });
       toast.success(c.archived ? "College restored" : "College archived");
     } catch (err) {
-      toast.error(errorText(err, "Failed"));
+      toast.error(errorText(err, "Could not change the college's status"));
     }
   };
 
@@ -427,7 +427,7 @@ function ProgramsPanel({
       toast.success("Program updated");
       setEditId(null);
     } catch (err) {
-      toast.error(errorText(err, "Update failed"));
+      toast.error(errorText(err, "Could not save the program"));
     }
   };
   const onArchive = async (p: Program) => {
@@ -435,7 +435,7 @@ function ProgramsPanel({
       await setArchived({ programId: p._id as never, archived: !p.archived });
       toast.success(p.archived ? "Program restored" : "Program archived");
     } catch (err) {
-      toast.error(errorText(err, "Failed"));
+      toast.error(errorText(err, "Could not change the program's status"));
     }
   };
 

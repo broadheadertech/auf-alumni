@@ -108,12 +108,12 @@ export default function AlumniIdPage() {
         headers: { "Content-Type": file.type },
         body: file,
       });
-      if (!res.ok) throw new Error("Upload failed");
+      if (!res.ok) throw new Error("Could not upload the photo");
       const { storageId } = (await res.json()) as { storageId: string };
       await setPhoto({ storageId: storageId as unknown as never });
       toast.success("ID photo updated");
     } catch (err) {
-      toast.error(errorText(err, "Upload failed"));
+      toast.error(errorText(err, "Could not upload the photo"));
     } finally {
       setUploadingPhoto(false);
       e.target.value = "";
@@ -466,7 +466,7 @@ export default function AlumniIdPage() {
               ensureId({})
                 .catch((err) =>
                   toast.error(
-                    errorText(err, "Failed"),
+                    errorText(err, "Could not open the print view"),
                   ),
                 )
                 .finally(() => setMinting(false));

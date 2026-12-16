@@ -65,6 +65,7 @@ describe("the lints pass on a clean tree", () => {
       "lint-admin-mutations.mjs",
       "lint-table-scans.mjs",
       "lint-tour-anchors.mjs",
+      "lint-error-copy.mjs",
     ]) {
       const { ok, output } = runLint(script);
       expect(ok, `${script} should pass on a clean tree:\n${output}`).toBe(true);
@@ -264,6 +265,55 @@ export const wide = query({
       "    // Prose about .collect() and ctx.db.query(\"jobs\") that is not code.\n    // @full-scan-ok: fixture.\n    const rows = await ctx.db",
     );
     const { ok, output } = withFixture(commented, "lint-table-scans.mjs");
+    expect(ok, output).toBe(true);
+  });
+});
+
+describe("lint:copy", () => {
+  it("catches a message that names an outcome but not a subject", () => {
+    const source = `
+import { mutation } from "./_generated/server";
+import { ConvexError } from "convex/values";
+export const thing = mutation({
+  args: {},
+  handler: async () => {
+    throw new ConvexError({ code: "x", message: "Save failed" });
+  },
+});
+`;
+    const { ok, output } = withFixture(source, "lint-error-copy.mjs");
+    expect(ok).toBe(false);
+    expect(output).toContain("Save failed");
+  });
+
+  it("catches a leaked identifier", () => {
+    const source = `
+import { mutation } from "./_generated/server";
+import { ConvexError } from "convex/values";
+export const thing = mutation({
+  args: {},
+  handler: async () => {
+    throw new ConvexError({ code: "x", message: "Lessons need a videoUrl" });
+  },
+});
+`;
+    const { ok, output } = withFixture(source, "lint-error-copy.mjs");
+    expect(ok).toBe(false);
+    expect(output).toContain("videoUrl");
+  });
+
+  it("accepts a message that names what did not happen", () => {
+    const source = `
+import { mutation } from "./_generated/server";
+import { ConvexError } from "convex/values";
+export const thing = mutation({
+  args: {},
+  handler: async () => {
+    throw new ConvexError({ code: "x", message: "Could not save the article" });
+  },
+});
+`;
+    const { ok, output } = withFixture(source, "lint-error-copy.mjs");
     expect(ok, output).toBe(true);
   });
 });

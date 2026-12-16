@@ -99,7 +99,7 @@ export default function VerifyPage() {
         toast.success("Submitted for review");
       }
     } catch (err) {
-      const message = errorText(err, "Submission failed");
+      const message = errorText(err, "Could not submit your verification");
       toast.error(message);
     } finally {
       setSubmitting(false);

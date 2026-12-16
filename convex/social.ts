@@ -32,7 +32,7 @@ export const follow = mutation({
     if (userId === followeeId) {
       throw new ConvexError({
         code: "self-follow",
-        message: "You can't follow yourself",
+        message: "You cannot follow yourself",
       });
     }
     const existing = await ctx.db
@@ -156,7 +156,7 @@ export const endorse = mutation({
     if (userId === profileUserId) {
       throw new ConvexError({
         code: "self-endorsement",
-        message: "You can't endorse yourself",
+        message: "You cannot endorse yourself",
       });
     }
     const trimmed = skill.trim();
@@ -309,7 +309,7 @@ export const writeRecommendation = mutation({
     if (userId === subjectUserId) {
       throw new ConvexError({
         code: "self-rec",
-        message: "You can't recommend yourself",
+        message: "You cannot recommend yourself",
       });
     }
     if (
@@ -477,7 +477,7 @@ export const setOpenToWork = mutation({
     if (trimmed && trimmed.length > 280) {
       throw new ConvexError({
         code: "note-too-long",
-        message: "Note must be ≤ 280 characters",
+        message: "Note must be 280 characters or fewer",
       });
     }
     await ctx.db.patch(profile._id, {
@@ -519,7 +519,7 @@ export const setOpenToHire = mutation({
     if (trimmed && trimmed.length > 280) {
       throw new ConvexError({
         code: "note-too-long",
-        message: "Note must be ≤ 280 characters",
+        message: "Note must be 280 characters or fewer",
       });
     }
     await ctx.db.patch(profile._id, {

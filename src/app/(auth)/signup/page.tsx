@@ -59,7 +59,7 @@ export default function SignupPage() {
       router.push("/verify");
     } catch (err) {
       const message =
-        errorText(err, "Something went wrong");
+        errorText(err, "Could not create your account");
       toast.error(message);
     } finally {
       setSubmitting(false);

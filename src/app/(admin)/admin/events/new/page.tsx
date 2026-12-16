@@ -118,7 +118,7 @@ export default function NewEventPage() {
       });
     } catch (err) {
       // Failed upload: surface a toast and leave the rest of the form intact.
-      toast.error(errorText(err, "Cover upload failed"));
+      toast.error(errorText(err, "Could not upload the cover image"));
       if (coverInputRef.current) coverInputRef.current.value = "";
     } finally {
       setUploadingCover(false);
@@ -198,7 +198,7 @@ export default function NewEventPage() {
       const newId = (res as { eventId?: string } | undefined)?.eventId;
       router.push(newId ? `/admin/events/${newId}` : "/admin/events");
     } catch (err) {
-      toast.error(errorText(err, "Publish failed"));
+      toast.error(errorText(err, "Could not publish the event"));
     } finally {
       setSubmitting(false);
     }

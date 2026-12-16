@@ -56,7 +56,7 @@ export const tryFastPathVerify = mutation({
     }
     const user = await ctx.db.get(userId);
     if (!user) {
-      throw new ConvexError({ code: "user-not-found", message: "User missing" });
+      throw new ConvexError({ code: "user-not-found", message: "That account no longer exists" });
     }
     const roles = user.roles ?? [];
     if (roles.includes("alumnus")) {

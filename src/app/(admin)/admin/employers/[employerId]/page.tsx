@@ -606,7 +606,7 @@ function DocSlot({
         headers: { "Content-Type": f.type || "application/octet-stream" },
         body: f,
       });
-      if (!res.ok) throw new Error("Upload failed");
+      if (!res.ok) throw new Error("Could not upload the document");
       const { storageId } = (await res.json()) as { storageId: string };
       await setDocument({
         employerOrgId: employerId as never,
@@ -617,7 +617,7 @@ function DocSlot({
       });
       toast.success(`${label} uploaded`);
     } catch (err) {
-      toast.error(errorText(err, "Upload failed"));
+      toast.error(errorText(err, "Could not upload the document"));
     } finally {
       setBusy(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -631,7 +631,7 @@ function DocSlot({
       await removeDocument({ employerOrgId: employerId as never, kind });
       toast.success(`${label} removed`);
     } catch (err) {
-      toast.error(errorText(err, "Could not remove"));
+      toast.error(errorText(err, "Could not remove the document"));
     } finally {
       setBusy(false);
     }

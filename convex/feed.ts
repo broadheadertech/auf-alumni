@@ -67,7 +67,7 @@ export const publishPost = mutation({
     if (visibilityTier !== "connections" && visibilityTier !== "alumni") {
       throw new ConvexError({
         code: "invalid-visibility",
-        message: "visibilityTier must be 'connections' or 'alumni'",
+        message: "Visibility must be set to connections or alumni",
       });
     }
     const id = await ctx.db.insert("posts", {

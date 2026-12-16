@@ -114,7 +114,7 @@ export default function AdminArticlesPage() {
       const res = (await createDraft({})) as { articleId: string } | undefined;
       if (res) router.push(`/admin/articles/${res.articleId}`);
     } catch (err) {
-      toast.error(errorText(err, "Could not create article"));
+      toast.error(errorText(err, "Could not create the article"));
       setBusy(false);
     }
   };
@@ -125,7 +125,7 @@ export default function AdminArticlesPage() {
       await seedSamples({});
       toast.success("Loaded sample articles");
     } catch (err) {
-      toast.error(errorText(err, "Could not load samples"));
+      toast.error(errorText(err, "Could not load the sample articles"));
     } finally {
       setBusy(false);
     }

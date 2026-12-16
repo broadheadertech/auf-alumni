@@ -128,7 +128,7 @@ export default function FeedPage() {
       await deletePost({ postId: postId as unknown as never });
       toast.success("Deleted");
     } catch (err) {
-      toast.error(errorText(err, "Delete failed"));
+      toast.error(errorText(err, "Could not delete the post"));
     }
   };
 

@@ -129,7 +129,7 @@ export default function AdminArticleEditorPage() {
       if (res) setForm((f) => (f ? { ...f, slug: res.slug } : f));
       return true;
     } catch (err) {
-      toast.error(errorText(err, "Save failed"));
+      toast.error(errorText(err, "Could not save the article"));
       return false;
     }
   };
@@ -147,7 +147,7 @@ export default function AdminArticleEditorPage() {
       await setStatus({ articleId: article._id as never, status });
       toast.success(message);
     } catch (err) {
-      toast.error(errorText(err, "Update failed"));
+      toast.error(errorText(err, "Could not change the article's status"));
     } finally {
       setBusy(false);
     }
@@ -161,7 +161,7 @@ export default function AdminArticleEditorPage() {
       toast.success("Article deleted");
       router.push("/admin/articles");
     } catch (err) {
-      toast.error(errorText(err, "Delete failed"));
+      toast.error(errorText(err, "Could not delete the article"));
       setBusy(false);
     }
   };
@@ -185,12 +185,12 @@ export default function AdminArticleEditorPage() {
         headers: { "Content-Type": file.type },
         body: file,
       });
-      if (!res.ok) throw new Error("Upload failed");
+      if (!res.ok) throw new Error("Could not upload the cover image");
       const { storageId } = (await res.json()) as { storageId: string };
       await setCover({ articleId: article._id as never, storageId: storageId as never });
       toast.success("Cover image updated");
     } catch (err) {
-      toast.error(errorText(err, "Upload failed"));
+      toast.error(errorText(err, "Could not upload the cover image"));
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -321,7 +321,7 @@ export default function AdminArticleEditorPage() {
                   setCover({ articleId: article._id as never, storageId: undefined }).then(
                     () => toast.success("Cover removed"),
                     (err: unknown) =>
-                      toast.error(errorText(err, "Could not remove")),
+                      toast.error(errorText(err, "Could not remove the cover image")),
                   )
                 }
               >

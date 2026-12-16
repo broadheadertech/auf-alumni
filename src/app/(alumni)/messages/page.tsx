@@ -96,7 +96,7 @@ function MessagesInner() {
       });
       setDraft("");
     } catch (err) {
-      toast.error(errorText(err, "Send failed"));
+      toast.error(errorText(err, "Could not send the message"));
     } finally {
       setSending(false);
     }

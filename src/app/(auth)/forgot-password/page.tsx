@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
       setSent(true);
     } catch (err) {
       const message =
-        errorText(err, "Something went wrong");
+        errorText(err, "Could not send the reset link");
       toast.error(message);
     } finally {
       setSubmitting(false);

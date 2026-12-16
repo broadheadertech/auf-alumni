@@ -95,7 +95,7 @@ export default function SettingsPage() {
       ]);
       toast.success("Discovery banners saved");
     } catch (err) {
-      toast.error(errorText(err, "Could not save"));
+      toast.error(errorText(err, "Could not save your discovery settings"));
     } finally {
       setSavingDiscovery(false);
     }

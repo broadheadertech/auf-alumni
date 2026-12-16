@@ -146,7 +146,7 @@ export default function EventDetailPage() {
         toast.success("RSVP'd");
       }
     } catch (err) {
-      toast.error(errorText(err, "RSVP failed"));
+      toast.error(errorText(err, "Could not record your reply"));
     }
   };
 

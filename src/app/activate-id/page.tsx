@@ -123,7 +123,7 @@ function Inner() {
               : "Could not activate.",
         );
     } catch (err) {
-      toast.error(errorText(err, "Activation failed"));
+      toast.error(errorText(err, "Could not activate the card"));
     } finally {
       setBusy(false);
     }

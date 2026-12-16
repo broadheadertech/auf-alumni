@@ -134,7 +134,7 @@ export default function LessonPage({
       });
       toast.success("Lesson complete");
     } catch (err) {
-      toast.error(errorText(err, "Could not save"));
+      toast.error(errorText(err, "Could not mark the lesson complete"));
     } finally {
       setBusy(false);
     }

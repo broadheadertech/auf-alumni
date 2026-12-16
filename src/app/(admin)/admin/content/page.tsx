@@ -78,7 +78,7 @@ export default function AdminContentPage() {
       toast.success("Main page updated");
       setDraft({});
     } catch (err) {
-      toast.error(errorText(err, "Save failed"));
+      toast.error(errorText(err, "Could not save the page content"));
     } finally {
       setSaving(false);
     }

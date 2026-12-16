@@ -162,7 +162,7 @@ function ReferenceList({ config }: { config: Config }) {
       toast.success(success);
       return true;
     } catch (err) {
-      toast.error(errorText(err, "Something went wrong"));
+      toast.error(errorText(err, "Could not update the list"));
       return false;
     }
   };

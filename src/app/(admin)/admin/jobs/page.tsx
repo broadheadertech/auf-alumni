@@ -182,7 +182,7 @@ export default function AdminJobsPage() {
       await approveJob({ jobId: r.posting.id as never });
       toast.success(`“${r.posting.title}” approved — now published`);
     } catch (err) {
-      toast.error(errorText(err, "Approve failed"));
+      toast.error(errorText(err, "Could not approve the posting"));
     } finally {
       setBusyId(null);
     }
@@ -202,7 +202,7 @@ export default function AdminJobsPage() {
       setRejecting(null);
       setReason("");
     } catch (err) {
-      toast.error(errorText(err, "Reject failed"));
+      toast.error(errorText(err, "Could not reject the posting"));
     } finally {
       setBusyId(null);
     }

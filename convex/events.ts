@@ -536,7 +536,7 @@ export const rsvp = mutation({
     if (!(await profileMatchesAudience(ctx, userId, event.audienceFilter))) {
       throw new ConvexError({
         code: "audience-mismatch",
-        message: "This event isn't open to your batch/program",
+        message: "This event is limited to other batches and programs",
       });
     }
 

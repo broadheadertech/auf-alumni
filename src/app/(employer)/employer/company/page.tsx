@@ -188,7 +188,7 @@ function CompanyProfileForm({ profile }: { profile: Profile }) {
       });
       toast.success("Company profile saved");
     } catch (err) {
-      toast.error(errorText(err, "Save failed"));
+      toast.error(errorText(err, "Could not save the company profile"));
     } finally {
       setSaving(false);
     }
@@ -213,12 +213,12 @@ function CompanyProfileForm({ profile }: { profile: Profile }) {
         headers: { "Content-Type": file.type },
         body: file,
       });
-      if (!res.ok) throw new Error("Upload failed");
+      if (!res.ok) throw new Error("Could not upload the logo");
       const { storageId } = (await res.json()) as { storageId: string };
       await setLogo({ employerOrgId: profile._id as never, storageId: storageId as never });
       toast.success("Logo updated");
     } catch (err) {
-      toast.error(errorText(err, "Upload failed"));
+      toast.error(errorText(err, "Could not upload the logo"));
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -287,7 +287,7 @@ function CompanyProfileForm({ profile }: { profile: Profile }) {
                   setLogo({ employerOrgId: profile._id as never, storageId: undefined }).then(
                     () => toast.success("Logo removed"),
                     (err: unknown) =>
-                      toast.error(errorText(err, "Could not remove")),
+                      toast.error(errorText(err, "Could not remove the logo")),
                   )
                 }
               >

@@ -10,7 +10,7 @@
     "lint": "eslint",
     "lint:privacy": "node scripts/lint-privacy-usage.mjs",
     "lint:admin": "node scripts/lint-admin-mutations.mjs",
-    "lint:all": "npm run lint && npm run lint:privacy && npm run lint:admin && npm run lint:tours && npm run lint:scans",
+    "lint:all": "npm run lint && npm run lint:privacy && npm run lint:admin && npm run lint:tours && npm run lint:scans && npm run lint:copy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -20,7 +20,8 @@
     "convex:dev": "convex dev",
     "convex:deploy": "convex deploy",
     "lint:tours": "node scripts/lint-tour-anchors.mjs",
-    "lint:scans": "node scripts/lint-table-scans.mjs"
+    "lint:scans": "node scripts/lint-table-scans.mjs",
+    "lint:copy": "node scripts/lint-error-copy.mjs"
   },
   "dependencies": {
     "@auth/core": "^0.37.4",

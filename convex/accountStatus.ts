@@ -59,7 +59,7 @@ export const setAlumnusStatus = mutation({
     const profile = await ctx.db.get(args.profileId);
     if (!profile) throw new ConvexError({ code: "not-found", message: "Alumnus not found" });
     if (profile.userId === userId) {
-      throw new ConvexError({ code: "self-lockout", message: "You can't deactivate your own account" });
+      throw new ConvexError({ code: "self-lockout", message: "You cannot deactivate your own account" });
     }
     await ctx.db.patch(profile.userId, {
       suspendedAt: Date.now(),

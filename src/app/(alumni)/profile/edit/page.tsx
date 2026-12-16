@@ -302,12 +302,12 @@ export default function ProfileEditPage() {
         headers: { "Content-Type": contentType },
         body: blob,
       });
-      if (!res.ok) throw new Error("Upload failed");
+      if (!res.ok) throw new Error("Could not upload the photo");
       const { storageId } = (await res.json()) as { storageId: string };
       await setPhoto({ storageId: storageId as unknown as never });
       toast.success("Photo updated");
     } catch (err) {
-      toast.error(errorText(err, "Upload failed"));
+      toast.error(errorText(err, "Could not upload the photo"));
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -319,7 +319,7 @@ export default function ProfileEditPage() {
       await setPhoto({ storageId: undefined });
       toast.success("Photo removed");
     } catch (err) {
-      toast.error(errorText(err, "Could not remove"));
+      toast.error(errorText(err, "Could not remove the photo"));
     }
   };
 
@@ -362,7 +362,7 @@ export default function ProfileEditPage() {
       });
       toast.success("Profile saved");
     } catch (err) {
-      toast.error(errorText(err, "Save failed"));
+      toast.error(errorText(err, "Could not save your profile"));
     } finally {
       setSubmitting(false);
     }

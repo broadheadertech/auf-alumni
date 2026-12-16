@@ -147,7 +147,7 @@ export default function CourseDetailPage({
       await enroll({ courseId: course._id as Id<"academyCourses"> });
       toast.success("Enrolled — you're in!");
     } catch (err) {
-      toast.error(errorText(err, "Enroll failed"));
+      toast.error(errorText(err, "Could not enroll you in this course"));
     } finally {
       setBusy(false);
     }

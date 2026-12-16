@@ -97,7 +97,7 @@ export default function NotificationSettingsPage() {
       await updatePrefs({ prefs, digestFrequency: freq });
       toast.success("Saved");
     } catch (err) {
-      toast.error(errorText(err, "Save failed"));
+      toast.error(errorText(err, "Could not save your notification settings"));
     } finally {
       setSaving(false);
     }

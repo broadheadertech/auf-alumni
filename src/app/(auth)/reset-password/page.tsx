@@ -189,7 +189,7 @@ function ResetForm() {
         }
       }
       const message =
-        errorText(err, "Something went wrong");
+        errorText(err, "Could not reset your password");
       toast.error(message);
     } finally {
       setSubmitting(false);

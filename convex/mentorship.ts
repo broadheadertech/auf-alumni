@@ -58,7 +58,7 @@ export const requestMentorship = mutation({
     if (!isOpenToMentorship(mentorProfile?.openTo)) {
       throw new ConvexError({
         code: "not-open",
-        message: "This alumna isn't open to mentorship right now",
+        message: "This alumna is not open to mentorship at the moment",
       });
     }
     const id = await ctx.db.insert("mentorshipRequests", {
@@ -265,7 +265,7 @@ export const referToJob = mutation({
     if (!conn || conn.status !== "connected") {
       throw new ConvexError({
         code: "not-connected",
-        message: "You can only refer alumni you're connected to",
+        message: "You can only refer alumni you are connected to",
       });
     }
     const job = await ctx.db.get(jobId);

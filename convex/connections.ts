@@ -118,7 +118,7 @@ export const sendRequest = mutation({
     if (await isBlockedEither(ctx, me, recipientId)) {
       throw new ConvexError({
         code: "blocked",
-        message: "Connection unavailable",
+        message: "That connection is no longer available",
       });
     }
     if (note && note.length > NOTE_MAX_LENGTH) {

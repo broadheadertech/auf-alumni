@@ -158,7 +158,7 @@ export default function EditCoursePage({
       });
       toast.success("Saved");
     } catch (err) {
-      toast.error(errorText(err, "Save failed"));
+      toast.error(errorText(err, "Could not save the course"));
     } finally {
       setSavingMeta(false);
     }
@@ -234,7 +234,7 @@ export default function EditCoursePage({
       await deleteLesson({ lessonId: lessonId as Id<"academyLessons"> });
       toast.success("Lesson deleted");
     } catch (err) {
-      toast.error(errorText(err, "Delete failed"));
+      toast.error(errorText(err, "Could not delete the lesson"));
     } finally {
       setDeletingId(null);
     }
