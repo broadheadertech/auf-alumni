@@ -24,9 +24,9 @@
     "lint:copy": "node scripts/lint-error-copy.mjs"
   },
   "dependencies": {
-    "@auth/core": "^0.37.4",
+    "@auth/core": "^0.41.3",
     "@base-ui/react": "^1.4.1",
-    "@convex-dev/auth": "^0.0.92",
+    "@convex-dev/auth": "^0.0.100",
     "@hookform/resolvers": "^5.4.0",
     "@react-email/components": "^1.0.12",
     "@react-email/render": "^2.0.8",
