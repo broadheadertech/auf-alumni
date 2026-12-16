@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Plus, Search, Users, X } from "lucide-react";
+import { Plus, Search, Users, X } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -35,6 +35,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 type StatusFilter =
   | "all"
@@ -353,7 +354,7 @@ function PostingCard({
           >
             <Users className="h-3.5 w-3.5" />
             {posting.applicantCount} applicant
-            {posting.applicantCount === 1 ? "" : "s"} →
+            {posting.applicantCount === 1 ? "" : "s"} <LinkArrow />
           </Link>
         </div>
 
@@ -486,7 +487,7 @@ function PostJobDialog({
           ? new Date(closingDate).getTime()
           : undefined,
       });
-      toast.success("Job submitted — awaiting admin moderation");
+      toast.success("Job submitted, awaiting admin moderation");
       reset();
       onClose();
     } catch (err) {
@@ -940,7 +941,7 @@ function BulletField({
       <Label htmlFor={id} className="text-xs">
         {label}{" "}
         <span className="font-normal text-muted-foreground">
-          — one per line
+          (one per line)
         </span>
       </Label>
       <Textarea

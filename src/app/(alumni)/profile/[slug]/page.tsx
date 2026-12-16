@@ -18,7 +18,7 @@ import {
   Phone,
   Home,
   LinkIcon,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -27,6 +27,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { VerifiedBadge } from "@/components/auf/VerifiedBadge";
 import { ConnectButton } from "@/components/auf/ConnectButton";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 type Experience = { role: string; company: string; years: string };
 type Education = {
@@ -72,9 +73,9 @@ export default function ProfilePage() {
         </p>
         <Link
           href="/connections"
-          className="mt-3 inline-block text-sm text-primary hover:underline"
+          className="lk-arrow mt-3 text-sm text-primary"
         >
-          ← Back to network
+          <LinkArrow back /> Back to network
         </Link>
       </div>
     );
@@ -117,9 +118,9 @@ export default function ProfilePage() {
       <div className="mb-6 text-sm text-muted-foreground">
         <Link
           href="/connections"
-          className="hover:text-foreground transition-colors"
+          className="lk-arrow hover:text-foreground transition-colors"
         >
-          ← Back to network
+          <LinkArrow back /> Back to network
         </Link>
       </div>
 

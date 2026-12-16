@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthActions } from "@convex-dev/auth/react";
-import { LogOut, Menu, X } from "lucide-react";
+import { LogOut, Menu, X } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { GlobalSearch } from "@/components/auf/GlobalSearch";
 import { NotificationDropdown } from "@/components/auf/NotificationDropdown";

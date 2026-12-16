@@ -19,7 +19,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Download, SlidersHorizontal } from "lucide-react";
+import { Download, SlidersHorizontal } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { APPLICATION_STAGES, STAGE_LABEL, type ApplicationStage } from "@/lib/mock-admin";
 import {
@@ -45,7 +45,7 @@ const VIEWS: { value: View; label: string; description: string }[] = [
   { value: "applications", label: "Applications", description: "Every application in the selected period." },
   { value: "hires", label: "Hires", description: "Applications that ended in a hire." },
   { value: "hire-rate", label: "Hire rate", description: "Hired vs not hired across all applications." },
-  { value: "time-to-hire", label: "Time to hire", description: "Hires ranked by days from application to hire — slowest first." },
+  { value: "time-to-hire", label: "Time to hire", description: "Hires ranked by days from application to hire, slowest first." },
 ];
 
 type Outcome = "all" | "hired" | "not-hired";
@@ -291,7 +291,7 @@ export default function AnalyticsApplicationsPage() {
             </div>
           ) : records.length === 0 ? (
             <div className="p-10 text-center text-sm text-muted-foreground">
-              No applications yet — records appear here once alumni apply to
+              No applications yet. Records appear here once alumni apply to
               published job postings.
             </div>
           ) : rows.length === 0 ? (

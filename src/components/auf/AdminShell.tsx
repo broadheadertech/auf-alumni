@@ -39,7 +39,7 @@ import {
   UserCog,
   Users,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { GlobalSearch } from "./GlobalSearch";
 import { NotificationDropdown } from "./NotificationDropdown";
 import { PageHelpLink } from "./PageHelpLink";

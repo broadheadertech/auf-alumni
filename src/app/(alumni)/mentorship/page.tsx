@@ -15,7 +15,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Check, Loader2, MessageCircle, Search, Sparkles, X } from "lucide-react";
+import { Check, Loader2, MessageCircle, Search, Sparkles, X } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useCollegePrograms } from "@/lib/use-program-options";
 import { useLookupOptions } from "@/lib/use-lookup-options";
@@ -380,7 +380,7 @@ function RequestDialog({ mentor, onClose }: { mentor: MentorCard | null; onClose
           <DialogTitle>Request mentorship from {mentor?.displayName}</DialogTitle>
           <DialogDescription>
             A 30-minute session. Say what you need and propose up to three
-            times — they pick one or decline.
+            times. They pick one or decline.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
@@ -392,7 +392,7 @@ function RequestDialog({ mentor, onClose }: { mentor: MentorCard | null; onClose
               value={topic}
               maxLength={500}
               onChange={(e) => setTopic(e.target.value)}
-              placeholder="e.g. Moving from support into a QA role — what to learn first."
+              placeholder="e.g. Moving from support into a QA role: what to learn first."
               className="mt-1.5"
             />
           </div>

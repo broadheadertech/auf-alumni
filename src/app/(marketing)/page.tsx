@@ -1,39 +1,34 @@
 /**
- * Marketing landing (ported from Claude Design prototype).
- * Hero → StatsStrip → HowItWorks → FeaturedJobs → MentorSpotlight →
- * Testimonial → FinalCTA. AUF royal-blue + gold throughout.
+ * Marketing landing — AUF Alumni redesign.
  *
- * Server component — hydrates StatsStrip / FeaturedJobs / MentorSpotlight
- * from Convex via `fetchQuery`. Public, unauthenticated queries only.
+ * Navy hero over the campus photo (headline, calls to action, jobs search,
+ * a row of the AUF colleges), then: stats, how it works beside the referral
+ * illustration, featured jobs as a ledger, mentors, news beside events, the
+ * employer band, a testimonial and the closing call to action.
+ *
+ * Server component — hydrates stats / jobs / mentors / news / events from
+ * Convex via `fetchQuery`. Public, unauthenticated queries only.
  *
  * Section copy is admin-editable (Admin → Content management → Main page) and
  * read from convex/siteContent.ts; the registry defaults are the fallback.
  */
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  Briefcase,
-  Building2,
-  Check,
-  Bookmark,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  Users,
-} from "lucide-react";
+import { ArrowRight, Briefcase, Check, ShieldCheck, Star, Users } from "@/components/icons";
 import { fetchQuery } from "convex/nextjs";
-import { AUFAvatar } from "@/components/auf/AUFAvatar";
+import { Initials, Portrait } from "@/components/auf/PublicShell";
+import { DEPARTMENTS } from "@/lib/college-content";
+import { NewsCard } from "@/components/auf/NewsCard";
+import { HeroSearch } from "@/components/auf/HeroSearch";
 import { api } from "@/lib/convex-api";
 import { PAGES, defaultsFor } from "../../../convex/helpers/siteContentPages";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 export const metadata = {
-  title: "AUF Alumni Network — where AUF alumni hire AUF alumni",
+  title: "AUF Alumni Network: where AUF alumni hire AUF alumni",
   description:
     "The official career and mentorship network for Angeles University Foundation alumni. Verified by the registrar, trusted by 1,400+ employers.",
 };
-
-type Grad = 1 | 2 | 3 | 4 | 5 | 6;
 
 type PublicStats = {
   verifiedAlumni: number;
@@ -63,39 +58,6 @@ type PublicMentor = {
   company?: string;
 };
 
-type Copy = Record<string, string>;
-
-const DEFAULT_COPY: Copy = defaultsFor(PAGES.home);
-
-/** Render text with admin-entered line breaks preserved. */
-function Lines({ text }: { text: string }) {
-  return (
-    <>
-      {text.split("\n").map((line, i) => (
-        <span key={i}>
-          {i > 0 && <br />}
-          {line}
-        </span>
-      ))}
-    </>
-  );
-}
-
-const EMPTY_STATS: PublicStats = {
-  verifiedAlumni: 0,
-  openJobs: 0,
-  countries: 0,
-  introsPct: 0,
-};
-
-async function safeFetch<T>(p: Promise<T>, fallback: T): Promise<T> {
-  try {
-    return await p;
-  } catch {
-    return fallback;
-  }
-}
-
 type PublicArticle = {
   _id: string;
   slug: string;
@@ -117,6 +79,17 @@ type PublicEvent = {
   coverUrl: string | null;
 };
 
+type Copy = Record<string, string>;
+
+const DEFAULT_COPY: Copy = defaultsFor(PAGES.home);
+
+const EMPTY_STATS: PublicStats = {
+  verifiedAlumni: 0,
+  openJobs: 0,
+  countries: 0,
+  introsPct: 0,
+};
+
 const DATE_FMT = new Intl.DateTimeFormat("en-PH", {
   day: "numeric",
   month: "short",
@@ -127,6 +100,30 @@ const TIME_FMT = new Intl.DateTimeFormat("en-PH", {
   hour: "numeric",
   minute: "2-digit",
 });
+
+const MONTH_FMT = new Intl.DateTimeFormat("en-PH", { month: "short" });
+
+async function safeFetch<T>(p: Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await p;
+  } catch {
+    return fallback;
+  }
+}
+
+/** Render text with admin-entered line breaks preserved. */
+function Lines({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("\n").map((line, i) => (
+        <span key={i}>
+          {i > 0 && <br />}
+          {line}
+        </span>
+      ))}
+    </>
+  );
+}
 
 export default async function HomePage() {
   const [copy, stats, jobs, mentors, articles, events] = await Promise.all([
@@ -153,184 +150,113 @@ export default async function HomePage() {
   const c: Copy = { ...DEFAULT_COPY, ...copy };
 
   return (
-    <div>
+    <>
       <Hero copy={c} />
       <StatsStrip stats={stats} />
       <HowItWorks copy={c} />
       <FeaturedJobs jobs={jobs} copy={c} />
       <MentorSpotlight mentors={mentors} copy={c} />
-      <Newsroom articles={articles} />
-      <UpcomingEvents events={events} />
+      <NewsAndEvents articles={articles} events={events} />
+      <EmployerBand />
       <Testimonial copy={c} />
       <FinalCTA copy={c} />
-    </div>
+    </>
+  );
+}
+
+/** The gold arch that tops each college tile in the hero. */
+function ArchHead() {
+  return (
+    <svg viewBox="0 0 160 68" aria-hidden="true">
+      <path className="pub-rim" fill="#e0b95f" d="M0 0C0 36 42 54 80 68C118 54 160 36 160 0Z" />
+      <path fill="#ffffff" d="M4 -4V0C4 33 44 50 80 63.5C116 50 156 33 156 0V-4Z" />
+    </svg>
   );
 }
 
 function Hero({ copy }: { copy: Copy }) {
+
   return (
-    <section className="relative overflow-hidden">
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.06]"
-        style={{
-          background:
-            "radial-gradient(circle at 15% 0%, var(--brand) 0%, transparent 45%), radial-gradient(circle at 90% 110%, var(--gold) 0%, transparent 40%)",
-        }}
-      />
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-7 pt-12 pb-16 sm:pt-20 sm:pb-24 grid grid-cols-12 gap-10 relative">
-        <div className="col-span-12 lg:col-span-7">
-          <div className="auf-chip auf-chip-brand mb-5">
-            <span className="live-dot" /> {copy.heroBadge}
-          </div>
-          <h1 className="font-serif text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.05] font-semibold tracking-tight">
-            {copy.heroTitleLead}{" "}
-            <span className="italic" style={{ color: "var(--brand)" }}>
-              {copy.heroTitleAccent}
-            </span>
-            <br />
-            {copy.heroTitleMiddle}{" "}
-            <span
-              style={{
-                background:
-                  "linear-gradient(0deg, var(--gold-50) 35%, transparent 35%)",
-                paddingInline: 4,
-              }}
-            >
-              {copy.heroTitleHighlight}
-            </span>
-          </h1>
-          <p className="text-[16px] sm:text-[18px] ink-2 leading-[1.55] mt-6 max-w-[52ch]">
-            {copy.heroSubtitle}
-          </p>
-          <div className="flex flex-wrap items-center gap-3 mt-8">
-            <Link
-              href="/signup"
-              className="auf-btn auf-btn-primary !px-5 !py-3 !text-[15px]"
-            >
-              {copy.heroPrimaryCta} <ArrowRight size={15} />
-            </Link>
-            <Link
-              href="/for-employers"
-              className="auf-btn auf-btn-outline !px-5 !py-3 !text-[15px]"
-            >
-              <Building2 size={15} /> {copy.heroSecondaryCta}
-            </Link>
-            <Link
-              href="/login"
-              className="auf-btn auf-btn-ghost !px-3 !py-3 !text-[14px] underline-offset-4 hover:underline"
-            >
-              I already have an account →
-            </Link>
-          </div>
-          <div className="flex items-center gap-4 mt-10 text-[12.5px] ink-3">
-            <div className="flex -space-x-2">
-              {[1, 2, 3, 4, 5, 6].map((g) => (
-                <div
-                  key={g}
-                  className={`w-8 h-8 rounded-full av-grad-${g} ring-2 ring-white text-white text-[11px] font-semibold flex items-center justify-center`}
-                >
-                  {String.fromCharCode(64 + g)}
-                </div>
-              ))}
+    <section className="pub-hero">
+      {/* Decorative: the campus photo, tinted, under a navy veil. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="pub-hbg" src="/auf-campus-duotone.jpg" alt="" aria-hidden />
+      <div className="pub-veil" aria-hidden />
+      <div className="pub-wrap">
+        <p className="pub-open">{copy.heroBadge}</p>
+        <h1>
+          {copy.heroTitleLead} {copy.heroTitleAccent}
+          <br />
+          {copy.heroTitleMiddle} {copy.heroTitleHighlight}
+        </h1>
+        <div className="pub-hrow">
+          <div>
+            <p className="pub-lead">{copy.heroSubtitle}</p>
+            <div className="pub-btns">
+              <Link href="/signup" className="pub-btn">
+                {copy.heroPrimaryCta}
+              </Link>
+              <Link href="/for-employers" className="pub-btn is-ow">
+                {copy.heroSecondaryCta}
+              </Link>
+              <Link href="/login" className="pub-owl lk-arrow">
+                I already have an account <LinkArrow />
+              </Link>
             </div>
-            <span>
-              <span className="font-semibold ink-2">{copy.heroSocialProofNumber}</span>{" "}
-              {copy.heroSocialProofText}
-            </span>
+          </div>
+          <div className="pub-find">
+            {/* Same filter the public board understands: q (free text). */}
+            <HeroSearch />
+            <p>
+              <b>{copy.heroSocialProofNumber}</b> {copy.heroSocialProofText}
+            </p>
           </div>
         </div>
 
-        <div className="col-span-12 lg:col-span-5 relative">
-          <HeroVisual />
-        </div>
+        <nav
+          className="pub-arcade"
+          aria-label="Colleges"
+          style={{ "--n": DEPARTMENTS.length } as React.CSSProperties}
+        >
+          {DEPARTMENTS.map(({ name, mascot, logo }, i) => {
+            const m = name.match(/^(College of|School of)\s+(.*)$/);
+            // "CCS Dragons" → code "CCS", team "Dragons".
+            const [code, ...team] = mascot.split(" ");
+            return (
+              <Link
+                key={name}
+                href="/colleges"
+                className="pub-arch"
+                title={name}
+                style={{ "--i": i } as React.CSSProperties}
+              >
+                <span className="pub-arch-in">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={logo} alt="" width={88} height={88} loading="lazy" decoding="async" />
+                  {/* Full name: shown on the mobile arches, read by screen
+                      readers everywhere; the desktop strip shows the code. */}
+                  <span className="pub-arch-name">
+                    {m ? (
+                      <>
+                        <small>{m[1]}</small>
+                        <b>{m[2]}</b>
+                      </>
+                    ) : (
+                      <b>{name}</b>
+                    )}
+                  </span>
+                  <span className="pub-arch-code" aria-hidden>
+                    <b>{code}</b>
+                    <small>{team.join(" ")}</small>
+                  </span>
+                </span>
+                <ArchHead />
+              </Link>
+            );
+          })}
+        </nav>
       </div>
     </section>
-  );
-}
-
-function HeroVisual() {
-  return (
-    <div className="relative h-[480px] hidden lg:block">
-      <div
-        className="absolute right-0 top-0 w-[400px] auf-card p-5 shadow-xl"
-        style={{ transform: "rotate(2deg)" }}
-      >
-        <div className="flex items-start gap-3 mb-3">
-          <div className="w-11 h-11 rounded-lg av-grad-3 text-white font-serif font-semibold flex items-center justify-center">
-            K
-          </div>
-          <div className="flex-1">
-            <div className="text-[12px] ink-3">Kumu · Verified employer ✓</div>
-            <div className="font-medium text-[15px]">Frontend Engineer</div>
-          </div>
-          <Bookmark size={16} className="ink-3" />
-        </div>
-        <div className="text-[12.5px] ink-3 mb-2">
-          Taguig, NCR · Hybrid · ₱70K – ₱95K
-        </div>
-        <div className="brand-50 rounded-lg p-3 flex items-center gap-3 mt-3">
-          <div className="flex -space-x-1.5">
-            {([2, 4, 5, 6] as const).map((g) => (
-              <div
-                key={g}
-                className={`w-7 h-7 rounded-full av-grad-${g} ring-2 ring-[var(--brand-50)] text-white text-[10px] font-semibold flex items-center justify-center`}
-              >
-                A
-              </div>
-            ))}
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-[12px] font-medium" style={{ color: "var(--brand-ink)" }}>
-              4 AUF alumni work here
-            </div>
-            <div className="text-[11px] ink-2">Anjelica P. is open to referring</div>
-          </div>
-        </div>
-      </div>
-
-      <div
-        className="absolute left-0 top-[180px] w-[280px] auf-card p-4 shadow-xl"
-        style={{ transform: "rotate(-3deg)" }}
-      >
-        <div className="flex items-center gap-3">
-          <AUFAvatar name="Anjelica Pineda" grad={2} size={48} />
-          <div className="leading-tight flex-1">
-            <div className="font-medium text-[14px]">Anjelica Pineda</div>
-            <div className="text-[11.5px] ink-3">BS IT &apos;21 · Sr. Frontend Eng.</div>
-          </div>
-          <span className="auf-chip auf-chip-verified !text-[9px] !px-1">
-            <ShieldCheck size={10} />
-          </span>
-        </div>
-        <div className="mt-3 flex gap-1.5">
-          <span className="auf-chip auf-chip-gold !text-[10px]">Open to refer</span>
-          <span className="auf-chip !text-[10px]">Mentor</span>
-        </div>
-      </div>
-
-      <div
-        className="absolute right-[40px] bottom-[10px] w-[300px] auf-card p-4 shadow-xl"
-        style={{ transform: "rotate(-1.5deg)" }}
-      >
-        <div className="flex items-center gap-2 mb-2">
-          <Sparkles size={14} className="gold-fg" />
-          <div className="text-[11px] font-semibold uppercase tracking-wider gold-fg">
-            Referral request
-          </div>
-          <div className="ml-auto text-[10px] ink-3">2 min ago</div>
-        </div>
-        <div className="text-[13px] ink-2 leading-[1.5]">
-          &ldquo;Hi Anjelica! Saw your post about the Kumu frontend role — would
-          love to chat about it. I&apos;m BS IT &apos;23, currently at HealthLink…&rdquo;
-        </div>
-        <div className="mt-3 flex gap-2 pt-2 border-t auf-hairline">
-          <button className="auf-btn auf-btn-primary auf-btn-sm flex-1 justify-center">
-            Refer Lara
-          </button>
-          <button className="auf-btn auf-btn-outline auf-btn-sm">Reply</button>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -344,63 +270,98 @@ function StatsStrip({ stats }: { stats: PublicStats }) {
     [pct(stats.introsPct), "Jobs with insider intro"],
   ];
   return (
-    <section className="border-y auf-hairline" style={{ background: "var(--surface)" }}>
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-7 py-8 sm:py-10 grid grid-cols-2 md:grid-cols-4">
-        {rows.map(([v, l], i) => (
-          <div key={l} className={`text-center ${i > 0 ? "md:border-l auf-hairline" : ""}`}>
-            <div className="font-serif text-[32px] md:text-[40px] font-semibold leading-none">
-              {v}
-            </div>
-            <div className="text-[12px] uppercase tracking-wider ink-3 mt-2">{l}</div>
-          </div>
+    <div className="pub-wrap">
+      <div className="pub-stats">
+        {rows.map(([v, l]) => (
+          <p key={l}>
+            <b>{v}</b>
+            <span>{l}</span>
+          </p>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
 function HowItWorks({ copy }: { copy: Copy }) {
   const steps = [
-    {
-      n: "01",
-      t: copy.howStep1Title,
-      d: copy.howStep1Body,
-      Icon: ShieldCheck,
-    },
-    {
-      n: "02",
-      t: copy.howStep2Title,
-      d: copy.howStep2Body,
-      Icon: Users,
-    },
-    {
-      n: "03",
-      t: copy.howStep3Title,
-      d: copy.howStep3Body,
-      Icon: Briefcase,
-    },
+    { t: copy.howStep1Title, d: copy.howStep1Body, Icon: ShieldCheck },
+    { t: copy.howStep2Title, d: copy.howStep2Body, Icon: Users },
+    { t: copy.howStep3Title, d: copy.howStep3Body, Icon: Briefcase },
   ];
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-7 py-12 sm:py-20">
-      <div className="text-center mb-12">
-        <div className="section-eyebrow brand-fg">{copy.howEyebrow}</div>
-        <h2 className="font-serif text-[32px] md:text-[40px] font-semibold mt-3 leading-tight">
-          <Lines text={copy.howTitle} />
-        </h2>
-      </div>
-      <div className="grid gap-6 md:grid-cols-3">
-        {steps.map((s) => (
-          <div key={s.n} className="auf-card p-7 relative">
-            <div className="font-serif text-[14px] font-semibold gold-fg">{s.n}</div>
-            <div className="w-11 h-11 rounded-xl brand-50 brand-fg flex items-center justify-center mt-4 mb-5">
-              <s.Icon size={22} />
-            </div>
-            <h3 className="font-serif text-[22px] font-semibold leading-tight">{s.t}</h3>
-            <p className="text-[14.5px] ink-2 mt-2 leading-[1.55]">{s.d}</p>
-          </div>
-        ))}
+    <section className="pub-sec" id="how" aria-labelledby="how-title">
+      <div className="pub-wrap pub-how">
+        <div>
+          <p className="pub-eyebrow">{copy.howEyebrow}</p>
+          <h2 id="how-title">
+            <Lines text={copy.howTitle} />
+          </h2>
+          <ol className="pub-steps">
+            {steps.map(({ t, d, Icon }) => (
+              <li key={t}>
+                <Icon strokeWidth={1.5} aria-hidden />
+                <div>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <ReferralIllustration />
       </div>
     </section>
+  );
+}
+
+/**
+ * Illustration of a referral in progress: a verified employer's role, a
+ * referral request and the alum who can refer. Decorative — hidden from
+ * assistive tech and out of the tab order.
+ */
+function ReferralIllustration() {
+  return (
+    <div className="pub-letter" aria-hidden>
+      <div className="pub-job1">
+        <p>Kumu · Verified employer ✓</p>
+        <h3>Frontend Engineer</h3>
+        <p className="pub-m">Taguig, NCR · Hybrid · ₱70K – ₱95K</p>
+        <p>4 AUF alumni work here</p>
+        <p className="pub-m">Anjelica P. is open to referring</p>
+      </div>
+      <div className="pub-sheet">
+        <p className="pub-sheet-top">
+          <span>Referral request</span>
+          <span>2 min ago</span>
+        </p>
+        <q>
+          &ldquo;Hi Anjelica! Saw your post about the Kumu frontend role. Would love to chat
+          about it. I&apos;m BS IT &apos;23, currently at HealthLink…&rdquo;
+        </q>
+        <div className="pub-btns">
+          <button type="button" className="pub-btn is-s" tabIndex={-1}>
+            Refer Lara
+          </button>
+          <button type="button" className="pub-btn is-s is-o" tabIndex={-1}>
+            Reply
+          </button>
+        </div>
+      </div>
+      <div className="pub-who">
+        <Initials name="Anjelica Pineda" />
+        <div>
+          <p>
+            <b>Anjelica Pineda</b>
+          </p>
+          <p className="pub-m">BS IT &apos;21 · Sr. Frontend Eng.</p>
+          <p className="mt-1.5">
+            <span className="pub-tag">Open to refer</span>
+            <span className="pub-tag">Mentor</span>
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -419,65 +380,43 @@ function formatPay(job: PublicJob): string | null {
 
 function FeaturedJobs({ jobs, copy }: { jobs: PublicJob[]; copy: Copy }) {
   return (
-    <section className="border-y auf-hairline" style={{ background: "var(--surface-2)" }}>
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-7 py-12 sm:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <section className="pub-sec !pt-0" id="jobs" aria-labelledby="jobs-title">
+      <div className="pub-wrap">
+        <div className="pub-hd">
           <div>
-            <div className="section-eyebrow brand-fg">{copy.jobsEyebrow}</div>
-            <h2 className="font-serif text-[28px] md:text-[36px] font-semibold mt-2 leading-tight">
+            <p className="pub-eyebrow">{copy.jobsEyebrow}</p>
+            <h2 id="jobs-title">
               <Lines text={copy.jobsTitle} />
             </h2>
           </div>
-          <Link href="/careers" className="auf-btn auf-btn-outline">
-            Browse all openings <ArrowRight size={14} />
+          <Link href="/careers" className="pub-btn is-o">
+            Browse all openings <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
         {jobs.length === 0 ? (
-          <div className="auf-card p-10 text-center">
-            <div className="font-serif text-[20px] font-semibold mb-2">
-              No jobs published yet.
-            </div>
-            <p className="text-[14px] ink-2 mb-5">
-              Be the first employer to reach AUF alumni.
-            </p>
-            <Link href="/for-employers" className="auf-btn auf-btn-primary inline-flex">
-              Post a job →
+          <div className="pub-empty pub-ledger">
+            <p>No jobs published yet.</p>
+            <p>Be the first employer to reach AUF alumni.</p>
+            <Link href="/for-employers" className="pub-btn mt-6">
+              Post a job <LinkArrow />
             </Link>
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-3">
-            {jobs.map((j, i) => {
-              const grad = (((i % 6) + 1) as Grad);
-              const short = (j.employerName.trim().charAt(0) || "?").toUpperCase();
+          <div className="pub-ledger">
+            {jobs.map((j) => {
               const pay = formatPay(j);
               return (
-                <Link
-                  key={j._id}
-                  href="/login"
-                  className="auf-card p-5 hover:shadow-md transition text-left block"
-                  style={{ borderColor: "var(--border-soft)" }}
-                >
-                  <div className="flex items-start gap-3 mb-3">
-                    <div
-                      className={`w-11 h-11 rounded-lg av-grad-${grad} text-white font-serif font-semibold flex items-center justify-center`}
-                    >
-                      {short}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-[12px] ink-3">{j.employerName}</div>
-                      <div className="font-medium text-[15px]">{j.title}</div>
-                    </div>
+                <Link key={j._id} href="/login" className="pub-row">
+                  <div>
+                    <h3>{j.title}</h3>
+                    <p className="pub-m">Posted recently</p>
                   </div>
-                  <div className="text-[12.5px] ink-3 mb-3">
-                    {j.location}
-                    {pay ? ` · ${pay}` : ""}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="auf-chip auf-chip-brand text-[10px]!">
-                      {j.employerSlug || "partner"}
-                    </span>
-                    <span className="text-[11.5px] ink-3">Posted recently</span>
-                  </div>
+                  <p>{j.employerName}</p>
+                  <p className="pub-m">{j.location}</p>
+                  <p className="pub-pay">{pay ?? ""}</p>
+                  <p className="pub-go">
+                    <span className="pub-tag !mr-0">{j.employerSlug || "partner"}</span>
+                  </p>
                 </Link>
               );
             })}
@@ -501,204 +440,171 @@ function MentorSpotlight({
   mentors: PublicMentor[];
   copy: Copy;
 }) {
+  const bullets = copy.mentorsBullets
+    .split("\n")
+    .map((p) => p.trim())
+    .filter(Boolean);
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-7 py-12 sm:py-20">
-      <div className="grid gap-10 lg:grid-cols-12 items-center">
-        <div className="lg:col-span-5">
-          <div className="section-eyebrow brand-fg">{copy.mentorsEyebrow}</div>
-          <h2 className="font-serif text-[28px] md:text-[36px] font-semibold mt-2 leading-tight">
-            {copy.mentorsTitle}
-          </h2>
-          <p className="text-[15px] ink-2 mt-4 leading-[1.6]">
-            {copy.mentorsBody}
-          </p>
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[13.5px]">
-            {copy.mentorsBullets
-              .split("\n")
-              .map((p) => p.trim())
-              .filter(Boolean)
-              .map((p) => (
-              <div key={p} className="flex items-center gap-2">
-                <Check size={14} className="brand-fg" /> {p}
-              </div>
+    <section className="pub-sec pub-ment" id="mentors" aria-labelledby="mentors-title">
+      <div className="pub-wrap pub-ment-g">
+        <div>
+          <p className="pub-eyebrow">{copy.mentorsEyebrow}</p>
+          <h2 id="mentors-title">{copy.mentorsTitle}</h2>
+          <p>{copy.mentorsBody}</p>
+          <ul className="pub-ticks">
+            {bullets.map((p) => (
+              <li key={p}>
+                <Check aria-hidden />
+                <span>{p}</span>
+              </li>
             ))}
-          </div>
-          <Link href="/signup" className="auf-btn auf-btn-primary mt-8 inline-flex">
-            Browse mentors →
+          </ul>
+          <Link href="/signup" className="pub-btn">
+            Browse mentors <LinkArrow />
           </Link>
         </div>
 
-        <div className="lg:col-span-7">
-          {mentors.length === 0 ? (
-            <div className="auf-card p-8 text-center">
-              <div className="font-serif text-[18px] font-semibold mb-2">
-                No mentors listed yet.
-              </div>
-              <p className="text-[13.5px] ink-2 mb-4">
-                Verified alumni can opt-in to mentor from their profile.
-              </p>
-              <Link href="/signup" className="auf-btn auf-btn-outline inline-flex">
-                Join and opt in →
-              </Link>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {mentors.map((a, i) => {
-                const grad = (((i % 6) + 1) as Grad);
-                return (
-                  <div key={a._id} className={`auf-card p-5 ${i % 2 === 1 ? "sm:mt-6" : ""}`}>
-                    <div className="flex items-center gap-3 mb-3">
-                      <AUFAvatar name={a.displayName} grad={grad} badge size={42} />
-                      <div className="leading-tight">
-                        <div className="font-medium text-[14px]">{a.displayName}</div>
-                        <div className="text-[11.5px] ink-3">
-                          {batchSuffix(a.batch)}
-                          {a.batch != null && a.program ? " · " : ""}
-                          {a.program ?? ""}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="text-[12.5px] ink-2 font-medium">
-                      {a.currentRole ?? "Open to mentor"}
-                    </div>
-                    <div className="text-[11.5px] ink-3 mb-3">{a.company ?? ""}</div>
-                    <div className="pt-3 border-t auf-hairline flex items-center justify-between">
-                      <div className="flex items-center gap-1 text-[12px] ink-3">
-                        <Star size={12} className="gold-fg" /> 4.9 · 124 sessions
-                      </div>
-                      <Link
-                        href={`/u/${a.slug}`}
-                        className="text-[12px] brand-fg font-medium"
-                      >
-                        Book →
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/**
- * News and articles on the home page.
- *
- * The newsroom already existed at /news but nothing on the landing page
- * pointed at it, so a visitor had no way to discover it. Renders nothing at
- * all when there is no published article — an empty "latest news" strip reads
- * worse than no strip.
- */
-function Newsroom({ articles }: { articles: PublicArticle[] }) {
-  if (articles.length === 0) return null;
-  return (
-    <section className="border-y auf-hairline">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-7 py-12 sm:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+        {mentors.length === 0 ? (
           <div>
-            <div className="section-eyebrow brand-fg">Newsroom</div>
-            <h2 className="font-serif text-[28px] md:text-[36px] font-semibold mt-2 leading-tight">
-              News and stories from the network
-            </h2>
-          </div>
-          <Link href="/news" className="auf-btn auf-btn-outline">
-            Read the newsroom <ArrowRight size={14} />
-          </Link>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {articles.map((a) => (
-            <Link
-              key={a._id}
-              href={`/news/${a.slug}`}
-              className="auf-card overflow-hidden hover:shadow-md transition block"
-              style={{ borderColor: "var(--border-soft)" }}
-            >
-              {a.coverUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={a.coverUrl}
-                  alt=""
-                  className="h-40 w-full object-cover"
-                />
-              ) : (
-                <div
-                  className="h-40 w-full"
-                  style={{ background: "var(--surface-2)" }}
-                />
-              )}
-              <div className="p-5">
-                <div className="text-[12px] ink-3">
-                  {a.category ? `${a.category} · ` : ""}
-                  {DATE_FMT.format(new Date(a.publishedAt))}
-                </div>
-                <div className="font-medium text-[16px] mt-1">{a.title}</div>
-                {a.excerpt && (
-                  <p className="text-[13.5px] ink-2 mt-2 line-clamp-3">
-                    {a.excerpt}
-                  </p>
-                )}
-              </div>
+            <h3 className="text-[28px] text-[var(--pub-navy)]">No mentors listed yet.</h3>
+            <p className="mt-2 mb-6">Verified alumni can opt-in to mentor from their profile.</p>
+            <Link href="/signup" className="pub-btn is-o">
+              Join and opt in <LinkArrow />
             </Link>
-          ))}
-        </div>
+          </div>
+        ) : (
+          <ul className="pub-niches">
+            {mentors.slice(0, 4).map((a) => (
+              <li key={a._id}>
+                <Link href={`/u/${a.slug}`} className="pub-niche">
+                  <Portrait name={a.displayName} />
+                  <span className="pub-niche-b">
+                    <h3>{a.displayName}</h3>
+                    {(a.batch != null || a.program) && (
+                      <p className="pub-niche-k">
+                        {batchSuffix(a.batch)}
+                        {a.batch != null && a.program ? " · " : ""}
+                        {a.program ?? ""}
+                      </p>
+                    )}
+                    <p>
+                      {a.currentRole ?? "Open to mentor"}
+                      {a.company && <> · {a.company}</>}
+                    </p>
+                    <span className="pub-niche-f">
+                      <span className="pub-niche-r">
+                        <Star size={14} aria-hidden /> 4.9 · 124 sessions
+                      </span>
+                      <span className="pub-lk lk-arrow">Book <LinkArrow /></span>
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
 }
 
 /**
- * Upcoming events, for visitors who are not signed in.
+ * Newsroom and upcoming events, side by side. Each half renders only when it
+ * has something in it — an empty "latest news" strip reads worse than none.
  *
- * Only events an admin has explicitly marked public reach this list (see
- * events.listPublic) — alumni events can be scoped to particular batches or
- * programmes, so this is opt-in rather than everything-minus-exceptions.
- * RSVP needs an account, hence the sign-in call to action rather than a link
- * into the alumni app that would just bounce to /login.
+ * Only events an admin has explicitly marked public reach the events list
+ * (see events.listPublic). RSVP needs an account, hence the sign-in call to
+ * action rather than a link into the alumni app that would bounce to /login.
  */
-function UpcomingEvents({ events }: { events: PublicEvent[] }) {
-  if (events.length === 0) return null;
+function NewsAndEvents({
+  articles,
+  events,
+}: {
+  articles: PublicArticle[];
+  events: PublicEvent[];
+}) {
+  if (articles.length === 0 && events.length === 0) return null;
   return (
-    <section
-      className="border-y auf-hairline"
-      style={{ background: "var(--surface-2)" }}
-    >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-7 py-12 sm:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <section className="pub-sec" id="news">
+      <div className="pub-wrap pub-newsec">
+        {articles.length > 0 && (
           <div>
-            <div className="section-eyebrow brand-fg">What&apos;s on</div>
-            <h2 className="font-serif text-[28px] md:text-[36px] font-semibold mt-2 leading-tight">
-              Upcoming alumni events
-            </h2>
+            <p className="pub-eyebrow">Newsroom</p>
+            <h2>News and stories from the network</h2>
+            <div className="pub-news">
+              {articles.map((a, i) => (
+                <NewsCard
+                  key={a._id}
+                  href={`/news/${a.slug}`}
+                  title={a.title}
+                  excerpt={a.excerpt}
+                  category={a.category}
+                  date={DATE_FMT.format(new Date(a.publishedAt))}
+                  coverUrl={a.coverUrl}
+                  index={i}
+                />
+              ))}
+            </div>
+            <Link href="/news" className="pub-btn is-o">
+              Read the newsroom <ArrowRight size={16} aria-hidden />
+            </Link>
           </div>
-          <Link href="/login" className="auf-btn auf-btn-outline">
-            Sign in to RSVP <ArrowRight size={14} />
-          </Link>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {events.map((e) => {
-            const start = new Date(e.startsAt);
-            return (
-              <div
-                key={e._id}
-                className="auf-card p-5"
-                style={{ borderColor: "var(--border-soft)" }}
-              >
-                <div className="section-eyebrow brand-fg">
-                  {DATE_FMT.format(start)} · {TIME_FMT.format(start)}
+        )}
+        {events.length > 0 && (
+          <div>
+            <p className="pub-eyebrow">What&apos;s on</p>
+            <h2>Upcoming alumni events</h2>
+            <div className="pub-evs">
+            {events.map((e) => {
+              const start = new Date(e.startsAt);
+              return (
+                <div key={e._id} className="pub-ev">
+                  <p className="pub-ev-d" aria-hidden>
+                    <span>{MONTH_FMT.format(start)}</span>
+                    <b>{start.getDate()}</b>
+                  </p>
+                  <div>
+                    <h3>{e.title}</h3>
+                    <p className="pub-m">
+                      {DATE_FMT.format(start)} · {TIME_FMT.format(start)}
+                    </p>
+                    {e.location && <p className="pub-m">{e.location}</p>}
+                    <p className="pub-x line-clamp-3">{e.description}</p>
+                  </div>
                 </div>
-                <div className="font-medium text-[16px] mt-2">{e.title}</div>
-                {e.location && (
-                  <div className="text-[12.5px] ink-3 mt-1">{e.location}</div>
-                )}
-                <p className="text-[13.5px] ink-2 mt-2 line-clamp-3">
-                  {e.description}
-                </p>
-              </div>
-            );
-          })}
+              );
+            })}
+            </div>
+            <Link href="/login" className="pub-btn is-o">
+              Sign in to RSVP <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** Employer pitch — the same copy as the /for-employers header. */
+function EmployerBand() {
+  return (
+    <section className="pub-emp" id="employers" aria-labelledby="employers-title">
+      <div className="pub-wrap">
+        <h2 id="employers-title">Hire AUF-verified alumni, without the noise.</h2>
+        <div>
+          <p>
+            Reach 38,000+ alumni of Angeles University Foundation, each verified
+            against the school registrar. No bot applicants, no recycled resumes
+            from unrelated schools, no cold-DM recruiter spam.
+          </p>
+          <div className="pub-btns">
+            <Link href="/for-employers" className="pub-btn is-w">
+              Post a job
+            </Link>
+            <Link href="/companies" className="pub-btn is-ow">
+              Hiring partners
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -707,23 +613,18 @@ function UpcomingEvents({ events }: { events: PublicEvent[] }) {
 
 function Testimonial({ copy }: { copy: Copy }) {
   return (
-    <section className="py-20" style={{ background: "var(--brand-deep)", color: "white" }}>
-      <div className="max-w-[1000px] mx-auto px-4 sm:px-7 text-center">
-        <div className="text-[80px] font-serif leading-none" style={{ color: "var(--gold)" }}>
-          &ldquo;
-        </div>
-        <blockquote className="font-serif text-[22px] md:text-[28px] leading-[1.35] font-medium -mt-6">
-          {copy.testimonialQuote}
-        </blockquote>
-        <div className="flex items-center justify-center gap-3 mt-8">
-          <AUFAvatar name={copy.testimonialName} grad={4} size={48} />
-          <div className="text-left">
-            <div className="font-medium">{copy.testimonialName}</div>
-            <div className="text-[12.5px]" style={{ color: "rgba(255,255,255,0.6)" }}>
-              {copy.testimonialRole}
-            </div>
-          </div>
-        </div>
+    <section className="pub-sec" id="story">
+      <div className="pub-wrap pub-quote">
+        <Portrait name={copy.testimonialName} />
+        <figure>
+          <blockquote>&ldquo;{copy.testimonialQuote}&rdquo;</blockquote>
+          <figcaption>
+            <p>
+              <b>{copy.testimonialName}</b>
+            </p>
+            <p className="pub-m">{copy.testimonialRole}</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
@@ -731,31 +632,20 @@ function Testimonial({ copy }: { copy: Copy }) {
 
 function FinalCTA({ copy }: { copy: Copy }) {
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-7 py-12 sm:py-24">
-      <div className="auf-card p-6 sm:p-12 relative overflow-hidden text-center">
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.07]"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 0%, var(--brand) 0%, transparent 60%), radial-gradient(circle at 50% 100%, var(--gold) 0%, transparent 50%)",
-          }}
-        />
-        <div className="relative">
-          <div className="section-eyebrow brand-fg mb-3">{copy.ctaEyebrow}</div>
-          <h2 className="font-serif text-[32px] md:text-[42px] font-semibold leading-tight max-w-[20ch] mx-auto">
-            {copy.ctaTitle}
-          </h2>
-          <p className="text-[15px] ink-2 mt-4 max-w-[52ch] mx-auto">
-            {copy.ctaBody}
-          </p>
-          <div className="flex items-center justify-center gap-3 mt-7">
-            <Link href="/signup" className="auf-btn auf-btn-primary !px-6 !py-3 !text-[15px]">
-              Join free <ArrowRight size={15} />
-            </Link>
-            <Link href="/login" className="auf-btn auf-btn-outline !px-6 !py-3 !text-[15px]">
-              Sign in
-            </Link>
-          </div>
+    <section className="pub-cta" id="join" aria-labelledby="cta-title">
+      <div className="pub-wrap">
+        <div>
+          <p className="pub-c">{copy.ctaEyebrow}</p>
+          <h2 id="cta-title">{copy.ctaTitle}</h2>
+          <p>{copy.ctaBody}</p>
+        </div>
+        <div className="pub-btns">
+          <Link href="/signup" className="pub-btn">
+            Join free <ArrowRight size={16} aria-hidden />
+          </Link>
+          <Link href="/login" className="pub-btn is-ow">
+            Sign in
+          </Link>
         </div>
       </div>
     </section>

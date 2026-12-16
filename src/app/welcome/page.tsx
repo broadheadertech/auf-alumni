@@ -15,7 +15,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "convex/react";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 
 type MeSnapshot = { _id: string; roles?: string[] } | null;

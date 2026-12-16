@@ -26,7 +26,7 @@ import {
   HelpCircle,
   Loader2,
   XCircle,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 
 function fmtEventTime(ms: number): string {
@@ -211,7 +211,7 @@ function Inner() {
       <Shell>
         <resp.Icon className={`h-11 w-11 ${resp.tone}`} />
         <h1 className="mt-3 text-lg font-semibold">
-          RSVP recorded — {resp.label}
+          RSVP recorded: {resp.label}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">{resp.verb}.</p>
         {eventLine}

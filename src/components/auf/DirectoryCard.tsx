@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Briefcase, GraduationCap, MapPin } from "lucide-react";
+import { Briefcase, GraduationCap, MapPin } from "@/components/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { VerifiedBadge } from "@/components/auf/VerifiedBadge";

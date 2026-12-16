@@ -24,7 +24,7 @@ import {
   Printer,
   Search,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   SURFACE_INTRO,
   SURFACE_LABEL,

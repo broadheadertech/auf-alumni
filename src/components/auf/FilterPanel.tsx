@@ -13,7 +13,7 @@
  * changes.
  */
 
-import { RotateCcw, Search, X } from "lucide-react";
+import { RotateCcw, Search, X } from "@/components/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";

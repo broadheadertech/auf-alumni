@@ -2,20 +2,21 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "../styles/tokens.css";
+@import "../styles/public.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Locked-in AUF font stack — Geist for UI, Source Serif 4 for editorial,
+  /* Locked-in AUF font stack — Geist for UI, Plus Jakarta Sans for headings,
    * JetBrains Mono for utility ticks. No system-default fallback to anything
    * else; the named font must always win.
    */
   --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-source-serif);
+  --font-serif: var(--font-jakarta);
   --font-mono: var(--font-jetbrains-mono);
-  --font-heading: var(--font-source-serif);
+  --font-heading: var(--font-jakarta);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -55,6 +56,49 @@
 }
 
 :root {
+  /* ── Public site (marketing + auth) — AUF Alumni redesign ─────────────
+   * Token sheet taken from design-reference/. Only the public shells read
+   * these (through the .pub scope in src/styles/public.css); the signed-in
+   * alumni, employer and admin apps keep the tokens further down.
+   *
+   *   colour   navy #03143f · navy-2 #132a66 · link #17388a
+   *            action #1d3f9e (hover #142e78) · mint #dcede8 · mint-2 #a3cfc4
+   *            gold #e0b95f (hover #f0d089) · ink #131a2b · mute #4f5a6e
+   *            line #d3dae2 · field #8290a5 · on-navy rule #33456f / text #cfd7e8
+   *   type     Plus Jakarta Sans headings (400 large, 500 small; -0.02em)
+   *            Libre Franklin 400/600 text, 16px / 1.6
+   *            hero h1 clamp(46px, 7.4vw, 108px) · page h1 clamp(42px, 5.4vw, 78px)
+   *            section h2 clamp(38px, 4.2vw, 60px) · row/card h3 22–34px
+   *   shape    square corners throughout; round only for avatars and toggles
+   *   shadow   none on surfaces; cookie notice 0 -10px 40px rgba(3,20,63,.22)
+   *   focus    3px gold outline, 3px offset
+   *   layout   1280px container · gutters 40 / 24 (≤1020) / 20 (≤640)
+   *            masthead 88px (72px ≤1020) · breakpoints 1240, 1020, 640, 374
+   */
+  --pub-navy: #03143f;
+  --pub-navy-2: #132a66;
+  --pub-link: #17388a;
+  --pub-action: #1d3f9e;
+  --pub-action-2: #142e78;
+  --pub-mint: #dcede8;
+  --pub-mint-2: #a3cfc4;
+  --pub-gold: #e0b95f;
+  --pub-gold-2: #f0d089;
+  --pub-ink: #131a2b;
+  --pub-mute: #4f5a6e;
+  --pub-line: #d3dae2;
+  --pub-field: #8290a5;
+  --pub-rule-dark: #33456f;
+  --pub-on-dark: #cfd7e8;
+  --pub-portrait: #c6dfd8;
+  --pub-portrait-2: #9cc5ba;
+  --pub-ok: #54c78f;
+  --pub-display: var(--font-jakarta), "Segoe UI", Arial, sans-serif;
+  --pub-sans: var(--font-libre-franklin), "Segoe UI", Arial, sans-serif;
+  --pub-wrap: 1280px;
+  --pub-gutter: 40px;
+  --pub-mast-h: 88px;
+
   /* AUF brand — royal blue + gold from the official seal */
   --brand: oklch(0.36 0.14 264);
   --brand-deep: oklch(0.22 0.09 264);
@@ -189,7 +233,8 @@
  * and the alumni Sidebar / TopBar chrome.
  * ────────────────────────────────────────────────────────── */
 @layer utilities {
-  .font-serif { font-family: var(--font-source-serif), Georgia, serif; }
+  /* Named for history: headings were a serif; they are now Plus Jakarta Sans. */
+  .font-serif { font-family: var(--font-jakarta), "Segoe UI", Arial, sans-serif; letter-spacing: -0.015em; }
   .font-mono  { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; }
 
   .auf-card    { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; box-shadow: var(--shadow-card); }
@@ -265,5 +310,17 @@
     text-transform: uppercase;
     display: flex; align-items: center; justify-content: center;
     border: 1px solid var(--border-soft);
+  }
+  /* "Go somewhere" text links (Create an account, Back to home): bold, no
+     underline, and a drawn arrow (<LinkArrow />) in place of a typed → / ←.
+     The arrow nudges toward where the link goes on hover and focus. */
+  .lk-arrow { display: inline-flex; align-items: center; gap: .4em; font-weight: 700; text-decoration: none; border-bottom: 0; }
+  .lk-arrow:hover { text-decoration: none; }
+  .lk-arrow-i { width: 1em; height: 1em; flex: none; transition: transform .18s ease; }
+  :is(a, button):is(:hover, :focus-visible) > .lk-arrow-i[data-dir="fwd"] { transform: translateX(3px); }
+  :is(a, button):is(:hover, :focus-visible) > .lk-arrow-i[data-dir="back"] { transform: translateX(-3px); }
+  @media (prefers-reduced-motion: reduce) {
+    .lk-arrow-i { transition: none; }
+    :is(a, button) > .lk-arrow-i[data-dir] { transform: none !important; }
   }
 }

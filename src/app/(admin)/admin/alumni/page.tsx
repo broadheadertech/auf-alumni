@@ -22,7 +22,7 @@ import {
   FileX2,
   Loader2,
   ShieldCheck,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { WORK_STATUSES, type WorkStatus } from "@/lib/mock-admin";
 import { useCollegePrograms } from "@/lib/use-program-options";
@@ -47,6 +47,7 @@ import {
   type AccountStatus,
 } from "@/lib/account-status";
 import { cn } from "@/lib/utils";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 type RosterApplication = {
   applicationId: string;
@@ -282,9 +283,9 @@ export default function AdminAlumniPage() {
           action={
             <Link
               href="/admin/alumni/approvals"
-              className="shrink-0 text-[12px] font-medium underline underline-offset-2"
+              className="lk-arrow shrink-0 text-[12px]"
             >
-              Review queue &rarr;
+              Review queue <LinkArrow />
             </Link>
           }
         >

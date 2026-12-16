@@ -17,10 +17,11 @@ import { useMutation } from "convex/react";
 import { Controller, useForm } from "react-hook-form";
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
 import { toast } from "sonner";
-import { ArrowRight, Check, GraduationCap } from "lucide-react";
+import { ArrowRight, Check, GraduationCap } from "@/components/icons";
 import { SignupSchema, type SignupInput } from "@/lib/schemas/user";
 import { api } from "@/lib/convex-api";
 import { AuthShell, Field } from "@/components/auf/AuthChrome";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 const PRIVACY_NOTICE_VERSION = "1.0";
 
@@ -76,7 +77,7 @@ export default function SignupPage() {
       <div className="grid grid-cols-2 gap-2 mb-5">
         <button
           type="button"
-          className="auf-btn auf-btn-outline justify-center !py-3 !text-[13px] !font-medium"
+          className="auf-btn auf-btn-outline justify-center"
           onClick={() => toast.info("Google sign-up coming soon")}
         >
           <GoogleGlyph small />
@@ -84,7 +85,7 @@ export default function SignupPage() {
         </button>
         <button
           type="button"
-          className="auf-btn auf-btn-outline justify-center !py-3 !text-[13px] !font-medium"
+          className="auf-btn auf-btn-outline justify-center"
           onClick={() => toast.info("AUF SSO coming soon")}
         >
           <GraduationCap size={14} /> AUF SSO
@@ -99,7 +100,7 @@ export default function SignupPage() {
         noValidate
       >
         <Field label="Email" htmlFor="email" hint={
-          <span className="text-[11px] ink-3">Personal email — we&apos;ll match it to your AUF record</span>
+          <span className="text-[11px] ink-3">Personal email. We&apos;ll match it to your AUF record</span>
         }>
           <input
             id="email"
@@ -167,7 +168,7 @@ export default function SignupPage() {
 
         <button
           type="submit"
-          className="auf-btn auf-btn-primary w-full justify-center !py-3 !text-[14px] mt-4"
+          className="auf-btn auf-btn-primary w-full justify-center !min-h-[50px] mt-4"
           disabled={submitting}
         >
           {submitting ? "Creating account…" : (
@@ -180,8 +181,8 @@ export default function SignupPage() {
 
       <div className="mt-5 text-center text-[13px] ink-2">
         Already have an account?
-        <Link href="/login" className="ml-1 brand-fg font-medium hover:underline">
-          Sign in →
+        <Link href="/login" className="lk-arrow ml-1 brand-fg">
+          Sign in <LinkArrow />
         </Link>
       </div>
     </AuthShell>
@@ -190,43 +191,23 @@ export default function SignupPage() {
 
 function Stepper({ current }: { current: number }) {
   return (
-    <div className="flex items-center gap-3 mb-7">
-      {[1, 2, 3].map((n, i) => (
-        <div key={n} className="contents">
-          <div className={`flex items-center gap-2 ${n === current ? "ink" : "ink-3"}`}>
-            <div
-              className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold ${n < current || n === current ? "text-white" : "border auf-hairline"}`}
-              style={{
-                background: n <= current ? "var(--brand)" : "transparent",
-                borderColor: "var(--border-soft)",
-              }}
-            >
-              {n < current ? <Check size={12} /> : n}
-            </div>
-            <span className="text-[12.5px] font-medium hidden sm:inline">
-              {n === 1 ? "Account" : n === 2 ? "Verify" : "Done"}
-            </span>
-          </div>
-          {i < 2 && (
-            <div
-              className="flex-1 h-px"
-              style={{ background: n < current ? "var(--brand)" : "var(--border-soft)" }}
-            />
-          )}
-        </div>
+    <ol className="pub-prog" aria-label="Sign-up progress">
+      {[1, 2, 3].map((n) => (
+        <li
+          key={n}
+          className={n < current ? "is-done" : undefined}
+          aria-current={n === current ? "step" : undefined}
+        >
+          {n < current && <Check aria-hidden />}
+          {n === 1 ? "Account" : n === 2 ? "Verify" : "Done"}
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
 
 function Divider({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-3 my-5">
-      <div className="flex-1 h-px bg-[var(--border-soft)]" />
-      <div className="text-[11px] ink-3 uppercase tracking-wider">{label}</div>
-      <div className="flex-1 h-px bg-[var(--border-soft)]" />
-    </div>
-  );
+  return <div className="pub-or my-6">{label}</div>;
 }
 
 function GoogleGlyph({ small }: { small?: boolean }) {
@@ -243,33 +224,21 @@ function GoogleGlyph({ small }: { small?: boolean }) {
 
 function SignupRail() {
   return (
-    <div className="mt-auto">
-      <div className="section-eyebrow mb-4" style={{ color: "var(--gold)" }}>
-        What you unlock
-      </div>
-      <ul className="space-y-3.5">
+    <>
+      <h2>What you unlock</h2>
+      <ul>
         {([
           ["Verified batchmate directory", "Search 38K+ classmates by college, year, location, industry."],
           ["Jobs with insider intros", "Every posting shows who from AUF works there. DM them directly."],
           ["Mentorship in 2 clicks", "Senior alums offering office hours, mock interviews, portfolio reviews."],
-          ["Verified events", "Reunions, panels, mixers — RSVP'd by people you actually know."],
-        ] as Array<[string, string]>).map(([t, d], i) => (
-          <li key={t} className="flex gap-3 items-start">
-            <div
-              className="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0"
-              style={{ background: "rgba(255,255,255,0.1)", color: "var(--gold)" }}
-            >
-              {i + 1}
-            </div>
-            <div>
-              <div className="text-[14.5px] font-medium">{t}</div>
-              <div className="text-[12.5px]" style={{ color: "rgba(255,255,255,0.65)" }}>
-                {d}
-              </div>
-            </div>
+          ["Verified events", "Reunions, panels, mixers: RSVP'd by people you actually know."],
+        ] as Array<[string, string]>).map(([t, d]) => (
+          <li key={t}>
+            <h3>{t}</h3>
+            <p>{d}</p>
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

@@ -83,7 +83,7 @@ export const requestPasswordReset = internalAction({
       html: `<p>Someone asked to reset the password for this account.</p>
         <p><a href="${resetUrl}">Choose a new password</a></p>
         <p>The link works once and expires in 30 minutes. If this wasn't you,
-        you can ignore this email — nothing has changed.</p>`,
+        you can ignore this email. Nothing has changed.</p>`,
     });
 
     // Local development without a mail provider. Off unless explicitly set,

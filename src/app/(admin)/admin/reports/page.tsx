@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "convex/react";
-import { Loader2, Mail } from "lucide-react";
+import { Loader2, Mail } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/auf/EmptyState";

@@ -14,7 +14,7 @@ import {
   Loader2,
   MapPin,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { buildEventIcs, googleCalendarUrl } from "@/lib/calendar";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";
@@ -138,7 +138,7 @@ export default function EventDetailPage() {
         status,
       });
       if ((result as { status: string }).status === "waitlist") {
-        toast.success("Event full — you're on the waitlist");
+        toast.success("Event full. You're on the waitlist");
       } else if (status === "cancelled") {
         toast.success("RSVP cancelled");
       } else {

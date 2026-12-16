@@ -653,7 +653,7 @@ export const sendDueReminders = internalMutation({
               <p>This is a reminder that <strong>${event.title}</strong>
               starts in about ${kind === "24h" ? "24 hours" : "1 hour"}.</p>
               <p>${event.locationLabel ?? ""}${event.onlineUrl ? ` · <a href="${event.onlineUrl}">${event.onlineUrl}</a>` : ""}</p>
-              <p>— AUF Alumni Network</p>`,
+              <p>AUF Alumni Network</p>`,
           },
         );
         await ctx.db.patch(r._id, {

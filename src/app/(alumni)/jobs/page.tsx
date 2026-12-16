@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Briefcase, Loader2, MapPin, Search, X } from "lucide-react";
+import { Briefcase, Loader2, MapPin, Search, X } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -190,7 +190,7 @@ export default function JobsBoardPage() {
       const min = Number(salaryMin);
       const max = Number(salaryMax);
       if (!Number.isFinite(min) || !Number.isFinite(max) || min < 0 || max < min) {
-        toast.error("Salary range invalid — max must be ≥ min and both ≥ 0");
+        toast.error("Salary range invalid: max must be ≥ min and both ≥ 0");
         return;
       }
       salaryExpectation = {
@@ -633,7 +633,7 @@ export default function JobsBoardPage() {
                   </label>
                 ) : (
                   <p className="text-[11.5px] ink-3">
-                    No saved resume on file —{" "}
+                    No saved resume on file:{" "}
                     <Link
                       href="/settings/resume"
                       className="brand-fg underline-offset-2 hover:underline"
@@ -685,7 +685,7 @@ export default function JobsBoardPage() {
                     className="mt-0.5 h-4 w-4"
                   />
                   <span className="text-[13px] font-medium">
-                    Skip — apply without a resume
+                    Skip: apply without a resume
                   </span>
                 </label>
               </div>

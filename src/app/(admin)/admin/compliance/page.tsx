@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { AlertTriangle, CheckCircle2, Clock, Loader2, Shield } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, Loader2, Shield } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -119,7 +119,7 @@ export default function CompliancePage() {
         severity,
         description: description.trim(),
       });
-      toast.success("Incident started — 72-hour clock running");
+      toast.success("Incident started: 72-hour clock running");
       setTitle("");
       setDescription("");
       setSeverity("high");
@@ -296,7 +296,7 @@ export default function CompliancePage() {
                           Closed {new Date(i.closedAt!).toLocaleDateString()}
                           {i.closureNotes && (
                             <span className="ml-1 italic">
-                              — {i.closureNotes}
+                              ({i.closureNotes})
                             </span>
                           )}
                         </span>

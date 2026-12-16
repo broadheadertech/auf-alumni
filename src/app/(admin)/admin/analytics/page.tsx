@@ -33,7 +33,7 @@ import {
   Lightbulb,
   TrendingUp,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useAsOf } from "@/lib/use-as-of";
 import { APPLICATION_STAGES, STAGE_LABEL } from "@/lib/mock-admin";
@@ -248,7 +248,7 @@ export default function AdminAnalyticsPage() {
       </div>
       <p className="mt-1 text-sm text-muted-foreground">
         Network and hiring-marketplace performance. Slice by company, college, or
-        date — KPIs compare against the previous equal period.
+        date. KPIs compare against the previous equal period.
       </p>
 
       {/* Filters */}
@@ -566,7 +566,7 @@ export default function AdminAnalyticsPage() {
                   subtitle={`${overview.openToWork} open to work · ${overview.openPostings} open roles`}
                 >
                   <p className="mb-1 text-[11px] text-muted-foreground">
-                    Applicants per hire by college — higher means more competition /
+                    Applicants per hire by college: higher means more competition /
                     oversupply.
                   </p>
                   {m.byCollege.map((c) => (
@@ -715,7 +715,7 @@ function buildInsights(
   const weakest = stages.reduce((a, b) => (b.v < a.v ? b : a));
   out.push({
     tone: "warn",
-    text: `Biggest funnel leak: ${weakest.label} — only ${(weakest.v * 100).toFixed(0)}% convert.`,
+    text: `Biggest funnel leak: ${weakest.label}, only ${(weakest.v * 100).toFixed(0)}% convert.`,
   });
 
   // Best / worst college
@@ -745,7 +745,7 @@ function buildInsights(
     tone: overview.openToWork > overview.openPostings ? "warn" : "neutral",
     text:
       overview.openToWork > overview.openPostings
-        ? `Demand-constrained: ${overview.openToWork} alumni open to work vs ${overview.openPostings} open roles — more employer postings would help.`
+        ? `Demand-constrained: ${overview.openToWork} alumni open to work vs ${overview.openPostings} open roles. More employer postings would help.`
         : `${overview.openPostings} open roles for ${overview.openToWork} actively-seeking alumni.`,
   });
 

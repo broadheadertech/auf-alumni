@@ -17,7 +17,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Download, FileSpreadsheet, FileText } from "lucide-react";
+import { Download, FileSpreadsheet, FileText } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import type { ApplicationRecord } from "../../../../../convex/adminData";
 import { JOB_STATUS_LABEL, STAGE_LABEL, fmtDate } from "@/lib/employer-format";
@@ -378,7 +378,7 @@ export default function EmployerReportsPage() {
         />
         <ReportCard
           title="Applicants by college"
-          desc="Where your candidates studied — applicant counts per AUF college in the period."
+          desc="Where your candidates studied: applicant counts per AUF college in the period."
           meta={`${collegeCount} rows · CSV`}
           onExport={exportColleges}
           disabled={filtered.length === 0}

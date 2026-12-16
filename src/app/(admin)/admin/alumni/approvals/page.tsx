@@ -28,7 +28,7 @@ import {
   FileText,
   Loader2,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import type { Id } from "../../../../../../convex/_generated/dataModel";
 import type { EmployerDocView, PendingApprovalView } from "../../../../../../convex/adminData";
@@ -236,7 +236,7 @@ export default function AlumniApprovalsPage() {
     setBusy(true);
     try {
       await approve({ submissionId: asId(p.id) });
-      toast.success(`${p.name} approved — added to verified alumni`);
+      toast.success(`${p.name} approved, added to verified alumni`);
       setActiveId(null); // fall through to next in list
     } catch (err) {
       toast.error(errMsg(err, "Approve failed"));
@@ -639,7 +639,7 @@ export default function AlumniApprovalsPage() {
       )}
 
       <p className="mt-4 text-xs italic text-muted-foreground">
-        Live verification queue — every decision is saved and recorded in the
+        Live verification queue: every decision is saved and recorded in the
         audit log. Info-requested items stay here until the applicant resubmits.
       </p>
 

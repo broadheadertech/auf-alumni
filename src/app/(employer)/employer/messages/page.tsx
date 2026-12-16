@@ -14,7 +14,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Loader2, Search, Send } from "lucide-react";
+import { Loader2, Search, Send } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { STAGE_LABEL, type ApplicationStage } from "@/lib/mock-admin";
 import { Input } from "@/components/ui/input";
@@ -274,7 +274,7 @@ function MessagesInner() {
                 </div>
               ) : !conversation || conversation.messages.length === 0 ? (
                 <p className="mt-6 text-center text-sm text-muted-foreground">
-                  No messages yet — say hello.
+                  No messages yet. Say hello.
                 </p>
               ) : (
                 conversation.messages.map((m) => (

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Loader2, Upload, CheckCircle, AlertTriangle, Clock } from "lucide-react";
+import { Loader2, Upload, CheckCircle, AlertTriangle, Clock } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { PROGRAMS } from "@/lib/schemas/shared";
 import { useProgramOptions } from "@/lib/use-program-options";
@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/select";
 import { VerifiedBadge } from "@/components/auf/VerifiedBadge";
 import { SiteNav, SiteFooter } from "@/components/auf/SiteNav";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 const CURRENT_YEAR = new Date().getFullYear();
 const BATCH_OPTIONS: number[] = [];
@@ -92,7 +93,7 @@ export default function VerifyPage() {
       };
       if (submission && submission.status !== "approved" && submission.status !== "approved-fast-path") {
         await updateSubmission(args);
-        toast.success("Submission updated — review pending");
+        toast.success("Submission updated, review pending");
       } else {
         await submitManual(args);
         toast.success("Submitted for review");
@@ -123,9 +124,9 @@ export default function VerifyPage() {
             <div className="mt-6 flex justify-center">
               <Link
                 href="/feed"
-                className="text-sm font-medium text-foreground underline-offset-4 hover:underline"
+                className="lk-arrow text-sm text-foreground"
               >
-                Continue to your feed →
+                Continue to your feed <LinkArrow />
               </Link>
             </div>
           ) : (
@@ -299,7 +300,7 @@ function StatusPanel({
             aria-hidden="true"
           />
           <div className="flex-1">
-            <h2 className="text-lg font-semibold">Submitted — in review</h2>
+            <h2 className="text-lg font-semibold">Submitted: in review</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               We&apos;re checking your name against the AUF registry. Median
               turnaround is under 48 hours. We&apos;ll email you the result.

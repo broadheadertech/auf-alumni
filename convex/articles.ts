@@ -348,10 +348,10 @@ const SAMPLES: Array<{ title: string; category: string; daysAgo: number; body: s
     body: "Three founding employer partners go live this week with verified profiles and priority job posting.\n\nPartner-tier roles include alumni-only application windows and faster recruiter response SLAs.",
   },
   {
-    title: "AUF tech mixer — registration opens",
+    title: "AUF tech mixer: registration opens",
     category: "Events",
     daysAgo: 18,
-    body: "The annual AUF tech mixer returns to Clark, hosted at the AUF Innovation Lab. Open to all verified alumni and current Computer Studies and Engineering students.\n\nCapacity is capped at 300 — RSVP through the events tab once your account is verified.",
+    body: "The annual AUF tech mixer returns to Clark, hosted at the AUF Innovation Lab. Open to all verified alumni and current Computer Studies and Engineering students.\n\nCapacity is capped at 300. RSVP through the events tab once your account is verified.",
   },
 ];
 

@@ -21,7 +21,7 @@ import {
   Loader2,
   Mail,
   MapPin,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -37,6 +37,7 @@ import {
   Stat,
   StatStrip,
 } from "@/components/auf/admin-ui";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 function fmtDate(ms?: number | null): string {
   if (!ms) return "—";
@@ -84,9 +85,9 @@ export default function AlumnaDetailPage() {
           · {a.program} · Batch {a.batch} ·{" "}
           <Link
             href={`/profile/${a.slug}`}
-            className="text-primary hover:underline"
+            className="lk-arrow text-primary"
           >
-            Public profile &rarr;
+            Public profile <LinkArrow />
           </Link>
         </>
       }

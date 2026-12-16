@@ -20,7 +20,7 @@ export function CardIssuedEmail({ recipientName, activationUrl }: Props) {
   return (
     <Html>
       <Head />
-      <Preview>Your AUF Alumni ID has been issued — set your PIN.</Preview>
+      <Preview>Your AUF Alumni ID has been issued. Set your PIN.</Preview>
       <Body
         style={{
           fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -46,8 +46,8 @@ export function CardIssuedEmail({ recipientName, activationUrl }: Props) {
             <Text>Hi {name},</Text>
             <Text>
               Angeles University Foundation has issued your physical Alumni ID
-              card. To finish activation, set a private <strong>PIN</strong> —
-              this is your second security factor when the card is tapped.
+              card. To finish activation, set a private <strong>PIN</strong>.
+              This is your second security factor when the card is tapped.
             </Text>
             <Text style={{ color: "#666", fontSize: 13 }}>
               Only you should know this PIN. AUF staff cannot see it.
@@ -71,7 +71,7 @@ export function CardIssuedEmail({ recipientName, activationUrl }: Props) {
               request this, you can ignore it.
             </Text>
             <Text style={{ color: "#666", fontSize: 13, marginTop: 16 }}>
-              — AUF Alumni Network
+              AUF Alumni Network
             </Text>
           </Section>
         </Container>

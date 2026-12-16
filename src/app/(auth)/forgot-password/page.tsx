@@ -16,9 +16,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { useAction } from "convex/react";
 import { toast } from "sonner";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { AuthShell, Field } from "@/components/auf/AuthChrome";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 export default function ForgotPasswordPage() {
   const requestReset = useAction(api.authResetHelpers.requestPasswordReset);
@@ -54,8 +55,7 @@ export default function ForgotPasswordPage() {
       {sent ? (
         <div>
           <div
-            className="p-5 rounded-lg flex items-start gap-3"
-            style={{ background: "var(--surface-2)" }}
+            className="pub-notice"
           >
             <div
               className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
@@ -64,7 +64,7 @@ export default function ForgotPasswordPage() {
               <Mail size={16} />
             </div>
             <div>
-              <div className="font-serif text-[18px] font-semibold leading-tight">
+              <div className="font-serif text-[25px] leading-tight text-[var(--pub-navy)]">
                 Check your email
               </div>
               <p className="text-[13.5px] ink-2 mt-1.5 leading-[1.55]">
@@ -104,9 +104,9 @@ export default function ForgotPasswordPage() {
           <div className="mt-6 pt-5 border-t auf-hairline text-center text-[13.5px] ink-2">
             <Link
               href="/login"
-              className="brand-fg font-medium hover:underline"
+              className="lk-arrow brand-fg"
             >
-              ← Back to sign in
+              <LinkArrow back /> Back to sign in
             </Link>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function ForgotPasswordPage() {
 
             <button
               type="submit"
-              className="auf-btn auf-btn-primary w-full justify-center !py-3 !text-[14px] mt-2"
+              className="auf-btn auf-btn-primary w-full justify-center !min-h-[50px] mt-2"
               disabled={submitting || !email.trim()}
             >
               {submitting ? "Sending…" : (
@@ -144,9 +144,9 @@ export default function ForgotPasswordPage() {
             Remembered it?
             <Link
               href="/login"
-              className="ml-1 brand-fg font-medium hover:underline"
+              className="lk-arrow ml-1 brand-fg"
             >
-              Back to sign in →
+              Back to sign in <LinkArrow />
             </Link>
           </div>
         </>

@@ -20,13 +20,12 @@ import { fetchQuery } from "convex/nextjs";
 import { convexAuthNextjsToken } from "@convex-dev/auth/nextjs/server";
 import { api } from "@/lib/convex-api";
 import { jsonLd } from "@/lib/json-ld";
-import { Card, CardContent } from "@/components/ui/card";
-import { VerifiedBadge } from "@/components/auf/VerifiedBadge";
+import { Crumbs } from "@/components/auf/PublicShell";
 import {
   FollowControl,
   ProfileSocial,
 } from "@/components/auf/ProfileSocial";
-import { Briefcase, GraduationCap, MapPin, Sparkles } from "lucide-react";
+import { Briefcase, GraduationCap, MapPin, ShieldCheck, Sparkles } from "@/components/icons";
 
 type Params = Promise<{ slug: string }>;
 
@@ -83,7 +82,7 @@ export async function generateMetadata({
   const profile = await loadProfile(slug);
   if (!profile) return { title: "Profile not found" };
 
-  const title = `${profile.displayName} — AUF Alumni`;
+  const title = `${profile.displayName} | AUF Alumni`;
   const description = profile.bio
     ? profile.bio.slice(0, 160)
     : `${profile.displayName}, verified AUF graduate.`;
@@ -125,118 +124,103 @@ export default async function PublicProfilePage({
     }),
   };
 
+  const initials = profile.displayName
+    .split(" ")
+    .slice(0, 2)
+    .map((s) => s.charAt(0).toUpperCase())
+    .join("");
+  const roleLine = [profile.currentRole, profile.company].filter(Boolean).join(" · ");
+  const place = [profile.city, profile.country].filter(Boolean).join(", ");
+
   return (
-    <div className="mx-auto max-w-3xl px-6 py-10">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}
       />
 
-      {/* Open-to banners — read-only, toggled from /settings */}
-      {profile.openToWork && (
-        <Card className="brand-50 mb-4 border-amber-200/70">
-          <CardContent className="flex items-start gap-3 p-4">
-            <Sparkles className="mt-0.5 h-5 w-5 gold-fg" aria-hidden="true" />
-            <div>
-              <div className="text-sm font-semibold gold-fg">Open to work</div>
-              {profile.openToWorkNote && (
-                <p className="mt-0.5 text-sm ink-2">{profile.openToWorkNote}</p>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      )}
-      {profile.openToHire && (
-        <Card className="mb-4 border-emerald-200/70 bg-emerald-50/50">
-          <CardContent className="flex items-start gap-3 p-4">
-            <Briefcase
-              className="mt-0.5 h-5 w-5 text-emerald-700"
-              aria-hidden="true"
-            />
-            <div>
-              <div className="text-sm font-semibold text-emerald-800">
-                Open to hire
-              </div>
-              {profile.openToHireNote && (
-                <p className="mt-0.5 text-sm ink-2">{profile.openToHireNote}</p>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      <Card className="overflow-hidden p-0">
-        <div className="h-20 bg-linear-to-r from-zinc-900 to-zinc-700" />
-        <CardContent className="-mt-10 space-y-3 p-6">
-          <div className="flex items-start gap-3">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-background bg-muted text-2xl font-semibold">
-              {profile.displayName
-                .split(" ")
-                .slice(0, 2)
-                .map((s) => s.charAt(0).toUpperCase())
-                .join("")}
-            </div>
-            <div className="pt-2">
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold tracking-tight">
-                  {profile.displayName}
-                </h1>
-                {profile.verifiedAt && <VerifiedBadge size="md" />}
-              </div>
-              {(profile.currentRole || profile.company) && (
-                <p className="mt-1 text-muted-foreground">
-                  {[profile.currentRole, profile.company]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-              )}
-              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
+      <header className="pub-ph pub-prof-h">
+        <div className="pub-wrap">
+          <Crumbs items={[{ label: profile.displayName }]} />
+          <div className="pub-prof-top">
+            <span className="pub-prof-av" aria-hidden>
+              {initials}
+            </span>
+            <div className="min-w-0">
+              <h1>{profile.displayName}</h1>
+              {roleLine && <p className="pub-lead">{roleLine}</p>}
+              <ul className="pub-prof-meta">
+                {profile.verifiedAt && (
+                  <li className="is-ok" aria-label="Verified AUF Alumna">
+                    <ShieldCheck aria-hidden />
+                    Verified AUF
+                  </li>
+                )}
                 {profile.batch && profile.program && (
-                  <span className="inline-flex items-center gap-1">
-                    <GraduationCap className="h-4 w-4" />
+                  <li>
+                    <GraduationCap aria-hidden />
                     {profile.program} &apos;{String(profile.batch).slice(-2)}
-                  </span>
+                  </li>
                 )}
-                {(profile.city || profile.country) && (
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-4 w-4" />
-                    {[profile.city, profile.country].filter(Boolean).join(", ")}
-                  </span>
+                {place && (
+                  <li>
+                    <MapPin aria-hidden />
+                    {place}
+                  </li>
                 )}
-              </div>
-              <div className="mt-3">
+              </ul>
+              <div className="pub-prof-f">
                 <FollowControl profileUserId={profile.userId} isMe={isMe} />
               </div>
             </div>
           </div>
+        </div>
+      </header>
 
-          {profile.bio && (
-            <div>
-              <h2 className="mt-4 text-sm font-medium uppercase tracking-wide text-muted-foreground">
-                About
-              </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm">{profile.bio}</p>
+      <div className="pub-wrap pub-body">
+        <div className="pub-prof-b">
+          {/* Open-to banners: read-only, toggled from /settings */}
+          {profile.openToWork && (
+            <div className="pub-prof-open">
+              <Sparkles aria-hidden />
+              <div>
+                <b>Open to work</b>
+                {profile.openToWorkNote && <p>{profile.openToWorkNote}</p>}
+              </div>
             </div>
           )}
-        </CardContent>
-      </Card>
+          {profile.openToHire && (
+            <div className="pub-prof-open">
+              <Briefcase aria-hidden />
+              <div>
+                <b>Open to hire</b>
+                {profile.openToHireNote && <p>{profile.openToHireNote}</p>}
+              </div>
+            </div>
+          )}
 
-      <ProfileSocial
-        profileUserId={profile.userId}
-        skills={profile.skills ?? []}
-        isMe={isMe}
-      />
+          {profile.bio && (
+            <section className="pub-psec">
+              <h2>About</h2>
+              <p className="whitespace-pre-wrap">{profile.bio}</p>
+            </section>
+          )}
 
-      <p className="mt-6 text-center text-xs text-muted-foreground">
-        This page shows only fields {profile.displayName} has set to public.{" "}
-        <Link
-          href="/login"
-          className="text-foreground underline-offset-4 hover:underline"
-        >
-          Sign in
-        </Link>{" "}
-        as an alumna to see the full profile.
-      </p>
-    </div>
+          <ProfileSocial
+            profileUserId={profile.userId}
+            skills={profile.skills ?? []}
+            isMe={isMe}
+          />
+
+          <p className="pub-prof-note">
+            This page shows only fields {profile.displayName} has set to public.{" "}
+            <Link href="/login" className="pub-lk">
+              Sign in
+            </Link>{" "}
+            as an alumna to see the full profile.
+          </p>
+        </div>
+      </div>
+    </>
   );
 }

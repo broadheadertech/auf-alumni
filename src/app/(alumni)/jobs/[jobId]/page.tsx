@@ -19,7 +19,7 @@ import {
   Send,
   Share2,
   Sparkles,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import type { Id } from "../../../../../convex/_generated/dataModel";
 import { AUFAvatar } from "@/components/auf/AUFAvatar";
@@ -453,7 +453,7 @@ export default function JobDetailPage() {
               <Loader2 className="mx-auto h-5 w-5 animate-spin ink-3" />
             ) : alumniHere === 0 ? (
               <p className="text-[13px] ink-3">
-                No AUF alumni at this employer yet — be the first.
+                No AUF alumni at this employer yet. Be the first.
               </p>
             ) : (
               <>

@@ -65,7 +65,7 @@ const ALUMNI_SEEDS: Array<{
     company: "Kumu",
     city: "Taguig",
     country: "Philippines",
-    bio: "Sr. Frontend at Kumu. Open to refer fellow AUF alumni — DM before you apply.",
+    bio: "Sr. Frontend at Kumu. Open to refer fellow AUF alumni. DM before you apply.",
     skills: ["React", "TypeScript", "Live-streaming", "WebRTC"],
     openTo: ["Refer"],
   },
@@ -95,7 +95,7 @@ const ALUMNI_SEEDS: Array<{
     company: "The Medical City Clark",
     city: "Mabalacat",
     country: "Philippines",
-    bio: "ICU coordinator at TMC Clark. Host shadowing days for BSN seniors — DM me to join the next batch.",
+    bio: "ICU coordinator at TMC Clark. Host shadowing days for BSN seniors. DM me to join the next batch.",
     skills: ["Critical Care", "Team Lead", "Healthcare Ops"],
     openTo: ["Mentorship", "Refer"],
   },
@@ -140,7 +140,7 @@ const ALUMNI_SEEDS: Array<{
     company: "Sprout Solutions",
     city: "Quezon City",
     country: "Philippines",
-    bio: "Leading a team of 5 CSMs at Sprout. Hiring directly — DM me if you're keen.",
+    bio: "Leading a team of 5 CSMs at Sprout. Hiring directly. DM me if you're keen.",
     skills: ["SaaS", "HR Tech", "Customer Success"],
     openTo: ["Mentorship", "Refer"],
   },
@@ -170,7 +170,7 @@ const ALUMNI_SEEDS: Array<{
     company: "Kumu",
     city: "Taguig",
     country: "Philippines",
-    bio: "Backend at Kumu — open to referrals for ENG roles on my team.",
+    bio: "Backend at Kumu, open to referrals for ENG roles on my team.",
     skills: ["Go", "Postgres", "Distributed Systems"],
     openTo: ["Refer"],
   },
@@ -185,7 +185,7 @@ const ALUMNI_SEEDS: Array<{
     company: "Kumu",
     city: "Taguig",
     country: "Philippines",
-    bio: "Frontend engineer at Kumu — work alongside Anjelica.",
+    bio: "Frontend engineer at Kumu. Work alongside Anjelica.",
     skills: ["React", "Vue", "Performance"],
     openTo: ["Mentorship"],
   },
@@ -323,7 +323,7 @@ export const runAcademy = internalMutation({
         slug: "land-your-first-frontend-role",
         title: "Land your first frontend role",
         summary:
-          "A senior frontend at Kumu walks you from BS IT '25 grad to first offer in 90 days — without going through cold portals.",
+          "A senior frontend at Kumu walks you from BS IT '25 grad to first offer in 90 days, without going through cold portals.",
         description:
           "**Who this is for**\n\nFresh AUF grads in BS IT, BS CS, or BS MMA who want their first frontend role at a Filipino product company.\n\n**What you'll learn**\n\n- How to read a job posting and decide if you're a real fit\n- Building a 3-project portfolio that's actually hireable\n- Reaching out to AUF alumni at the company instead of cold-applying\n- Interview prep specific to Philippine product teams (Kumu, GCash, Coins.ph)\n- Negotiating your first salary band\n\n**Time investment**: ~3 hours of video + reading.",
         category: "career",
@@ -333,7 +333,7 @@ export const runAcademy = internalMutation({
             title: "Why cold portal applications don't work",
             kind: "article",
             articleMarkdown:
-              "The cold-portal funnel converts at roughly 0.3% for fresh grads in PH tech. Here's the math, and what to do instead.\n\n**The 3 numbers**\n\n- ~250 applications per job posting at a series-A company\n- ~25 phone screens\n- 1-2 offers\n\n**Why AUF alumni referrals beat the portal**\n\n1. You skip the resume screen — the referring alumna can vouch directly\n2. Your CV lands in the *referred* pile, not the inbound flood\n3. You get a real-name internal advocate, not a recruiter\n\n**Action step**: list 3 Filipino product companies you'd want to work at. Search the AUF directory for alumni at each.",
+              "The cold-portal funnel converts at roughly 0.3% for fresh grads in PH tech. Here's the math, and what to do instead.\n\n**The 3 numbers**\n\n- ~250 applications per job posting at a series-A company\n- ~25 phone screens\n- 1-2 offers\n\n**Why AUF alumni referrals beat the portal**\n\n1. You skip the resume screen: the referring alumna can vouch directly\n2. Your CV lands in the *referred* pile, not the inbound flood\n3. You get a real-name internal advocate, not a recruiter\n\n**Action step**: list 3 Filipino product companies you'd want to work at. Search the AUF directory for alumni at each.",
             durationMinutes: 12,
           },
           {
@@ -346,7 +346,7 @@ export const runAcademy = internalMutation({
             title: "DMing alumni without being awkward",
             kind: "article",
             articleMarkdown:
-              "Reaching out to a senior alumna feels weird. It shouldn't. Here's the script I've used to ask for 40+ referrals.\n\n**The 4-line message**\n\n> Hi [Name] — I'm [Your name], BS IT '24 from AUF. I noticed you're at [Company] and saw they're hiring a [Role]. I built [1-sentence portfolio link]. Would you be open to a 15-min chat or willing to refer if you think I'm a fit? No pressure either way.\n\n**Why it works**\n\n- Names the alumni connection up front (one-degree-of-separation principle)\n- Asks ONE specific thing (a chat OR a referral)\n- Gives them an easy out\n- Includes a portfolio link so they can decide quickly",
+              "Reaching out to a senior alumna feels weird. It shouldn't. Here's the script I've used to ask for 40+ referrals.\n\n**The 4-line message**\n\n> Hi [Name], I'm [Your name], BS IT '24 from AUF. I noticed you're at [Company] and saw they're hiring a [Role]. I built [1-sentence portfolio link]. Would you be open to a 15-min chat or willing to refer if you think I'm a fit? No pressure either way.\n\n**Why it works**\n\n- Names the alumni connection up front (one-degree-of-separation principle)\n- Asks ONE specific thing (a chat OR a referral)\n- Gives them an easy out\n- Includes a portfolio link so they can decide quickly",
             durationMinutes: 8,
           },
         ],
@@ -356,7 +356,7 @@ export const runAcademy = internalMutation({
         slug: "bsn-abroad-pgh-to-singapore",
         title: "BSN abroad: PGH to Singapore",
         summary:
-          "How I went from charity-ward rotation at PGH to a critical-care role in Singapore — visa, exams, and the long-game financial math.",
+          "How I went from charity-ward rotation at PGH to a critical-care role in Singapore: visa, exams, and the long-game financial math.",
         description:
           "**The path I actually took**\n\n1. AUF BSN '19 → 2 years at Med City Clark to build clinical hours\n2. Took the SNB exam (Singapore Nursing Board) in year 3\n3. Applied to NUH critical-care residency in year 4\n4. Settled in year 5\n\nIf you're a BSN '23-'25 and thinking about working abroad, this course gives you the realistic timeline, the costs, and the trade-offs nobody on YouTube tells you about.",
         category: "healthcare",
@@ -379,7 +379,7 @@ export const runAcademy = internalMutation({
             title: "Money: what you'll actually take home",
             kind: "article",
             articleMarkdown:
-              "The headline SGD 4,500/mo looks great. After housing, food, and remittances back to your family — here's what actually lands in your account.\n\n**Real numbers from my first year:**\n- Gross: SGD 4,500\n- Tax + CPF: SGD 760\n- Housing (shared HDB): SGD 800\n- Food + transport: SGD 600\n- Remittance home: SGD 1,500\n- **Net to save: SGD 840/mo**\n\nNot bad, but it's not the magic-money story you see on TikTok.",
+              "The headline SGD 4,500/mo looks great. After housing, food, and remittances back to your family, here's what actually lands in your account.\n\n**Real numbers from my first year:**\n- Gross: SGD 4,500\n- Tax + CPF: SGD 760\n- Housing (shared HDB): SGD 800\n- Food + transport: SGD 600\n- Remittance home: SGD 1,500\n- **Net to save: SGD 840/mo**\n\nNot bad, but it's not the magic-money story you see on TikTok.",
             durationMinutes: 11,
           },
         ],
@@ -389,7 +389,7 @@ export const runAcademy = internalMutation({
         slug: "crit-stage-product-design",
         title: "Crit-stage product design",
         summary:
-          "How designers at GCash run weekly crits — and how to use the same playbook to level up at any PH product company.",
+          "How designers at GCash run weekly crits, and how to use the same playbook to level up at any PH product company.",
         description:
           "Product design crits are the single biggest leverage on a designer's growth. This course teaches you the GCash crit playbook: how to present, how to receive feedback, and how to run them when you eventually lead a team.",
         category: "design",
@@ -520,7 +520,7 @@ export const run = internalMutation({
               {
                 role: a.currentRole,
                 company: a.company,
-                years: `${a.batch} — Present`,
+                years: `${a.batch} to Present`,
               },
             ]
           : [],
@@ -608,7 +608,7 @@ export const run = internalMutation({
     await ctx.db.insert("events", {
       title: "Nursing Careers Panel",
       description:
-        "BSN alumni panel — Med City, St. Luke's, MGH. Q&A with current students.",
+        "BSN alumni panel: Med City, St. Luke's, MGH. Q&A with current students.",
       startsAt: now + 40 * MS_PER_DAY,
       onlineUrl: "https://zoom.us/auf-nursing-panel",
       publishedBy: userIdBySlug.get("marvin-cabrera")!,
@@ -620,7 +620,7 @@ export const run = internalMutation({
       authorId: userIdBySlug.get("anjelica-pineda")!,
       kind: "text",
       content:
-        "Hey AUF folks — my team is opening 2 Frontend Engineer roles at Kumu. Comment or DM me and I'll refer you directly (skip the cold portal). Hybrid in BGC, ₱70–95K, mid level.",
+        "Hey AUF folks, my team is opening 2 Frontend Engineer roles at Kumu. Comment or DM me and I'll refer you directly (skip the cold portal). Hybrid in BGC, ₱70–95K, mid level.",
       visibilityTier: "alumni",
       autoGenerated: false,
       createdAt: now - 2 * 60 * 60 * 1000,
@@ -629,7 +629,7 @@ export const run = internalMutation({
       authorId: userIdBySlug.get("marvin-cabrera")!,
       kind: "text",
       content:
-        "Hosted 4 BSN seniors at Med City last week for a shadowing day. If you're graduating in '26 and want to see ICU workflow IRL — DM me, we'll set up the next batch.",
+        "Hosted 4 BSN seniors at Med City last week for a shadowing day. If you're graduating in '26 and want to see ICU workflow IRL. DM me, we'll set up the next batch.",
       visibilityTier: "alumni",
       autoGenerated: false,
       createdAt: now - 5 * 60 * 60 * 1000,
@@ -672,7 +672,7 @@ export const run = internalMutation({
         userA: a,
         userB: b,
         status: "pending",
-        note: "Hey Lara — saw your work at HealthLink. Would love to connect.",
+        note: "Hey Lara, saw your work at HealthLink. Would love to connect.",
         createdAt: now - 2 * MS_PER_DAY,
       });
     }
@@ -701,7 +701,7 @@ export const run = internalMutation({
         slug: "land-your-first-frontend-role",
         title: "Land your first frontend role",
         summary:
-          "A senior frontend at Kumu walks you from BS IT '25 grad to first offer in 90 days — without going through cold portals.",
+          "A senior frontend at Kumu walks you from BS IT '25 grad to first offer in 90 days, without going through cold portals.",
         description:
           "**Who this is for**\n\nFresh AUF grads in BS IT, BS CS, or BS MMA who want their first frontend role at a Filipino product company.\n\n**What you'll learn**\n\n- How to read a job posting and decide if you're a real fit\n- Building a 3-project portfolio that's actually hireable\n- Reaching out to AUF alumni at the company instead of cold-applying\n- Interview prep specific to Philippine product teams (Kumu, GCash, Coins.ph)\n- Negotiating your first salary band\n\n**Time investment**: ~3 hours of video + reading.",
         category: "career",
@@ -711,7 +711,7 @@ export const run = internalMutation({
             title: "Why cold portal applications don't work",
             kind: "article",
             articleMarkdown:
-              "The cold-portal funnel converts at roughly 0.3% for fresh grads in PH tech. Here's the math, and what to do instead.\n\n**The 3 numbers**\n\n- ~250 applications per job posting at a series-A company\n- ~25 phone screens\n- 1-2 offers\n\n**Why AUF alumni referrals beat the portal**\n\n1. You skip the resume screen — the referring alumna can vouch directly\n2. Your CV lands in the *referred* pile, not the inbound flood\n3. You get a real-name internal advocate, not a recruiter\n\n**Action step**: list 3 Filipino product companies you'd want to work at. Search the AUF directory for alumni at each.",
+              "The cold-portal funnel converts at roughly 0.3% for fresh grads in PH tech. Here's the math, and what to do instead.\n\n**The 3 numbers**\n\n- ~250 applications per job posting at a series-A company\n- ~25 phone screens\n- 1-2 offers\n\n**Why AUF alumni referrals beat the portal**\n\n1. You skip the resume screen: the referring alumna can vouch directly\n2. Your CV lands in the *referred* pile, not the inbound flood\n3. You get a real-name internal advocate, not a recruiter\n\n**Action step**: list 3 Filipino product companies you'd want to work at. Search the AUF directory for alumni at each.",
             durationMinutes: 12,
           },
           {
@@ -724,7 +724,7 @@ export const run = internalMutation({
             title: "DMing alumni without being awkward",
             kind: "article",
             articleMarkdown:
-              "Reaching out to a senior alumna feels weird. It shouldn't. Here's the script I've used to ask for 40+ referrals.\n\n**The 4-line message**\n\n> Hi [Name] — I'm [Your name], BS IT '24 from AUF. I noticed you're at [Company] and saw they're hiring a [Role]. I built [1-sentence portfolio link]. Would you be open to a 15-min chat or willing to refer if you think I'm a fit? No pressure either way.\n\n**Why it works**\n\n- Names the alumni connection up front (one-degree-of-separation principle)\n- Asks ONE specific thing (a chat OR a referral)\n- Gives them an easy out\n- Includes a portfolio link so they can decide quickly\n\n**What to expect**\n\n- 60% no reply\n- 30% nice but \"I'm not on the hiring team\"\n- 10% \"sure, send me your CV\" — these are the ones that change your life",
+              "Reaching out to a senior alumna feels weird. It shouldn't. Here's the script I've used to ask for 40+ referrals.\n\n**The 4-line message**\n\n> Hi [Name], I'm [Your name], BS IT '24 from AUF. I noticed you're at [Company] and saw they're hiring a [Role]. I built [1-sentence portfolio link]. Would you be open to a 15-min chat or willing to refer if you think I'm a fit? No pressure either way.\n\n**Why it works**\n\n- Names the alumni connection up front (one-degree-of-separation principle)\n- Asks ONE specific thing (a chat OR a referral)\n- Gives them an easy out\n- Includes a portfolio link so they can decide quickly\n\n**What to expect**\n\n- 60% no reply\n- 30% nice but \"I'm not on the hiring team\"\n- 10% \"sure, send me your CV\": these are the ones that change your life",
             durationMinutes: 8,
           },
         ],
@@ -734,7 +734,7 @@ export const run = internalMutation({
         slug: "bsn-abroad-pgh-to-singapore",
         title: "BSN abroad: PGH to Singapore",
         summary:
-          "How I went from charity-ward rotation at PGH to a critical-care role in Singapore — visa, exams, and the long-game financial math.",
+          "How I went from charity-ward rotation at PGH to a critical-care role in Singapore: visa, exams, and the long-game financial math.",
         description:
           "**The path I actually took**\n\n1. AUF BSN '19 → 2 years at Med City Clark to build clinical hours\n2. Took the SNB exam (Singapore Nursing Board) in year 3\n3. Applied to NUH critical-care residency in year 4\n4. Settled in year 5\n\nIf you're a BSN '23-'25 and thinking about working abroad, this course gives you the realistic timeline, the costs, and the trade-offs nobody on YouTube tells you about.",
         category: "healthcare",
@@ -757,7 +757,7 @@ export const run = internalMutation({
             title: "Money: what you'll actually take home",
             kind: "article",
             articleMarkdown:
-              "The headline SGD 4,500/mo looks great. After housing, food, and remittances back to your family — here's what actually lands in your account.\n\n**Real numbers from my first year:**\n- Gross: SGD 4,500\n- Tax + CPF: SGD 760\n- Housing (shared HDB): SGD 800\n- Food + transport: SGD 600\n- Remittance home: SGD 1,500\n- **Net to save: SGD 840/mo**\n\nNot bad, but it's not the magic-money story you see on TikTok.",
+              "The headline SGD 4,500/mo looks great. After housing, food, and remittances back to your family, here's what actually lands in your account.\n\n**Real numbers from my first year:**\n- Gross: SGD 4,500\n- Tax + CPF: SGD 760\n- Housing (shared HDB): SGD 800\n- Food + transport: SGD 600\n- Remittance home: SGD 1,500\n- **Net to save: SGD 840/mo**\n\nNot bad, but it's not the magic-money story you see on TikTok.",
             durationMinutes: 11,
           },
         ],
@@ -767,7 +767,7 @@ export const run = internalMutation({
         slug: "crit-stage-product-design",
         title: "Crit-stage product design",
         summary:
-          "How designers at GCash run weekly crits — and how to use the same playbook to level up at any PH product company.",
+          "How designers at GCash run weekly crits, and how to use the same playbook to level up at any PH product company.",
         description:
           "Product design crits are the single biggest leverage on a designer's growth. This course teaches you the GCash crit playbook: how to present, how to receive feedback, and how to run them when you eventually lead a team.",
         category: "design",

@@ -33,7 +33,7 @@ import {
   TrendingUp,
   UserPlus,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useAsOf } from "@/lib/use-as-of";
 import { defaultFrom, type AnalyticsRecord } from "@/lib/analytics-filters";
@@ -426,7 +426,7 @@ function buildMetrics(o: Overview, allRecords: AnalyticsRecord[]) {
     insights.push({
       tone: offerDrop ? "warn" : "neutral",
       text: offerDrop
-        ? `${interviewPct.toFixed(0)}% of applicants reach interview, but only ${offerPct.toFixed(0)}% get an offer — the biggest drop-off is at the offer stage.`
+        ? `${interviewPct.toFixed(0)}% of applicants reach interview, but only ${offerPct.toFixed(0)}% get an offer. The biggest drop-off is at the offer stage.`
         : `${interviewPct.toFixed(0)}% of applicants reach interview and ${offerPct.toFixed(0)}% get an offer.`,
     });
   }

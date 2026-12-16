@@ -5,13 +5,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
 import { toast } from "sonner";
-import { Loader2, Send } from "lucide-react";
+import { Loader2, Send } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/auf/EmptyState";
 import { cn } from "@/lib/utils";
+import { LinkArrow } from "@/components/auf/LinkArrow";
 
 type Thread = {
   threadId: string;
@@ -186,7 +187,7 @@ function MessagesInner() {
                   className="lg:hidden p-2 -ml-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
                   aria-label="Back to conversations"
                 >
-                  <span aria-hidden>←</span>
+                  <LinkArrow back />
                 </button>
                 <h2 className="text-sm font-medium">
                   {thread.otherSlug ? (
@@ -205,7 +206,7 @@ function MessagesInner() {
                 {thread.messages.length === 0 ? (
                   <EmptyState
                     message="Start the conversation"
-                    description="Be specific — busy alumni respond more often to messages that lead with the ask."
+                    description="Be specific: busy alumni respond more often to messages that lead with the ask."
                   />
                 ) : (
                   (thread.messages as Array<{
@@ -315,7 +316,7 @@ function NewConversation({
         {allowed ? (
           <>
             <p className="mt-1 text-xs text-muted-foreground">
-              This starts a new conversation. Be specific — busy alumni respond
+              This starts a new conversation. Be specific: busy alumni respond
               more often to messages that lead with the ask.
             </p>
             <Textarea
@@ -341,7 +342,7 @@ function NewConversation({
         ) : (
           <p className="mt-1 text-xs text-muted-foreground">
             You can message verified alumni, and employers whose postings you
-            applied to. {name} can&apos;t be messaged right now — they may have
+            applied to. {name} can&apos;t be messaged right now. They may have
             blocked you or left the network.
           </p>
         )}

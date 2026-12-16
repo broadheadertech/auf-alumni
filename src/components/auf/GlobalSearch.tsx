@@ -43,7 +43,7 @@ import {
   ShieldCheck,
   UserCog,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { cn } from "@/lib/utils";
 
@@ -581,7 +581,7 @@ function EmptyHint({
         </div>
       )}
       <div className="text-sm ink-3">
-        Search people, jobs, events, courses, companies and articles — plus any
+        Search people, jobs, events, courses, companies and articles, plus any
         page in the app.
       </div>
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs ink-3">

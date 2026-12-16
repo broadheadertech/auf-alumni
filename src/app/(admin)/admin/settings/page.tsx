@@ -20,7 +20,7 @@ import {
   Plus,
   RotateCcw,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -74,7 +74,7 @@ export default function AdminSettingsPage() {
       toast.success(
         res?.seeded
           ? `Loaded ${res.colleges} colleges with their programs`
-          : "Taxonomy already has data — nothing to seed",
+          : "Taxonomy already has data, nothing to seed",
       );
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Seed failed");

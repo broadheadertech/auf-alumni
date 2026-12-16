@@ -11,7 +11,7 @@
  * ever be disabled are noise.
  */
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/components/icons";
 import { pageWindow, PAGE_SIZES, type Pagination as PaginationState } from "@/lib/use-pagination";
 import { cn } from "@/lib/utils";
 

@@ -30,7 +30,7 @@ import {
   Plus,
   Upload,
   XCircle,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useAsOf } from "@/lib/use-as-of";
 import { EMPLOYER_TIERS, fmtDate, type EmployerTier } from "@/lib/mock-admin";
@@ -525,7 +525,7 @@ function AddEmployerDialog({
       }
       if (failed.length) {
         toast.warning(`${name.trim()} onboarded`, {
-          description: `${failed.join(" and ")} could not be uploaded — add it from the employer's page.`,
+          description: `${failed.join(" and ")} could not be uploaded. Add it from the employer's page.`,
         });
       } else {
         toast.success(`${name.trim()} onboarded`);

@@ -27,7 +27,7 @@ import {
   Users2,
   Video,
   XCircle,
-} from "lucide-react";
+} from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { useAsOf } from "@/lib/use-as-of";
 import type { EventView } from "../../../../../../convex/adminData";

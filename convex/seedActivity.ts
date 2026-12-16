@@ -109,7 +109,7 @@ const EXTRA_JOBS: ExtraJob[] = [
   { employerSlug: "jollibee-foods", title: "Management Trainee", location: "Pasig (Ortigas)", employmentType: "full-time", salaryMin: 30000, salaryMax: 38000, programs: ["BS Business Administration"], skills: ["Leadership", "Sales & Marketing"], status: "closed", postedDaysAgo: 170 },
   { employerSlug: "sprout-solutions", title: "QA Engineer", location: "Quezon City", employmentType: "full-time", salaryMin: 45000, salaryMax: 65000, programs: ["BS Information Technology"], skills: ["Software Development"], status: "published", postedDaysAgo: 75 },
   { employerSlug: "hino-motors-ph", title: "Site Engineer", location: "Clark Freeport Zone", employmentType: "full-time", salaryMin: 35000, salaryMax: 45000, programs: ["BS Civil Engineering", "BS Architecture"], skills: ["AutoCAD", "Structural Design", "Project Management"], status: "published", postedDaysAgo: 100 },
-  { employerSlug: "tmc-clark", title: "Staff Nurse — ER", location: "Mabalacat", employmentType: "full-time", salaryMin: 32000, salaryMax: 40000, programs: ["BS Nursing"], skills: ["Patient Care"], status: "published", postedDaysAgo: 140 },
+  { employerSlug: "tmc-clark", title: "Staff Nurse (ER)", location: "Mabalacat", employmentType: "full-time", salaryMin: 32000, salaryMax: 40000, programs: ["BS Nursing"], skills: ["Patient Care"], status: "published", postedDaysAgo: 140 },
   { employerSlug: "tmc-clark", title: "Medical Technologist", location: "Mabalacat", employmentType: "full-time", salaryMin: 30000, salaryMax: 38000, programs: ["BS Medical Technology"], skills: ["Clinical Laboratory"], status: "published", postedDaysAgo: 60 },
   { employerSlug: "gcash", title: "Data Engineer", location: "Remote", employmentType: "full-time", salaryMin: 90000, salaryMax: 120000, programs: ["BS Computer Science"], skills: ["Software Development", "Data Analysis"], status: "pending-moderation", postedDaysAgo: 2 },
   { employerSlug: "jollibee-foods", title: "Store Operations Analyst", location: "Angeles City", employmentType: "contract", salaryMin: 28000, salaryMax: 34000, programs: ["BS Business Administration", "BS Accountancy"], skills: ["Data Analysis", "Accounting"], status: "pending-moderation", postedDaysAgo: 1 },
@@ -499,7 +499,7 @@ export const run = internalMutation({
     const publisher = base.userId as Id<"users">;
     await ctx.db.insert("events", {
       title: "AUF Homecoming 2026",
-      description: "Grand alumni homecoming at the AUF campus — batch tables, awards and a career fair.",
+      description: "Grand alumni homecoming at the AUF campus: batch tables, awards and a career fair.",
       startsAt: now - 30 * DAY,
       locationLabel: "AUF Main Campus, Angeles City",
       capacity: 500,
@@ -627,7 +627,7 @@ export const backfillJobDetails = internalMutation({
                 : "At least 2 years in a comparable role";
         patch.requirements = [
           programs.length
-            ? `Bachelor's degree — ${programs.slice(0, 2).join(" or ")} preferred`
+            ? `Bachelor's degree, ${programs.slice(0, 2).join(" or ")} preferred`
             : "Bachelor's degree in a related field",
           years,
           skills.length

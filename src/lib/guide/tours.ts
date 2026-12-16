@@ -61,7 +61,7 @@ export const TOURS: Tour[] = [
       {
         target: "global-search",
         title: "One search for everything",
-        body: "People, jobs, events and pages. Press ⌘K or Ctrl+K from anywhere — it's the fastest way to get around.",
+        body: "People, jobs, events and pages. Press ⌘K or Ctrl+K from anywhere. It's the fastest way to get around.",
         placement: "bottom",
       },
       {
@@ -96,7 +96,7 @@ export const TOURS: Tour[] = [
       {
         target: "profile-sections",
         title: "Contact is closed by default",
-        body: "Phone, address and your social links. Phone starts visible only to connections and your address only to you \u2014 open them up deliberately, never by accident.",
+        body: "Phone, address and your social links. Phone starts visible only to connections and your address only to you. Open them up deliberately, never by accident.",
         placement: "right",
       },
       {
@@ -163,7 +163,7 @@ export const TOURS: Tour[] = [
       {
         target: "interview-invite",
         title: "Declining doesn't withdraw you",
-        body: "If the time doesn't suit, say so and suggest when would \u2014 you stay in the process and they can propose another.",
+        body: "If the time doesn't suit, say so and suggest a time that does. You stay in the process and they can propose another.",
         placement: "top",
       },
     ],
@@ -291,13 +291,13 @@ export const TOURS: Tour[] = [
       {
         target: "dash-attention",
         title: "What needs you today",
-        body: "Only these are coloured, and only when something needs a decision — approvals waiting, contracts lapsing, postings to moderate.",
+        body: "Only these are coloured, and only when something needs a decision: approvals waiting, contracts lapsing, postings to moderate.",
         placement: "bottom",
       },
       {
         target: "dash-insights",
         title: "The numbers, interpreted",
-        body: "Generated from the live data — where the funnel leaks, which college places best, whether you're demand- or supply-constrained.",
+        body: "Generated from the live data: where the funnel leaks, which college places best, whether you're demand- or supply-constrained.",
         placement: "top",
       },
     ],
@@ -339,13 +339,13 @@ export const TOURS: Tour[] = [
     steps: [
       {
         title: "Everything about one graduate",
-        body: "Their applications, CV, Alumni ID and account status \u2014 and the one field an admin can override.",
+        body: "Their applications, CV, Alumni ID and account status, and the one field an admin can override.",
         placement: "center",
       },
       {
         target: "employment-override",
         title: "Correcting employment status",
-        body: "Alumni set this themselves, so it goes stale. If you learn otherwise \u2014 a tracer-study call, say \u2014 you can correct it here.",
+        body: "Alumni set this themselves, so it goes stale. If you learn otherwise (a tracer-study call, say), you can correct it here.",
         placement: "left",
       },
       {
@@ -391,7 +391,7 @@ export const TOURS: Tour[] = [
     steps: [
       {
         title: "How the marketplace is performing",
-        body: "Sliceable by company, college and date — and every number links to its records.",
+        body: "Sliceable by company, college and date, and every number links to its records.",
         placement: "center",
       },
       {
@@ -456,7 +456,7 @@ export const TOURS: Tour[] = [
       {
         target: "page-body",
         title: "Tier and contract",
-        body: "Tier decides what they can do. Edit the contract dates here — the strip above turns amber inside 30 days and red once lapsed.",
+        body: "Tier decides what they can do. Edit the contract dates here. The strip above turns amber inside 30 days and red once lapsed.",
         placement: "top",
       },
       {
@@ -587,7 +587,7 @@ export const TOURS: Tour[] = [
       {
         target: "page-body",
         title: "Approve, reject, or ask",
-        body: "Request more information rather than rejecting when a document is simply unclear — a rejection is a worse experience for a genuine alumnus than a second ask.",
+        body: "Request more information rather than rejecting when a document is simply unclear. A rejection is a worse experience for a genuine alumnus than a second ask.",
         placement: "top",
       },
     ],
@@ -762,7 +762,7 @@ export const TOURS: Tour[] = [
     steps: [
       {
         title: "The lists behind the dropdowns",
-        body: "Areas, employment statuses and skill sets — edited here, used everywhere.",
+        body: "Areas, employment statuses and skill sets: edited here, used everywhere.",
         placement: "center",
       },
       {

@@ -12,7 +12,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useMutation } from "convex/react";
 import { toast } from "sonner";
-import { ArrowRight, Award, BookOpen, Briefcase, Check, Loader2, MessageCircle, Share2, Sparkles } from "lucide-react";
+import { ArrowRight, Award, BookOpen, Briefcase, Check, Loader2, MessageCircle, Share2, Sparkles } from "@/components/icons";
 import { api } from "@/lib/convex-api";
 import { cn } from "@/lib/utils";
 
@@ -55,7 +55,7 @@ export function CourseCompletion({
     setSharing(true);
     try {
       await publishPost({
-        content: `Just finished “${courseTitle}” on AUF Academy — taught by ${instructorName}. Happy to answer questions from anyone thinking of taking it.`,
+        content: `Just finished “${courseTitle}” on AUF Academy, taught by ${instructorName}. Happy to answer questions from anyone thinking of taking it.`,
         visibilityTier: "alumni",
       });
       setShared(true);
@@ -126,7 +126,7 @@ export function CourseCompletion({
           </Link>
         )}
         <Link href="/jobs" className="auf-btn auf-btn-ghost auf-btn-sm">
-          <Briefcase size={13} /> Put it to work — see jobs
+          <Briefcase size={13} /> Put it to work: see jobs
         </Link>
       </div>
 
@@ -139,8 +139,8 @@ export function CourseCompletion({
             That is every course published so far.{" "}
             <Link href="/academy/teach" className="brand-fg hover:underline">
               Teach one yourself
-            </Link>{" "}
-            — you have just proven you finish what you start.
+            </Link>
+            . You have just proven you finish what you start.
           </p>
         ) : (
           <div className="space-y-2">

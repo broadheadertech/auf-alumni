@@ -43,7 +43,7 @@ export default function GlobalError({
             The AUF Alumni Network couldn&apos;t load
           </h1>
           <p style={{ fontSize: 14.5, lineHeight: 1.6, color: "#555" }}>
-            Something failed before the page could start. Try again — if it
+            Something failed before the page could start. Try again. If it
             keeps happening, please tell the Alumni Relations office.
           </p>
           {error.digest && (
